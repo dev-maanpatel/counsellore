@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Counsellore</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/engine.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/admin.css">
+</head>
+<body class="app admin">
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="side ink">
+    <a href="../index.html" class="logo" title="Open the website"><img src="../assets/logo-white.png" alt="Counsellore. Your Business. Our Expertise."></a>
+    <p class="tag">Admin</p>
+    <nav aria-label="Admin" id="nav">
+      <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</a>
+      <a href="#appointments" data-v="appointments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Appointments<span class="c" data-count="appointments" hidden></span></a>
+      <a href="#professionals" data-v="professionals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Professionals<span class="c c--alert" data-count="professionals" hidden></span></a>
+      <a href="#clients" data-v="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5.5-4-6.5"/></svg>Clients</a>
+      <a href="#insights" data-v="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Insights</a>
+      <a href="#services" data-v="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Services</a>
+      <a href="#inbox" data-v="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg>Inbox<span class="c c--alert" data-count="inbox" hidden></span></a>
+      <a href="#payments" data-v="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Payments</a>
+      <a href="#settings" data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+      <a href="#activity" data-v="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity log</a>
+    </nav>
+    <a href="../index.html" class="btn btn-white cta-side" target="_blank" rel="noopener">Open the website</a>
+    <div class="me"><div class="av" id="me-av" aria-hidden="true"></div><div><b id="me-name"></b><span id="me-email"></span></div><a href="#" id="signout" title="Sign out" aria-label="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></a></div>
+  </aside>
+
+  <main class="app-main" id="main" tabindex="-1">
+    <section class="view" id="v-overview" aria-labelledby="h-overview"></section>
+    <section class="view" id="v-appointments" aria-labelledby="h-appointments"></section>
+    <section class="view" id="v-professionals" aria-labelledby="h-professionals"></section>
+    <section class="view" id="v-clients" aria-labelledby="h-clients"></section>
+    <section class="view" id="v-insights" aria-labelledby="h-insights"></section>
+    <section class="view" id="v-services" aria-labelledby="h-services"></section>
+    <section class="view" id="v-inbox" aria-labelledby="h-inbox"></section>
+    <section class="view" id="v-payments" aria-labelledby="h-payments"></section>
+    <section class="view" id="v-settings" aria-labelledby="h-settings"></section>
+    <section class="view" id="v-activity" aria-labelledby="h-activity"></section>
+  </main>
+</div>
+
+<dialog class="dialog" id="dlg" aria-labelledby="dlg-title"></dialog>
+
+<noscript><p style="padding:40px">The admin portal needs JavaScript.</p></noscript>
+<script src="../assets/core.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/markdown.js"></script>
+<script src="../assets/admin/admin.js"></script>
+<script src="../assets/admin/people.js"></script>
+<script src="../assets/admin/content.js"></script>
+<script src="../assets/admin/business.js"></script>
+<script>CL.Admin.start();</script>
+<script src="../assets/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professional dashboard | Counsellore</title>
+<meta name="description" content="Your Counsellore appointments, schedule and public profile.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/engine.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+.off-form{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.off-form .f{flex:1 1 200px;margin:0}
+.off-list{list-style:none;margin:16px 0 0;padding:0}
+.off-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line-2);font-size:14.5px}
+.pp{display:grid;grid-template-columns:1fr 330px;gap:20px;align-items:start}
+.pcard{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:30px}
+.pcard small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pcard .top{display:flex;gap:14px;align-items:center;margin:14px 0}
+.pcard h4{font-size:20px}
+.pcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.specs{display:flex;flex-wrap:wrap;gap:8px}
+.specs label{cursor:pointer}.specs input{position:absolute;opacity:0;width:1px;height:1px}
+.specs span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;background:var(--white)}
+.specs input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.specs input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.slot-btn[aria-pressed="true"]{color:var(--teal)}
+.repeat-row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:14px}.repeat-row b{display:block;font-size:15px}.repeat-row span{font-size:13px;color:var(--muted)}.repeat-row.on{border-color:var(--teal);background:var(--teal-50)}
+.av--xl{width:96px;height:96px;font-size:32px}
+.photo-row{display:flex;gap:18px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.photo-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.photo-note-ready{color:var(--teal);font-weight:600}
+.crop{display:grid;justify-items:center;gap:16px}
+.crop-frame{width:280px;height:280px;max-width:100%;border-radius:50%;overflow:hidden;position:relative;background:var(--paper-2);touch-action:none;cursor:grab;box-shadow:0 0 0 1px var(--line)}
+.crop-frame:active{cursor:grabbing}
+.crop-frame canvas{display:block;width:100%;height:100%}
+.crop-zoom{width:280px;max-width:100%;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.crop-zoom input{flex:1;accent-color:var(--teal)}@media (max-width:1000px){.pp{grid-template-columns:1fr}.pcard{position:static}}
+</style>
+</head>
+<body class="app">
+<a class="sr-only" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="side ink">
+    <a href="index.html" class="logo"><img src="assets/logo-white.png" alt="Counsellore. Your Business. Our Expertise."></a>
+    <p class="tag">Professional</p>
+    <nav aria-label="Dashboard">
+      <a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Appointments<span class="c" id="count-up" hidden></span></a>
+      <a href="#schedule" data-v="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>My schedule</a>
+      <a href="#profile" data-v="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Public profile</a>
+      <a href="#" id="view-public"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>See your listing</a>
+    </nav>
+    <a href="#schedule" class="btn btn-white cta-side">Open new slots</a>
+    <div class="me"><div class="av" id="me-av" aria-hidden="true"></div><div><b id="me-name"></b><span id="me-role"></span></div><a href="#" data-signout title="Sign out" aria-label="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></a></div>
+  </aside>
+
+  <main class="app-main" id="main">
+    <section class="view" id="v-today" aria-labelledby="h-today">
+      <div class="page-head"><div><h1 id="h-today"></h1><p id="today-sub"></p></div><a href="#schedule" class="btn btn-ghost">Manage schedule</a></div>
+      <div class="stats" id="stats"></div>
+      <div id="appts"></div>
+    </section>
+
+    <section class="view" id="v-schedule" aria-labelledby="h-sched">
+      <div class="page-head"><div><h1 id="h-sched">My schedule</h1><p>Click a slot to open or close it. Clients can only book open slots. Each call is up to 30 minutes.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-ghost" id="sched-clear">Close all</button><button type="button" class="btn btn-primary" id="sched-save">Save schedule</button></div></div>
+      <div class="repeat-row"><div><b id="repeat-h">Repeat these slots every week</b><span id="repeat-note"></span></div><label class="switch"><input type="checkbox" id="sched-repeat" aria-labelledby="repeat-h" aria-describedby="repeat-note"><span></span></label></div>
+      <div class="week" id="week"></div>
+      <p class="hint" id="sched-note" style="margin:10px 0 24px"></p>
+      <div class="panel" style="max-width:640px">
+        <h3>Days off</h3><p class="muted">No slots open on these dates.</p>
+        <form method="post" id="f-off" class="off-form">
+          <div class="f"><label for="off-date">Date</label><input class="input" type="date" id="off-date" name="date" data-rules="required" data-msg-required="Choose a date"></div>
+          <button type="submit" class="btn btn-soft">Add day off</button>
+        </form>
+        <ul class="off-list" id="off-list"></ul>
+      </div>
+    </section>
+
+    <section class="view" id="v-profile" aria-labelledby="h-prof">
+      <div class="page-head"><div><h1 id="h-prof">Public profile</h1><p>This is what clients see when they choose an expert.</p></div></div>
+      <div class="pp">
+        <form method="post" id="f-pro" class="panel">
+          <h3>Display photo</h3><p class="muted">Shown on your listing and when clients book you. Use a clear, recent headshot.</p>
+          <div class="photo-row">
+            <span class="av av--xl" id="pp-photo-av" aria-hidden="true"></span>
+            <div>
+              <div class="photo-btns">
+                <label class="btn btn-ghost btn-sm" for="pp-photo-file" id="pp-photo-add">Upload photo</label>
+                <input type="file" id="pp-photo-file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+                <button type="button" class="btn btn-link btn-sm" id="pp-photo-edit" hidden>Adjust</button>
+                <button type="button" class="btn btn-link btn-sm" id="pp-photo-remove" hidden>Remove</button>
+              </div>
+              <p class="hint" id="pp-photo-note">JPG, PNG or WebP, up to 8 MB. You can zoom and position it before saving.</p>
+            </div>
+          </div>
+          <h3 style="margin-top:28px">About you</h3><p class="muted">A clear bio and focused specialisations get more bookings.</p>
+          <div class="f"><label for="pp-bio">Bio</label><textarea class="input" id="pp-bio" name="bio" rows="4" maxlength="400" data-rules="required min" data-min="40" data-msg-required="Write a short bio" data-msg-min="Write at least 40 characters"></textarea><div class="hint"><span id="bio-count">0</span> of 400 characters</div></div>
+          <fieldset class="f" style="border:0;padding:0;margin-inline:0"><legend style="font-weight:600;font-size:13.5px;margin-bottom:4px">Specialisations</legend><p class="hint" style="margin-bottom:12px">Choose your main areas, then tick what you handle under each. Clients find you by these.</p><div id="pp-specs"></div></fieldset>
+          <div class="grid2"><div class="f"><label for="pp-lang">Languages</label><input class="input" id="pp-lang" name="languages" data-rules="required" data-msg-required="Add at least one language" placeholder="English, Hindi, Gujarati"></div>
+            <div class="f"><label for="pp-years">Years in practice</label><select class="input" id="pp-years" name="years"><option>0–2</option><option>3–5</option><option>6–10</option><option>10+</option></select></div></div>
+          <button class="btn btn-primary" type="submit">Save profile</button>
+        </form>
+        <aside class="pcard" aria-labelledby="pv-h"><small id="pv-h">Preview</small><div id="preview"></div></aside>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="assets/core.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/specs.js"></script>
+<script src="assets/pages/pro.js"></script>
+<script src="assets/motion.js"></script>
+</body>
+</html>

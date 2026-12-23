@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join Counsellore as a CA, CS or Lawyer | For professionals</title>
+<meta name="description" content="Verified Chartered Accountants, Company Secretaries and Lawyers: take paid consultations from clients across India, on your own schedule. Apply to join Counsellore.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/engine.css">
+<style>
+.pro-hero{background:var(--grad-deep);color:#fff;padding:64px 0 72px;position:relative;overflow:hidden;isolation:isolate;margin:0 20px;border-radius:0 0 36px 36px}
+.pro-hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 80% 20%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 80% 20%,#000 10%,transparent 75%)}
+.pro-hero::after{content:"";position:absolute;z-index:-1;right:-140px;top:-160px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 70px rgba(255,255,255,.02),0 0 0 140px rgba(255,255,255,.015),inset 0 0 160px rgba(127,209,197,.18);animation:cl-spin-slow 60s linear infinite}
+.pro-hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;position:relative;z-index:1}
+.pro-hero h1{color:#fff}
+.pro-hero h1 em{color:var(--teal-300)}
+.pro-hero .lead{color:#b9cdc9;margin:20px 0 28px}
+.pro-hero .crumbs{color:#8fa9a5}
+.prev{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);color:#fff;border-radius:28px;padding:22px;box-shadow:0 40px 80px -24px rgba(0,0,0,.55);perspective:900px}
+.prev small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-300)}
+.prev .call{background:var(--paper);color:var(--ink);border-radius:18px;padding:15px 16px;margin-top:12px;display:flex;gap:14px;align-items:center;position:relative;transition:transform .4s var(--ease);box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.prev .call:nth-child(3){margin-left:18px}.prev .call:nth-child(4){margin-left:36px}
+.prev .call .t{font-family:var(--display);font-weight:700;font-size:20px;width:64px;color:var(--teal-700)}
+.prev .call b{display:block;font-size:14.5px}.prev .call span{font-size:12.5px;color:var(--muted)}
+.prev .call .chip{margin-left:auto}
+.benefits .card{padding:24px}
+.benefits .card h3{font-size:21px;margin:16px 0 8px}
+.benefits .card p{font-size:14.5px;color:var(--muted)}
+.benefits .ic{width:46px;height:46px;border-radius:14px;background:var(--grad-teal);color:#fff;display:grid;place-items:center;box-shadow:var(--glow)}
+.benefits .ic svg{width:22px;height:22px}
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.need div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 56px;font-size:14.5px;position:relative;transition:border-color .25s}
+.need div::before{content:"✓";position:absolute;left:18px;top:18px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--teal-50);color:var(--teal)}
+.need div:hover{border-color:rgba(8,111,101,.4)}
+.need b{display:block;font-size:15px;margin-bottom:2px}
+.need span{color:var(--muted);font-size:13px}
+/* wizard */
+.apply{display:grid;grid-template-columns:290px minmax(0,1fr);background:var(--white);border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.rail{background:var(--grad-deep);color:#cfe0dd;padding:32px 26px;position:relative;overflow:hidden;isolation:isolate}
+.rail::after{content:"";position:absolute;z-index:-1;left:-80px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(127,209,197,.25),transparent 65%)}
+.rail h3{font-size:24px;margin-bottom:22px;color:#fff}
+.rail ol{list-style:none;display:grid;gap:4px;counter-reset:r}
+.rail li{counter-increment:r;display:flex;gap:12px;align-items:center;padding:10px 0;font-weight:500;color:#8fb0ab;font-size:14.5px;transition:color .3s}
+.rail li::before{content:counter(r);width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:13px;flex:none;transition:.3s}
+.rail li.on{color:#fff}.rail li.on::before{border-color:var(--teal-300);color:var(--teal-300);box-shadow:0 0 0 5px rgba(127,209,197,.14)}
+.rail li.done{color:#cfe0dd}.rail li.done::before{content:"✓";background:var(--teal-300);border-color:var(--teal-300);color:var(--teal-900)}
+.rail p{font-size:13px;color:#8fb0ab;margin-top:24px}
+.rail p a{color:#fff}
+.pane{padding:34px 40px}
+.stepv{display:none}.stepv.on{display:block;animation:f .4s var(--ease)}
+@keyframes f{from{opacity:0;transform:translateX(14px)}}
+.stepv h4{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.stepv>p{color:var(--muted);margin-bottom:22px;font-size:14.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.prof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.prof label{cursor:pointer}.prof input{display:none}
+.prof span{display:block;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;font-weight:600;transition:.2s}
+.prof span:hover{border-color:var(--teal)}
+.prof span small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.prof input:checked+span{border-color:var(--teal);background:var(--teal-50);color:var(--teal);box-shadow:0 0 0 3px var(--teal-50)}
+.specs{display:flex;flex-wrap:wrap;gap:8px}
+.specs label{cursor:pointer}.specs input{display:none}
+.specs span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;transition:.15s}
+.specs input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.drop{border:1.5px dashed var(--line);border-radius:16px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px;background:var(--paper);transition:.2s;cursor:pointer}
+.drop:hover{border-color:var(--teal);background:var(--teal-50)}
+.drop b{display:block;font-size:14.5px}.drop span{font-size:12.5px;color:var(--muted)}
+.drop input{display:none}
+.drop .btn{flex:none}
+.drop.ok{border-style:solid;border-color:var(--teal);background:var(--teal-50)}
+.nav-btns{display:flex;justify-content:space-between;margin-top:26px;padding-top:20px;border-top:1px solid var(--line-2)}
+.done-v{text-align:center;padding:30px 10px}
+.done-v .ok{width:72px;height:72px;border-radius:50%;background:var(--grad-teal);color:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:var(--glow)}
+.faq-cols{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px;align-items:start}
+.faq-cols .s-head{position:sticky;top:calc(var(--nav-h) + 24px);margin:0}
+@media (max-width:1000px){.pro-hero{margin:0 14px}.pro-hero .wrap,.apply,.faq-cols{grid-template-columns:minmax(0,1fr)}.faq-cols .s-head{position:static}.rail{padding:20px}.rail ol{grid-template-columns:repeat(4,auto);overflow-x:auto}.rail li{font-size:0;gap:0}.rail p,.rail h3{display:none}.need{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pro-hero{margin:0;border-radius:0 0 28px 28px;padding:40px 0 48px}.pane{padding:24px}.two,.prof,.need{grid-template-columns:1fr}.prev .call:nth-child(n){margin-left:0}.f[style*="max-width:50%"]{max-width:none!important}}
+@media (min-width:1001px){.benefits{grid-template-columns:repeat(6,minmax(0,1fr))}.benefits>*{grid-column:span 2}.benefits>:nth-child(n+4){grid-column:span 3}}
+</style>
+</head>
+<body data-page="pros">
+<div id="site-header"></div>
+
+<section class="pro-hero">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="index.html">Home</a><span>/</span>For professionals</div>
+      <h1 style="margin-top:16px">Clients who need you, <em>on your schedule.</em></h1>
+      <p class="lead">Join Counsellore's network of verified Chartered Accountants, Company Secretaries and Lawyers. Set your availability, and clients from across India book paid consultations with you.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#apply" class="btn btn-white btn-lg">Apply to join →</a><a href="login.html?pro=1" class="btn btn-outline-white btn-lg">Professional sign in</a></div>
+    </div>
+    <div class="prev rv rv-r" data-tilt="4">
+      <small>Your day on Counsellore</small>
+      <div class="call"><div class="t">11:00</div><div><b>GST notice reply</b><span>Client in Pune · GSTR-3B mismatch</span></div><span class="chip">Confirmed</span></div>
+      <div class="call"><div class="t">2:30</div><div><b>Old vs new tax regime</b><span>Client in Surat · Salaried + rental income</span></div><span class="chip">Confirmed</span></div>
+      <div class="call"><div class="t">5:00</div><div><b>Advance tax for freelancer</b><span>Client in Bengaluru · Design consultant</span></div><span class="chip gold">New</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="s-head rv"><div><span class="eyebrow">Why join</span><h2>Spend your time advising,<br>not chasing clients.</h2></div><p>Counsellore brings you people who already know they need a professional, with their question written down before the call.</p></div>
+    <div class="grid-3 benefits">
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11l2 2 4-4"/></svg></div><h3>Clients come to you</h3><p>People across India find you by specialisation and book a slot directly. No cold outreach.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Your schedule</h3><p>Open the slots that suit you. Block days off. You're never booked outside the hours you set.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></div><h3>Prepared clients</h3><p>Every booking comes with the client's question, so you walk into the call knowing what it's about.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div><h3>Paid before the call</h3><p>Clients pay when they book. No invoicing, no follow-ups for payment.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>A verified profile</h3><p>Your profile shows that you're verified with ICAI, ICSI or the Bar Council, which builds trust before the first call.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="panel-dark">
+  <div class="wrap">
+    <div class="s-head rv"><div><span class="eyebrow">How joining works</span><h2>From application to first call.</h2></div><p>We verify every professional before their profile goes live. It protects clients, and it protects your reputation.</p></div>
+    <div class="steps">
+      <div class="step rv"><span class="n">01</span><h3>Apply</h3><p>Share your profession, membership number, specialisations and documents.</p></div>
+      <div class="step rv"><span class="n">02</span><h3>Get verified</h3><p>We check your details against ICAI, ICSI or Bar Council records.</p></div>
+      <div class="step rv"><span class="n">03</span><h3>Open your slots</h3><p>Set the days and times you're available for calls.</p></div>
+      <div class="step rv"><span class="n">04</span><h3>Take calls</h3><p>Clients book, pay and share their question. You call them at the slot.</p></div>
+    </div>
+  </div>
+</div>
+
+<section class="s tight">
+  <div class="wrap">
+    <div class="s-head rv"><div><span class="eyebrow">Keep these ready</span><h2>What you'll need to apply.</h2></div><p>It takes about 10 minutes if you have these at hand. PDFs or clear photos are fine.</p></div>
+    <div class="need rv">
+      <div><b>Membership number</b><span>ICAI, ICSI or Bar Council</span></div>
+      <div><b>Membership certificate</b><span>PDF or image</span></div>
+      <div><b>PAN card</b><span>As government ID</span></div>
+      <div><b>Bank account details</b><span>Cancelled cheque or bank letter, for payouts</span></div>
+      <div><b>Certificate of practice</b><span>If you hold one</span></div>
+      <div><b>GST certificate</b><span>Only if you're GST-registered</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s flush-top" id="apply">
+  <div class="wrap">
+    <div class="apply rv">
+      <div class="rail">
+        <h3>Apply to join</h3>
+        <ol id="rail"><li class="on">About you</li><li>Expertise</li><li>Documents</li><li>Account</li></ol>
+        <p>Your documents are used only for verification and stored securely. See our <a href="privacy.html" style="text-decoration:underline">privacy policy</a>.</p>
+      </div>
+      <div class="pane">
+        <form id="wiz" onsubmit="event.preventDefault()">
+          <div class="stepv on">
+            <h4>About you</h4><p>Tell us who you are and how you're registered.</p>
+            <div class="f"><label>Profession</label>
+              <div class="prof">
+                <label><input type="radio" name="prof" value="ca" checked><span>CA<small>Chartered Accountant</small></span></label>
+                <label><input type="radio" name="prof" value="cs"><span>CS<small>Company Secretary</small></span></label>
+                <label><input type="radio" name="prof" value="lawyer"><span>Lawyer<small>Advocate</small></span></label>
+              </div>
+            </div>
+            <div class="two">
+              <div class="f"><label for="a-name">Full name <span class="opt">(as on membership)</span></label><input class="input" id="a-name" autocomplete="name" required></div>
+              <div class="f"><label for="a-mem">Membership number</label><input class="input" id="a-mem" required placeholder="e.g. 123456"></div>
+            </div>
+            <div class="two">
+              <div class="f"><label for="a-email">Email</label><input class="input" id="a-email" type="email" autocomplete="email" required></div>
+              <div class="f"><label for="a-phone">Phone</label><input class="input" id="a-phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 ]{10,16}" title="A 10-digit mobile number" placeholder="+91"></div>
+            </div>
+            <div class="f" style="max-width:50%"><label for="a-dob">Date of birth</label><input class="input" id="a-dob" type="date" required></div>
+          </div>
+
+          <div class="stepv">
+            <h4>Your expertise</h4><p>Pick the areas you want clients to find you for, and what you handle in each.</p>
+            <fieldset class="f" style="border:0;padding:0;margin-inline:0"><legend style="font-weight:600;font-size:14px;margin-bottom:4px">Specialisations</legend><p class="hint" style="margin-bottom:12px">Choose your main areas, then tick what you handle under each. Clients find you by these.</p><div id="specs"></div></fieldset>
+            <div class="f"><label for="a-bio">Short bio <span class="opt">(shown on your profile)</span></label><textarea class="input" id="a-bio" rows="4" required minlength="40" placeholder="e.g. Practising CA for 8 years, focused on income tax for salaried people and freelancers, and GST for small businesses."></textarea></div>
+            <div class="two">
+              <div class="f"><label for="a-years">Years in practice</label><select class="input" id="a-years"><option>0–2</option><option>3–5</option><option>6–10</option><option>10+</option></select></div>
+              <div class="f"><label for="a-lang">Languages for calls</label><input class="input" id="a-lang" required placeholder="English, Hindi, Gujarati"></div>
+            </div>
+          </div>
+
+          <div class="stepv">
+            <h4>Verification documents</h4><p>We use these only to verify your registration and set up payouts.</p>
+            <label class="drop"><div><b>Membership certificate</b><span>PDF or image · required</span></div><input type="file" id="d-mem" data-doc="Membership certificate" accept="image/*,.pdf" required><span class="btn btn-ghost btn-sm">Upload</span></label>
+            <label class="drop"><div><b>PAN card</b><span>PDF or image · required</span></div><input type="file" id="d-pan" data-doc="PAN card" accept="image/*,.pdf" required><span class="btn btn-ghost btn-sm">Upload</span></label>
+            <label class="drop"><div><b>Bank account details</b><span>Cancelled cheque or bank letter · required</span></div><input type="file" id="d-bank" data-doc="Bank account proof" accept="image/*,.pdf" required><span class="btn btn-ghost btn-sm">Upload</span></label>
+            <label class="drop"><div><b>Certificate of practice</b><span>Optional</span></div><input type="file" id="d-cop" data-doc="Certificate of practice" accept="image/*,.pdf"><span class="btn btn-ghost btn-sm">Upload</span></label>
+            <label class="check" style="margin-top:6px"><input type="checkbox" id="gst"> I'm registered for GST</label>
+            <div id="gstbox" style="display:none;margin-top:14px">
+              <div class="f"><label for="a-gstin">GSTIN</label><input class="input" id="a-gstin" maxlength="15" placeholder="22AAAAA0000A1Z5"></div>
+              <label class="drop"><div><b>GST certificate</b><span>PDF or image</span></div><input type="file" id="d-gst" data-doc="GST certificate" accept="image/*,.pdf"><span class="btn btn-ghost btn-sm">Upload</span></label>
+            </div>
+          </div>
+
+          <div class="stepv">
+            <h4>Create your account</h4><p>You'll use this to sign in, manage your slots and see your bookings.</p>
+            <div class="two">
+              <div class="f"><label for="a-pass">Password</label><input class="input" id="a-pass" type="password" autocomplete="new-password" minlength="8" required></div>
+              <div class="f"><label for="a-pass2">Confirm password</label><input class="input" id="a-pass2" type="password" autocomplete="new-password" minlength="8" required></div>
+            </div>
+            <label class="check"><input type="checkbox" id="a-terms" required> I agree to the <a href="terms.html" style="text-decoration:underline">professional terms</a> and confirm the details I've given are accurate.</label>
+          </div>
+
+          <div class="stepv">
+            <div class="done-v"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <h4>Application received</h4><p class="muted" id="done-msg" style="max-width:460px;margin:8px auto 24px">We'll verify your registration and email you as soon as your profile is approved. Then you can open your first slots.</p>
+              <a href="index.html" class="btn btn-primary">Back to Counsellore</a></div>
+          </div>
+
+          <div class="nav-btns" id="navb"><button type="button" class="btn btn-ghost" id="back" style="visibility:hidden">← Back</button><button type="button" class="btn btn-primary" id="next">Continue →</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap faq-cols">
+    <div class="s-head"><div><span class="eyebrow">FAQ</span><h2>Questions from professionals</h2></div></div>
+    <div>
+      <details class="q"><summary>How long does verification take? <span class="pm">+</span></summary><p>We check your membership details against the registration body and review your documents. We'll email you as soon as you're approved.</p></details>
+      <details class="q"><summary>How and when do I get paid? <span class="pm">+</span></summary><p>Clients pay when they book. Payouts go to the bank account you register, on the schedule set out in the <span class="ph">[professional terms: payout amount per consultation and payout cycle]</span>.</p></details>
+      <details class="q"><summary>Do I have to take a minimum number of calls? <span class="pm">+</span></summary><p>No. You decide which slots to open. If you open none, you won't be booked.</p></details>
+      <details class="q"><summary>Can clients engage me beyond the consultation? <span class="pm">+</span></summary><p>Yes. The consultation is a call. Any further engagement, such as filing or drafting, is agreed directly between you and the client.</p></details>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/core.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/specs.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
+<script>
+const specs=document.getElementById('specs');
+let picker;
+function drawSpecs(){picker=CL.specPicker(specs,document.querySelector('[name=prof]:checked').value,{majors:[],subs:{}})}
+document.querySelectorAll('[name=prof]').forEach(r=>r.onchange=drawSpecs);drawSpecs();
+document.getElementById('gst').onchange=e=>document.getElementById('gstbox').style.display=e.target.checked?'block':'none';
+document.querySelectorAll('.drop input').forEach(i=>i.onchange=()=>{if(i.files[0]){const d=i.closest('.drop');d.classList.add('ok');d.querySelector('span:not(.btn)').textContent=i.files[0].name;d.querySelector('.btn').textContent='Change'}});
+let step=0;const views=[...document.querySelectorAll('.stepv')],rail=[...document.querySelectorAll('#rail li')];
+function invalid(view){
+  const bad=[...view.querySelectorAll('input[required],textarea[required]')].find(i=>!i.checkValidity());
+  if(bad&&bad.type==='file'){const d=bad.closest('.drop');CL.toast('Upload your '+bad.dataset.doc.toLowerCase(),'error');d.style.borderColor='var(--red)';d.scrollIntoView({block:'center'});return true}
+  if(bad){bad.reportValidity();return true}
+  return false;
+}
+function go(n){
+  if(n>step){
+    if(invalid(views[step]))return;
+    if(step===1){const m=picker.problem();if(m){CL.toast(m,'error');return}}
+    if(step===2&&document.getElementById('gst').checked&&!/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z][0-9A-Z]{2}$/i.test(document.getElementById('a-gstin').value.trim())){CL.toast('Enter a valid 15-character GSTIN','error');document.getElementById('a-gstin').focus();return}
+    if(step===3&&document.getElementById('a-pass').value!==document.getElementById('a-pass2').value){CL.toast('The passwords do not match','error');document.getElementById('a-pass2').focus();return}
+    if(step===3)submit();
+  }
+  step=n;views.forEach((v,i)=>v.classList.toggle('on',i===step));
+  rail.forEach((l,i)=>{l.classList.toggle('on',i===step);l.classList.toggle('done',i<step)});
+  document.getElementById('back').style.visibility=step>0&&step<4?'visible':'hidden';
+  document.getElementById('next').textContent=step===3?'Submit application':'Continue →';
+  document.getElementById('navb').style.display=step===4?'none':'flex';
+  document.getElementById('apply').scrollIntoView({behavior:'smooth'});
+}
+/* Saves the application for review in the admin portal (Professionals > Applications).
+   On the live site, post everything (with the files) to profreg_code.php instead. */
+function submit(){
+  const v=id=>document.getElementById(id).value.trim();
+  const ref=CL.uid('APP');
+  const apps=CL.store.get('applications',[]);
+  apps.push({ref,status:'pending',submittedAt:new Date().toISOString(),
+    profession:document.querySelector('[name=prof]:checked').value,name:v('a-name'),membership:v('a-mem'),email:v('a-email').toLowerCase(),
+    phone:CL.normalisePhone(v('a-phone')),dob:v('a-dob'),bio:v('a-bio'),years:v('a-years'),languages:v('a-lang'),
+    specialisations:picker.value().majors,subs:picker.value().subs,
+    gstin:document.getElementById('gst').checked?v('a-gstin').toUpperCase():'',
+    documents:[...document.querySelectorAll('input[data-doc]')].filter(i=>i.files&&i.files[0]).map(i=>({type:i.dataset.doc,name:i.files[0].name,size:i.files[0].size}))});
+  CL.store.set('applications',apps);
+  document.getElementById('done-msg').textContent='Thank you, '+v('a-name').split(' ')[0]+'. Your reference is '+ref+'. We will verify your registration and email '+v('a-email')+' as soon as your profile is approved. Then you can open your first slots.';
+}
+document.getElementById('next').onclick=()=>go(step+1);
+document.getElementById('back').onclick=()=>go(step-1);
+</script>
+</body>
+</html>

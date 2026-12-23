@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Counsellore</title>
+<meta name="description" content="Sign in to see your consultations and invoices, or create a Counsellore account.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/engine.css">
+<style>
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.aside{background:var(--grad-deep);color:#fff;padding:44px 52px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;margin:12px;border-radius:30px}
+.aside::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 100% 100%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 100% 100%,#000,transparent 70%)}
+.aside canvas{position:absolute;right:-22%;bottom:-24%;width:min(620px,95%);aspect-ratio:1;z-index:-1;pointer-events:none;opacity:.9}
+.aside img{height:48px;width:auto;align-self:flex-start}
+.aside .mid{margin:auto 0;position:relative;z-index:1;max-width:460px}
+.aside h2{color:#fff;font-size:clamp(28px,3vw,40px);margin-bottom:26px}
+.aside ul{list-style:none;display:grid;gap:12px;font-size:15px;color:#d6e6e3}
+.aside li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 16px;backdrop-filter:blur(8px)}
+.aside li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--teal-300);color:var(--teal-900);font-weight:700}
+.aside .foot{font-size:13px;color:#8fb0ab;position:relative;z-index:1;display:flex;gap:14px}
+.aside .foot a{color:#cfe0dd}
+.main{display:flex;flex-direction:column;padding:28px 52px;position:relative}
+.main::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px 360px at 90% 0%,rgba(8,111,101,.10),transparent 70%)}
+.main .top{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:12px;flex-wrap:wrap}
+.main .top a{color:var(--ink-2);font-weight:500;transition:color .2s}
+.main .top a:hover{color:var(--teal)}
+.box{max-width:450px;width:100%;margin:auto;padding:28px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:28px}
+.tabs button{border:0;background:none;padding:11px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--ink-2);cursor:pointer;transition:.25s}
+.tabs button[aria-selected="true"]{background:var(--grad-teal);color:#fff;box-shadow:0 8px 18px -10px rgba(8,111,101,.8)}
+.box h1{font-size:34px;margin-bottom:8px}
+.box .sub{color:var(--muted);margin-bottom:24px}
+.box>section{animation:cl-open .4s var(--ease)}
+.pw{position:relative}
+.pw .input{padding-right:70px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--teal);font-size:13px;font-weight:600;cursor:pointer;padding:8px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 20px;font-size:14px;gap:10px;flex-wrap:wrap}
+.alt{text-align:center;font-size:14px;color:var(--muted);margin-top:20px}
+.pro{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;display:flex;justify-content:space-between;align-items:center;font-size:14px;background:var(--white);gap:12px;transition:border-color .25s,box-shadow .3s}
+.pro b{display:block}.pro span{color:var(--muted);font-size:13px}
+.pro:hover{border-color:rgba(8,111,101,.45);box-shadow:var(--shadow)}
+@media (max-width:900px){.auth{grid-template-columns:minmax(0,1fr)}.aside{display:none}.main{padding:22px 20px}}
+</style>
+</head>
+<body>
+<div class="auth">
+  <aside class="aside">
+    <canvas data-globe="dark" aria-hidden="true"></canvas>
+    <a href="index.html"><img src="assets/logo-white.png" alt="Counsellore. Your Business. Our Expertise."></a>
+    <div class="mid">
+      <h2 id="pitch-h">Your bookings, invoices and experts, in one place.</h2>
+      <ul id="pitch-list">
+        <li>See your upcoming call and reschedule if plans change</li>
+        <li>Download a GST invoice for every consultation</li>
+        <li>Book the same expert again in two clicks</li>
+        <li>Get WhatsApp reminders before every call</li>
+      </ul>
+    </div>
+    <div class="foot">© Counsellore <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="top"><a href="index.html">← Back to Counsellore</a><a href="experts.html">Browse experts without signing in</a></div>
+    <div class="box">
+      <div class="tabs" role="tablist" aria-label="Account" id="tabs">
+        <button type="button" role="tab" id="tab-in" aria-controls="v-in" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="tab-up" aria-controls="v-up" aria-selected="false">Create account</button>
+      </div>
+
+      <section id="v-signed" hidden>
+        <h1>You're signed in</h1>
+        <p class="sub" id="signed-as"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" id="signed-go" href="account.html">Go to my account</a><button type="button" class="btn btn-ghost" id="signed-out">Sign out</button></div>
+      </section>
+
+      <section id="v-in" role="tabpanel" aria-labelledby="tab-in">
+        <h1 id="in-title">Welcome back.</h1>
+        <p class="sub" id="in-sub">Sign in to see your consultations and invoices.</p>
+        <form method="post" id="f-in">
+          <div class="f" id="pro-who" hidden><label for="in-pro">Your Counsellore profile</label><select class="input" id="in-pro" name="expertId"></select><div class="hint">On the live site this is linked to your account automatically.</div></div>
+          <div class="f"><label for="in-email">Email</label><input class="input" id="in-email" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div>
+          <div class="f"><label for="in-pass">Password</label><div class="pw"><input class="input" id="in-pass" name="password" type="password" autocomplete="current-password" data-rules="required" data-msg-required="Enter your password"><button type="button" data-show="in-pass" aria-pressed="false">Show</button></div></div>
+          <div class="row"><label class="check"><input type="checkbox" name="remember" checked> Keep me signed in</label><button type="button" class="btn btn-link btn-sm" data-view="forgot">Forgot password?</button></div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="v-up" role="tabpanel" aria-labelledby="tab-up" hidden>
+        <h1>Create your account.</h1>
+        <p class="sub">It takes a minute. You only pay when you book a consultation.</p>
+        <form method="post" id="f-up">
+          <div class="f"><label for="up-name">Full name</label><input class="input" id="up-name" name="name" autocomplete="name" data-rules="required" data-msg-required="Enter your full name"></div>
+          <div class="grid-2">
+            <div class="f"><label for="up-email">Email</label><input class="input" id="up-email" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div>
+            <div class="f"><label for="up-phone">Phone (WhatsApp)</label><input class="input" id="up-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-rules="required phone" data-msg-required="Enter your mobile number" placeholder="+91"></div>
+          </div>
+          <div class="f"><label for="up-pass">Password</label><div class="pw"><input class="input" id="up-pass" name="password" type="password" autocomplete="new-password" data-rules="required min" data-min="8" data-msg-required="Create a password" data-msg-min="Use at least 8 characters"><button type="button" data-show="up-pass" aria-pressed="false">Show</button></div><div class="hint">At least 8 characters.</div></div>
+          <label class="check" style="margin-bottom:22px"><input type="checkbox" id="up-terms" name="terms" data-rules="checked" data-msg-checked="Agree to the terms to create an account"> I agree to the <a href="terms.html" style="text-decoration:underline">terms of use</a> and <a href="privacy.html" style="text-decoration:underline">privacy policy</a>.</label>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+        </form>
+      </section>
+
+      <section id="v-otp" hidden>
+        <h1 id="otp-h">Verify your WhatsApp number</h1>
+        <p class="sub" id="otp-sub">Enter the code we send you to finish setting up your account.</p>
+        <div id="otp-host"></div>
+        <p class="alt"><button type="button" class="btn btn-link btn-sm" data-view="in">Back to sign in</button></p>
+      </section>
+
+      <section id="v-forgot" hidden>
+        <h1>Reset your password</h1>
+        <p class="sub">Enter the email you signed up with. We'll send a code to your WhatsApp so you can set a new password.</p>
+        <form method="post" id="f-forgot"><div class="f"><label for="fg-email">Email</label><input class="input" id="fg-email" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div><button class="btn btn-primary btn-block" type="submit">Send code on WhatsApp</button></form>
+        <p class="alt"><button type="button" class="btn btn-link btn-sm" data-view="in">Back to sign in</button></p>
+      </section>
+
+      <section id="v-resend" hidden>
+        <h1>Resend verification email</h1>
+        <p class="sub">We'll send a fresh link to confirm your email address.</p>
+        <form method="post" id="f-resend"><div class="f"><label for="rs-email">Email</label><input class="input" id="rs-email" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div><button class="btn btn-primary btn-block" type="submit">Send verification email</button></form>
+        <p class="alt"><button type="button" class="btn btn-link btn-sm" data-view="in">Back to sign in</button></p>
+      </section>
+
+      <section id="v-sent" hidden>
+        <h1>Check your email</h1>
+        <p class="sub" id="sent-msg"></p>
+        <p class="alt"><button type="button" class="btn btn-link btn-sm" data-view="in">Back to sign in</button></p>
+      </section>
+
+      <a class="pro" id="switch" href="login.html?pro=1"><div><b>Are you a CA, CS or Lawyer?</b><span>Sign in to your professional account</span></div><span class="btn btn-ghost btn-sm">Professional login</span></a>
+    </div>
+  </main>
+</div>
+<script src="assets/core.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/pages/login.js"></script>
+<script src="assets/motion.js"></script>
+</body>
+</html>

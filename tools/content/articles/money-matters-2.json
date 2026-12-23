@@ -1,0 +1,333 @@
+{
+ "source": "Published\\Money matters not taught in school\\Money matters part 2.docx",
+ "docTitle": null,
+ "blocks": [
+  {
+   "t": "p",
+   "text": "School taught us Pythagoras. Nobody taught us how to get a bank loan. Welcome to Money Matters They Never Taught You, where business finance finally starts making sense."
+  },
+  {
+   "t": "h2",
+   "text": "Chapter 3: Stop Applying for the Wrong Loan"
+  },
+  {
+   "t": "p",
+   "text": "Applying for every loan is like proposing to everyone and hoping someone says yes."
+  },
+  {
+   "t": "p",
+   "text": "A term loan won&#x27;t solve your cash flow problems, and a working capital loan won&#x27;t build your factory. Wrong problem, wrong solution."
+  },
+  {
+   "t": "p",
+   "text": "One of the biggest mistakes made by entrepreneurs is applying for a generic &quot;business loan&quot; without understanding the purpose of funding. Banks offer a wide range of financial products, each designed to solve a specific business requirement. Choosing the wrong product can increase borrowing costs, create unnecessary repayment pressure, and affect the company&#x27;s cash flow. The first step before approaching any lender should always be identifying why the funds are required, not which bank offers the lowest interest rate."
+  },
+  {
+   "t": "h2",
+   "text": "Every business need requires a different funding product"
+  },
+  {
+   "t": "p",
+   "text": "Think of business funding like choosing the right tool for a job. A screwdriver cannot replace a hammer, and similarly, a term loan cannot replace a working capital facility. Each funding product has a different repayment structure, tenure, security requirement, and purpose."
+  },
+  {
+   "t": "p",
+   "text": "Instead of asking, &quot;Which loan should I take?&quot;, entrepreneurs should ask, &quot;What am I trying to finance?&quot;"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "<strong>Business Requirement</strong>",
+     "<strong>Ideal Funding Product</strong>",
+     "<strong>Why It Is Suitable</strong>",
+     "<strong>Typical Tenure</strong>"
+    ],
+    [
+     "Purchase machinery or equipment",
+     "Term Loan",
+     "Long term assets generate income over several years, so repayment should also be spread over a longer period",
+     "3–10 years"
+    ],
+    [
+     "Purchase inventory or raw material",
+     "Working Capital / Cash Credit",
+     "Inventory is continuously purchased and sold, requiring a revolving credit facility instead of fixed EMIs",
+     "Renewable annually"
+    ],
+    [
+     "Customer pays after 60–120 days",
+     "Invoice Discounting / Factoring",
+     "Converts outstanding invoices into immediate cash, improving liquidity",
+     "Till invoice maturity"
+    ],
+    [
+     "Finance purchases from suppliers",
+     "Channel Finance / Vendor Finance",
+     "Bank pays suppliers directly, allowing the business to purchase materials without immediate cash outflow",
+     "30–180 days"
+    ],
+    [
+     "Own commercial property earning rental income",
+     "Lease Rental Discounting (LRD)",
+     "Loan is sanctioned against future rental income from leased commercial property",
+     "5–15 years"
+    ],
+    [
+     "Set up a new manufacturing plant or factory",
+     "Project Finance",
+     "Finances the complete project including land, building, machinery, and related costs",
+     "7–15 years"
+    ],
+    [
+     "Business has no collateral",
+     "CGTMSE Loan",
+     "Government backed guarantee scheme enabling eligible MSMEs to obtain collateral free loans",
+     "As per loan type"
+    ],
+    [
+     "Purchase commercial property",
+     "Commercial Property Loan",
+     "Designed specifically for buying offices, factories, warehouses, or commercial premises",
+     "7–15 years"
+    ],
+    [
+     "Import machinery or raw materials",
+     "Letter of Credit (LC)",
+     "Ensures payment security for suppliers while improving buyer credibility",
+     "Up to 180 days"
+    ],
+    [
+     "Provide security for contracts",
+     "Bank Guarantee (BG)",
+     "Guarantees performance or payment obligations without blocking working capital",
+     "As per contract"
+    ],
+    [
+     "Expand an existing business",
+     "Term Loan / Project Finance",
+     "Depends on whether expansion involves fixed assets or a completely new project",
+     "5–10 years"
+    ],
+    [
+     "Seasonal increase in inventory",
+     "Working Capital Demand Loan",
+     "Meets temporary funding requirements during peak business seasons",
+     "Up to 12 months"
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Understanding different types of business loans"
+  },
+  {
+   "t": "h2",
+   "text": "1. Term Loan"
+  },
+  {
+   "t": "p",
+   "text": "A term loan is used to finance long term assets such as machinery, factory buildings, equipment, vehicles, or business expansion. The loan is repaid through fixed monthly or quarterly instalments over several years. Since these assets generate income over a long period, a longer repayment schedule keeps the business&#x27;s cash flow comfortable."
+  },
+  {
+   "t": "p",
+   "text": "Best suited for: Machinery purchase, factory construction, expansion projects."
+  },
+  {
+   "t": "h2",
+   "text": "2. Working Capital Loan / Cash Credit"
+  },
+  {
+   "t": "p",
+   "text": "Working capital finance is meant for daily business operations such as purchasing raw materials, maintaining inventory, paying salaries, or meeting operational expenses. Unlike a term loan, businesses can withdraw funds whenever required and pay interest only on the amount utilised."
+  },
+  {
+   "t": "p",
+   "text": "Best suited for: Manufacturers, traders, wholesalers, and seasonal businesses."
+  },
+  {
+   "t": "h2",
+   "text": "3. Invoice Discounting / Factoring"
+  },
+  {
+   "t": "p",
+   "text": "Many businesses sell goods on credit and receive payment after 60–120 days. Instead of waiting for customers to pay, they can discount their invoices with a bank or financial institution and receive immediate funds. This improves liquidity without increasing long term debt."
+  },
+  {
+   "t": "p",
+   "text": "Best suited for: Businesses supplying to corporates with long credit periods."
+  },
+  {
+   "t": "h2",
+   "text": "4. Channel Finance / Vendor Finance"
+  },
+  {
+   "t": "p",
+   "text": "Channel finance helps businesses purchase goods from suppliers without making immediate payment. The bank pays the supplier directly, and the borrower repays the bank after selling the goods. This improves the working capital cycle and strengthens supplier relationships."
+  },
+  {
+   "t": "p",
+   "text": "Best suited for: Dealers, distributors, manufacturers, and supply chain businesses."
+  },
+  {
+   "t": "h2",
+   "text": "5. Lease Rental Discounting (LRD)"
+  },
+  {
+   "t": "p",
+   "text": "Businesses or individuals owning leased commercial properties can obtain finance against future rental income. The expected rental receipts are considered while assessing repayment capacity, allowing owners to unlock the value of their rental assets without selling the property."
+  },
+  {
+   "t": "p",
+   "text": "Best suited for: Owners of leased offices, shopping complexes, warehouses, and commercial buildings."
+  },
+  {
+   "t": "h2",
+   "text": "6. Project Finance"
+  },
+  {
+   "t": "p",
+   "text": "Project finance is used when establishing a completely new manufacturing plant, infrastructure project, or large industrial facility. Banks finance the total project cost, including land, building, machinery, utilities, and pre-operative expenses. The loan is structured based on the projected cash flows of the project."
+  },
+  {
+   "t": "p",
+   "text": "Best suited for: Manufacturing units, infrastructure projects, renewable energy, hospitals, hotels, and large industrial ventures."
+  },
+  {
+   "t": "h2",
+   "text": "7. CGTMSE Loan"
+  },
+  {
+   "t": "p",
+   "text": "The Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE) enables eligible MSMEs to obtain collateral free loans. Under this scheme, the government provides a guarantee to the lending institution, reducing the bank&#x27;s credit risk. However, borrowers must still satisfy the bank regarding repayment capacity and business viability."
+  },
+  {
+   "t": "p",
+   "text": "Best suited for: Small businesses lacking sufficient collateral."
+  },
+  {
+   "t": "h2",
+   "text": "How to choose the right funding product"
+  },
+  {
+   "t": "p",
+   "text": "Before applying for any loan, ask yourself these four questions:"
+  },
+  {
+   "t": "p",
+   "text": "<strong>1. What exactly am I financing?</strong> Is it machinery, inventory, a factory, or day to day operations?"
+  },
+  {
+   "t": "p",
+   "text": "<strong>2. How long will the asset generate income?</strong> Long term assets require long term loans, while short term requirements need revolving facilities."
+  },
+  {
+   "t": "p",
+   "text": "<strong>3. When will the money come back?</strong> If funds return in 30–90 days, avoid taking long term EMI based loans."
+  },
+  {
+   "t": "p",
+   "text": "<strong>4. Do I need funds once or repeatedly?</strong> A one time purchase may require a term loan, whereas recurring operational needs are better served by working capital facilities."
+  },
+  {
+   "t": "callout",
+   "text": "<strong>Key Takeaway:</strong> The right funding product is determined by the purpose of borrowing, not by the interest rate or the bank offering the loan. A loan should match the life cycle of the asset or business requirement it finances. When the funding structure aligns with the business&#x27;s cash flow, repayment becomes easier, financing costs reduce, and the business can grow without unnecessary financial stress."
+  },
+  {
+   "t": "p",
+   "text": "<strong>Chapter 4: CGTMSE,</strong> <strong>The Truth About Collateral Free Loans</strong>"
+  },
+  {
+   "t": "p",
+   "text": "&quot;Collateral free&quot; doesn&#x27;t mean &quot;question free.&quot; The bank may skip your property, but it definitely won&#x27;t skip your financials!"
+  },
+  {
+   "t": "p",
+   "text": "One of the biggest misconceptions among entrepreneurs is that the moment the Government announces a collateral free loan scheme, every MSME becomes eligible. The reality is very different. CGTMSE is not an automatic loan approval scheme, it is only a credit guarantee scheme. To avail its benefits, the borrower must satisfy all the eligibility criteria prescribed by both the bank and the scheme."
+  },
+  {
+   "t": "h2",
+   "text": "What is CGTMSE?"
+  },
+  {
+   "t": "p",
+   "text": "The Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE) is a scheme jointly established by the Government of India and SIDBI to encourage banks to lend to Micro and Small Enterprises without insisting on collateral security. Instead of asking the borrower to mortgage property, CGTMSE provides a guarantee cover to the lending institution in case the borrower defaults. However, the guarantee is provided to the bank, not to the borrower."
+  },
+  {
+   "t": "h2",
+   "text": "Who is eligible?"
+  },
+  {
+   "t": "p",
+   "text": "CGTMSE is available for eligible Micro and Small Enterprises engaged in manufacturing or service activities. The borrower may be a new entrepreneur or an existing business, but the proposal must be commercially viable. Banks assess the promoter&#x27;s experience, business model, financial statements, repayment capacity, CIBIL score, banking conduct, and industry outlook before considering the proposal under CGTMSE. Merely being an MSME does not automatically qualify a business for the scheme."
+  },
+  {
+   "t": "h2",
+   "text": "What is the maximum loan limit?"
+  },
+  {
+   "t": "p",
+   "text": "Many entrepreneurs still believe that CGTMSE loans are available only up to ₹2 crore. However, the scheme has evolved over time. Under the revised framework, eligible borrowers can avail collateral free loans up to ₹10 crore, subject to the bank&#x27;s appraisal and compliance with the scheme guidelines."
+  },
+  {
+   "t": "p",
+   "text": "The Government has also introduced an enhanced guarantee framework supporting loans up to ₹100 crore for specific categories of borrowers. These enhanced limits are primarily intended for eligible manufacturing MSMEs, export oriented units, and other sectors notified under the revised guidelines. Such higher limits are not available to every borrower and are subject to the lender&#x27;s eligibility criteria, project viability, and the latest CGTMSE provisions."
+  },
+  {
+   "t": "h2",
+   "text": "Does every business qualify for ₹10 crore or ₹100 crore?"
+  },
+  {
+   "t": "p",
+   "text": "Absolutely not. The loan amount is never decided by the scheme itself. It is determined by the bank after evaluating the business requirement, project cost, working capital needs, promoter&#x27;s contribution, profitability, cash flow, and repayment capacity. If a business qualifies for only ₹2 crore based on its financials, the bank will not sanction ₹10 crore simply because the scheme permits it."
+  },
+  {
+   "t": "h2",
+   "text": "Can the bank still reject the loan?"
+  },
+  {
+   "t": "p",
+   "text": "Yes. This is perhaps the most misunderstood aspect of CGTMSE. The scheme does not compel banks to sanction loans. Every bank follows its own credit policy and risk assessment process. If the project is not financially viable or the repayment capacity is inadequate, the bank has every right to reject the proposal even if it is eligible under CGTMSE."
+  },
+  {
+   "t": "h2",
+   "text": "How much guarantee does CGTMSE provide?"
+  },
+  {
+   "t": "p",
+   "text": "CGTMSE does not guarantee the entire loan amount. Depending on the category of borrower and the size of the loan, the scheme provides guarantee cover for a specified percentage of the outstanding amount. The remaining risk continues to be borne by the bank. This is why banks continue to conduct detailed credit appraisal before sanctioning any loan under the scheme."
+  },
+  {
+   "t": "h2",
+   "text": "What about interest rates?"
+  },
+  {
+   "t": "p",
+   "text": "CGTMSE does not provide subsidised interest rates. The scheme only offers a credit guarantee to the lending institution. The interest rate is determined by the bank based on the borrower&#x27;s credit profile, financial strength, risk assessment, loan amount, and internal lending policies. Two businesses availing loans under CGTMSE may therefore pay different rates of interest."
+  },
+  {
+   "t": "h2",
+   "text": "Why are so many CGTMSE applications rejected?"
+  },
+  {
+   "t": "p",
+   "text": "Most applications are rejected not because of the absence of collateral, but because borrowers fail to meet the bank&#x27;s lending criteria. Poor financial statements, low profitability, inadequate promoter contribution, weak cash flows, poor CIBIL score, unrealistic project reports, existing loan defaults, or unsatisfactory banking behaviour are some of the common reasons for rejection."
+  },
+  {
+   "t": "h2",
+   "text": "Myth vs reality"
+  },
+  {
+   "t": "p",
+   "text": "One of the biggest myths is that a Government guarantee means guaranteed loan approval. In reality, the Government only shares a part of the bank&#x27;s credit risk after the loan is sanctioned. The bank must first be satisfied about the borrower&#x27;s repayment capacity, business viability, and financial discipline. Approval is based on the quality of the borrower, not merely on the availability of the CGTMSE guarantee."
+  },
+  {
+   "t": "callout",
+   "text": "<strong>Key Takeaway:</strong> CGTMSE is an excellent opportunity for MSMEs that do not have collateral, but it is not a shortcut to obtaining finance. The scheme supports eligible borrowers by reducing the lender&#x27;s risk, but the loan will be sanctioned only if the business demonstrates strong repayment capacity, a viable business model, sound financials, and compliance with the bank&#x27;s lending norms. In simple words, CGTMSE removes the need for collateral, it does not remove the need to be creditworthy."
+  },
+  {
+   "t": "p",
+   "text": "CA Chearshy Agarwal is a project finance specialist with expertise in business lending, structured finance, and MSME credit advisory. This article is for educational purposes only and does not constitute financial advice."
+  }
+ ]
+}

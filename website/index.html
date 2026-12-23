@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counsellore | Talk to a verified CA, CS or Lawyer</title>
+
+<meta name="description" content="Book a direct call with a verified Chartered Accountant, Company Secretary or Lawyer in India. Clear answers on tax, GST, company law and legal matters. ₹590 per consultation, no retainer.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/engine.css">
+<style>
+/* =========================================================
+   HOME v5: the CA ledger. Light paper, teal leather, gold.
+   ========================================================= */
+/* ---------- hero: paper desk + 3D ledger book ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:30px 0 70px;background:radial-gradient(800px 560px at 80% 35%,rgba(8,111,101,.10),transparent 65%),radial-gradient(600px 420px at 5% 90%,rgba(184,137,59,.12),transparent 70%),linear-gradient(180deg,#fbf9f4,#f4efe4)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(8,111,101,.06) 1px,transparent 1px);background-size:100% 34px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 20%,#000 70%,transparent)}
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:clamp(10px,2.4vw,40px);width:2px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(184,137,59,.35) 20%,rgba(184,137,59,.35) 80%,transparent)}
+.hero .orb.o1{width:380px;height:380px;left:-140px;top:12%;background:radial-gradient(circle,rgba(127,209,197,.22),transparent 68%)}
+.hero .orb.o2{width:300px;height:300px;right:34%;bottom:-90px;background:radial-gradient(circle,rgba(184,137,59,.16),transparent 68%)}
+.hero>.wrap.hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,72px);align-items:center;min-height:min(680px,calc(100vh - 160px))}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);font-size:13.5px;color:var(--ink-2);margin-bottom:24px;box-shadow:0 8px 24px -18px rgba(5,51,47,.5);transition:border-color .2s,transform .3s var(--ease)}
+.pill:hover{border-color:var(--teal);transform:translateY(-2px)}
+.pill b{background:var(--grad-teal);color:#fff;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.hero h1{font-size:clamp(38px,4.8vw,82px);line-height:1.03;letter-spacing:-.045em;margin-bottom:24px;max-width:14ch}
+.hero h1 em{color:var(--teal);position:relative}
+.hero .lead{max-width:56ch;margin-bottom:28px;font-size:clamp(16px,1.15vw,19px)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.asks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px;border-radius:22px;background:rgba(255,255,255,.75);border:1px solid var(--line);backdrop-filter:blur(10px);max-width:640px;box-shadow:0 20px 40px -30px rgba(5,51,47,.45)}
+.asks .l{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-ink);width:100%;padding:0 4px 6px}
+.asks .l::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);animation:cl-ping 2s infinite}
+@keyframes cl-ping{0%{box-shadow:0 0 0 0 rgba(184,137,59,.5)}70%,100%{box-shadow:0 0 0 10px rgba(184,137,59,0)}}
+.asks a{font-size:14px;padding:9px 15px;border-radius:14px;background:#fff;color:var(--ink-2);border:1px solid var(--line);transition:.25s var(--ease);display:inline-flex;gap:8px;align-items:center}
+.asks a::after{content:"→";opacity:.4;transition:transform .25s var(--ease),opacity .25s}
+.asks a:hover{background:var(--teal);border-color:var(--teal);color:#fff;transform:translateY(-2px);box-shadow:var(--glow)}
+.asks a:hover::after{opacity:1;transform:translateX(3px)}
+
+/* the book */
+.book-stage{position:relative;perspective:2200px;display:grid;place-items:center;padding:20px 0 40px}
+.book-shadow{position:absolute;left:6%;right:6%;bottom:0;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,51,47,.26),rgba(5,51,47,.08) 60%,transparent);z-index:-1;pointer-events:none;will-change:transform,opacity}
+.book-tilt{width:min(720px,100%);transform-style:preserve-3d}
+.book{--bw:min(720px,100%);position:relative;width:100%;aspect-ratio:1.12;transform-style:preserve-3d;}
+.pg{position:absolute;top:0;bottom:0;width:50%;padding:clamp(18px,2.4vw,34px) clamp(18px,2.4vw,34px);background-color:#fffdf8;background-image:linear-gradient(rgba(8,111,101,.07) 1px,transparent 1px);background-size:100% 30px;background-position:0 62px;overflow:hidden}
+.pg.right{left:50%;border-radius:4px 14px 14px 4px;box-shadow:inset 26px 0 30px -24px rgba(5,51,47,.35),2px 2px 0 #f1ead9,4px 4px 0 #e8dfca,6px 6px 0 #ded3ba,8px 9px 0 var(--teal-900),0 30px 50px -20px rgba(5,51,47,.45)}
+.pg.right::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:1.5px;background:rgba(184,137,59,.45)}
+/* bookmark ribbon */
+.pg.right::after{content:"";position:absolute;top:-2px;right:34px;width:22px;height:74px;background:linear-gradient(var(--gold),#9c7128);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+.pghd{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:14px;padding-left:22px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:clamp(4px,.6vw,10px)}
+.flow li{display:grid;grid-template-columns:34px minmax(0,1fr) 26px;gap:12px;align-items:start;padding:clamp(6px,.6vw,9px) 0 clamp(6px,.6vw,9px) 4px;border-bottom:1px dashed rgba(184,137,59,.3)}
+.flow li:last-child{border-bottom:0}
+.flow .dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--teal-50);border:1px solid var(--teal-100);color:var(--teal);font-family:var(--display);font-weight:700;font-size:14px}
+.flow li:last-child .dot{background:var(--grad-teal);color:#fff;border-color:var(--teal)}
+.flow h3{font-size:clamp(14px,1.05vw,16.5px);margin:4px 0 2px;letter-spacing:-.02em}
+.flow p{font-size:clamp(12px,.82vw,13.5px);color:var(--muted);margin:0;line-height:1.45}
+.tick{width:26px;height:26px;margin-top:3px;color:var(--gold)}
+.tick path{stroke-dasharray:30;stroke-dashoffset:0}
+@keyframes cl-tick{to{stroke-dashoffset:0}}
+/* cover: front = leather, back = the left page */
+.cover{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:0 50%;transform-style:preserve-3d;z-index:3}
+@keyframes cl-open{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:4px 16px 16px 4px;background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.12),transparent 50%),var(--grad-teal);box-shadow:inset 8px 0 14px -6px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;text-align:center;color:#e7c98f}
+.face.front::before{content:"";position:absolute;inset:16px;border:1.5px solid rgba(231,201,143,.55);border-radius:6px 10px 10px 6px}
+.face.front::after{content:"";position:absolute;inset:24px;border:1px solid rgba(231,201,143,.25);border-radius:4px 8px 8px 4px}
+.emb{display:grid;gap:12px;justify-items:center;font-family:var(--display)}
+.emb svg{width:clamp(40px,4vw,64px);height:auto}
+.emb b{font-size:clamp(15px,1.5vw,24px);letter-spacing:.22em;font-weight:700}
+.emb small{font-size:clamp(9px,.7vw,11px);letter-spacing:.32em;opacity:.8}
+.face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;background-color:#fffdf8;background-image:linear-gradient(rgba(8,111,101,.07) 1px,transparent 1px);background-size:100% 30px;background-position:0 62px;box-shadow:inset -26px 0 30px -24px rgba(5,51,47,.35),-2px 2px 0 #f1ead9,-4px 4px 0 #e8dfca,-6px 6px 0 #ded3ba,-8px 9px 0 var(--teal-900);padding:clamp(18px,2.4vw,34px);display:flex;flex-direction:column;overflow:hidden}
+.process-h{font-size:clamp(20px,2vw,32px);line-height:1.12;letter-spacing:-.035em;margin:6px 0 14px}
+.process-h em{color:var(--teal);font-style:normal}
+.lp-note{font-size:clamp(12px,.85vw,14px);color:var(--muted);margin-bottom:auto}
+.process-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px dashed rgba(184,137,59,.4);font-size:12.5px;color:var(--muted)}
+.process-foot b{display:block;font-family:var(--display);font-size:clamp(24px,2.2vw,34px);font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.process-foot .btn{padding:10px 16px;font-size:14px}
+.stamp{position:absolute;right:clamp(14px,2vw,30px);top:44%;width:clamp(64px,6vw,92px);height:clamp(64px,6vw,92px);border-radius:50%;border:2px solid rgba(8,111,101,.55);display:grid;place-items:center;text-align:center;color:var(--teal);font-family:var(--display);font-size:clamp(7px,.6vw,9.5px);font-weight:700;letter-spacing:.12em;line-height:1.3;transform:rotate(-14deg);opacity:.75}
+.stamp::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px dashed rgba(8,111,101,.45)}
+@keyframes cl-stamp{from{transform:rotate(-14deg) scale(2.2);opacity:0}}
+/* riffling pages that follow the cover */
+.leaf{position:absolute;top:1%;bottom:1%;left:50%;width:49%;transform-origin:0 50%;z-index:2;border-radius:3px 12px 12px 3px;background:linear-gradient(90deg,#efe7d6,#fffdf8 20%);background-image:linear-gradient(90deg,rgba(5,51,47,.12),transparent 25%),linear-gradient(rgba(8,111,101,.06) 1px,transparent 1px);background-size:100% 100%,100% 30px;background-color:#fffdf8;opacity:0;pointer-events:none}
+@keyframes cl-leaf{0%{transform:rotateY(-4deg);opacity:1}85%{transform:rotateY(-176deg);opacity:1}100%{transform:rotateY(-180deg);opacity:0}}
+.cert{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:rgba(232,242,240,.7);border:1px solid var(--teal-100);}
+.cert .avs{display:flex;flex:none}.cert .av{width:30px;height:30px;font-size:11px;border:2px solid #fff;margin-right:-8px}.cert .av:last-child{margin-right:0}
+.cert b{display:block;font-size:clamp(12px,.85vw,13.5px);line-height:1.25}.cert .t{display:block;line-height:1.35;font-size:clamp(11px,.75vw,12px);color:var(--muted)}
+.cert>div:last-child{flex:1;min-width:0}
+.pghd span+span{margin-left:auto}
+.book .stamp{position:relative;inset:auto;flex:none;width:clamp(52px,4.4vw,68px);height:clamp(52px,4.4vw,68px);font-size:clamp(6px,.5vw,7.5px);margin:-6px 4px -6px 8px}
+.lp-label{display:flex;align-items:center;justify-content:space-between}
+.face.back .process-h{font-size:clamp(18px,1.75vw,30px)}
+.face.back{padding:clamp(16px,2.1vw,32px)!important}
+.process-foot{flex-wrap:nowrap}.process-foot b{font-size:clamp(20px,1.9vw,32px)}
+.process-foot .btn{padding:clamp(7px,.6vw,10px) clamp(10px,1vw,16px);font-size:clamp(12px,.9vw,14px);white-space:nowrap}
+.ledger .av{width:clamp(26px,2.2vw,32px);height:clamp(26px,2.2vw,32px);font-size:11px}
+.ledger li{padding:clamp(4px,.5vw,8px) 0}
+.lp-label{margin:0 0 clamp(4px,.5vw,8px);line-height:1.25}
+.lp-label b{display:block;font-size:clamp(10px,.72vw,11.5px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.lp-label span{font-size:clamp(11px,.78vw,12.5px);color:var(--muted)}
+.ledger{list-style:none;margin:0 0 auto;padding:0;display:grid}
+.ledger li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;padding:clamp(6px,.6vw,9px) 0;border-bottom:1px dashed rgba(184,137,59,.3)}
+.ledger li:last-child{border-bottom:0}
+.ledger .av{width:32px;height:32px;font-size:12px}
+.ledger b{display:block;font-family:var(--display);font-size:clamp(13px,.95vw,15px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.ledger small{font-size:clamp(11.5px,.8vw,13px);color:var(--muted)}
+.pg.right{display:flex;flex-direction:column}
+.rp-note{margin:auto 0 0;padding:clamp(8px,1vw,12px) 0 0 46px;font-family:var(--display);font-size:clamp(13px,1vw,16px);font-weight:600;letter-spacing:-.02em;color:var(--teal);line-height:1.25;position:relative}
+.rp-note::before{content:"";position:absolute;left:46px;top:0;width:56px;height:2px;border-radius:2px;background:var(--gold)}
+.rp-note span{display:block;font-size:.82em;font-weight:500;color:var(--gold-ink);margin-top:2px}
+.pg.right .pghd{padding-right:56px}
+@media (max-width:760px){.book .stamp{width:62px;height:62px;font-size:7px}}
+.book .badge-float{position:absolute;z-index:5;right:-2%;bottom:-6%;transform:translateZ(40px)}
+.badge-float{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:10px 16px 10px 10px;box-shadow:var(--shadow-lg);animation:cl-float 6s ease-in-out -2s infinite}
+@keyframes cl-float{50%{translate:0 -10px}}
+.badge-float .avs{display:flex}
+.badge-float .av{width:34px;height:34px;font-size:12px;border:2px solid #fff;margin-right:-9px}
+.badge-float .av:last-child{margin-right:0}
+.badge-float b{display:block;font-size:13.5px;line-height:1.2}
+.badge-float span.t{font-size:12px;color:var(--muted)}
+/* ---------- trust: angled scrolling ribbon ---------- */
+.trust{position:relative;z-index:3;margin:-34px 0 0;padding:26px 0 18px;overflow:hidden}
+.trust::before{content:"";position:absolute;left:-5%;right:-5%;top:50%;height:58px;background:linear-gradient(90deg,var(--gold),#d3a55a,var(--gold));opacity:.22;transform:translateY(-50%) rotate(1.6deg)}
+.ribbon{position:relative;transform:rotate(-1.4deg);background:var(--grad-teal);box-shadow:0 24px 40px -24px rgba(5,51,47,.7);margin:0 -2%}
+.ribbon-track{display:flex;width:max-content;animation:cl-marquee 38s linear infinite}
+.ribbon:hover .ribbon-track{animation-play-state:paused}
+@keyframes cl-marquee{to{transform:translateX(-50%)}}
+.ribbon-set{display:flex}
+.trust .t{display:flex;gap:14px;align-items:center;padding:16px 40px;color:#fff;white-space:nowrap;position:relative}
+.trust .t::after{content:"✦";position:absolute;right:-6px;color:var(--teal-300);font-size:14px}
+.trust .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.trust svg{width:20px;height:20px}
+.trust b{display:inline;font-size:15.5px;margin-right:10px}.trust span{font-size:14px;color:#cde7e2}
+/* ---------- problems: editorial index list ---------- */
+.prob-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:end;margin-bottom:34px}
+.prob-head h2{font-size:clamp(32px,4.2vw,64px);line-height:1.04;letter-spacing:-.04em;margin-top:14px}
+.prob-head .side p{color:var(--ink-2);margin-bottom:20px;max-width:52ch}
+.prob-grid{border-top:1px solid var(--line)}
+.prob{position:relative;display:grid;grid-template-columns:110px minmax(0,1.25fr) minmax(0,1.2fr) 200px 64px;gap:28px;align-items:center;padding:28px 26px;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate;transition:color .35s var(--ease),padding .4s var(--ease)}
+.prob::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--grad-teal);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease)}
+.prob:hover::before,.prob:focus-visible::before{transform:scaleY(1)}
+.prob:hover,.prob:focus-visible{color:#fff;padding-left:40px}
+.prob .ix{font-family:var(--display);font-weight:700;font-size:clamp(40px,4vw,64px);line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px rgba(8,111,101,.45);transition:-webkit-text-stroke-color .35s}
+.prob:hover .ix{-webkit-text-stroke-color:rgba(255,255,255,.8)}
+.prob h3{font-size:clamp(20px,1.8vw,28px);margin:0;color:inherit;letter-spacing:-.03em}
+.prob p{font-size:15px;color:var(--muted);margin:0;transition:color .35s}
+.prob:hover p{color:#cde7e2}
+.prob .tag{font-size:11.5px;font-weight:700;color:var(--teal);letter-spacing:.12em;justify-self:start;padding:6px 12px;border-radius:999px;background:var(--teal-50);transition:.35s}
+.prob:hover .tag{background:rgba(255,255,255,.14);color:#fff}
+.prob .go{font-size:0;display:flex;justify-content:flex-end}
+.prob .go i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-style:normal;font-size:18px;transition:.4s var(--ease)}
+.prob:hover .go i{background:#fff;border-color:#fff;color:var(--teal);transform:rotate(-45deg)}
+/* ---------- services: cards that stack while you scroll ---------- */
+.svc{display:grid;gap:22px;padding-bottom:10px}
+.svc a{position:sticky;top:calc(var(--nav-h) + 20px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.6fr);gap:40px;align-items:stretch;min-height:380px;border-radius:34px;padding:44px 48px;overflow:hidden;isolation:isolate;transform-origin:50% 0;box-shadow:0 -10px 40px -20px rgba(5,51,47,.35);will-change:transform}
+.svc a:nth-child(2){top:calc(var(--nav-h) + 44px)}.svc a:nth-child(3){top:calc(var(--nav-h) + 68px)}
+.svc .s1{background:var(--grad-teal);color:#fff}
+.svc .s2{background:linear-gradient(140deg,#fffdf8,var(--gold-50));border:1px solid #eadcc0}
+.svc .s3{background:var(--grad-ink);color:#fff}
+.svc a::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(127,127,127,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(127,127,127,.08) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 100% 50%,#000,transparent 65%);mask-image:radial-gradient(ellipse at 100% 50%,#000,transparent 65%)}
+.svc .txt{display:flex;flex-direction:column}
+.svc .mark{font-family:var(--display);font-size:12.5px;font-weight:700;opacity:.8;letter-spacing:.16em}
+.svc h3{font-size:clamp(28px,3vw,46px);line-height:1.06;margin:18px 0 14px;color:inherit;letter-spacing:-.035em}
+.svc p{opacity:.85;font-size:16px}
+.svc ul{list-style:none;margin:0;display:grid;gap:12px;font-size:16px;align-content:center}
+.svc li{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.svc .s2 li{background:#fff;border-color:#eadcc0}
+.svc li::before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237fd1c5' stroke-width='3.5'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/12px no-repeat}
+.svc .s2 li::before{background:var(--gold-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8893B' stroke-width='3.5'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/12px no-repeat}
+.svc .end{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right}
+.svc .glyph{font-family:var(--display);font-weight:700;font-size:clamp(140px,14vw,240px);line-height:.85;opacity:.16;pointer-events:none;transition:transform .6s var(--ease)}
+.svc a:hover .glyph{transform:translate3d(-8px,-8px,0) rotate(-6deg)}
+.svc .go{font-weight:600;display:flex;gap:14px;align-items:center;font-size:16px}
+.svc .go span{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);transition:.35s var(--ease);font-size:18px}
+.svc .s2 .go span{background:var(--gold);color:#fff}
+.svc a:hover .go span{transform:rotate(-45deg) scale(1.08)}
+/* ---------- experts: light band, cards turn in like pages ---------- */
+.experts-band{background:linear-gradient(180deg,var(--teal-50),#f3f8f6);border-radius:40px;margin:0 clamp(10px,1.4vw,24px);position:relative;overflow:hidden;isolation:isolate}
+.experts-band::before{content:"";position:absolute;right:-160px;top:-200px;width:560px;height:560px;border-radius:50%;border:1px solid rgba(8,111,101,.12);box-shadow:0 0 0 70px rgba(8,111,101,.03),0 0 0 140px rgba(8,111,101,.02);pointer-events:none;z-index:-1;animation:cl-spin-slow 60s linear infinite}
+.xs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;perspective:1600px}
+.xs a{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 16px 20px;text-align:center;transition:border-color .25s,box-shadow .3s,transform .35s var(--ease);position:relative;overflow:hidden}
+.xs a::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;background:linear-gradient(180deg,var(--teal-50),transparent);pointer-events:none}
+.xs a:hover{border-color:rgba(8,111,101,.45);box-shadow:var(--shadow-lg)}
+.xs .av{width:72px;height:72px;margin:0 auto 12px;font-size:23px;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--teal-100),0 12px 24px -12px rgba(8,111,101,.6)}
+.xs b{display:block;font-size:14.5px;line-height:1.3;position:relative}
+.xs span{font-size:12.5px;color:var(--muted);display:block;margin-top:2px;position:relative}
+.xs .nx{margin-top:12px;font-size:12px;color:var(--teal);font-weight:600;display:inline-flex;align-items:center;gap:6px;background:var(--teal-50);padding:4px 10px;border-radius:999px}
+.xs .nx::before{content:"";width:6px;height:6px;border-radius:50%;background:#22a06b;box-shadow:0 0 0 3px rgba(34,160,107,.18)}
+/* ---------- extra scroll choreography ---------- */
+/* ---------- calendar: giant heading + timeline card ---------- */
+.cal{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.cal h2{margin:14px 0 16px;font-size:clamp(32px,4vw,60px);line-height:1.04;letter-spacing:-.04em}
+.cal .lead{margin-bottom:26px;max-width:50ch}
+.cal-list{background:var(--white);border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.cal-list .top{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;background:var(--grad-deep);color:#fff}
+.cal-list .top b{font-family:var(--display);font-weight:600;font-size:21px}
+.cal-list .top span{font-size:12.5px;color:#a9cfc8;letter-spacing:.08em;text-transform:uppercase}
+#cal-rows{position:relative}
+#cal-rows::before{content:"";position:absolute;left:58px;top:0;bottom:0;width:2px;background:linear-gradient(var(--teal-100),transparent)}
+.dl{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 28px;border-bottom:1px solid var(--line-2);transition:background .2s,padding .25s var(--ease);position:relative}
+.dl:hover{background:var(--paper);padding-left:34px}
+.dl:last-child{border-bottom:0}
+.date{text-align:center;border:1px solid var(--teal-100);background:#fff;border-radius:16px;padding:7px 0;line-height:1.1;position:relative;box-shadow:0 8px 18px -12px rgba(8,111,101,.5)}
+.date b{display:block;font-family:var(--display);font-size:22px;font-weight:700;color:var(--teal-700)}
+.date small{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+.dl h5{font-size:15.5px;font-weight:600}.dl p{font-size:13px;color:var(--muted)}
+/* ---------- faq ---------- */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:56px;align-items:start}
+.faq-side{position:sticky;top:calc(var(--nav-h) + 24px)}
+.faq-side h2{font-size:clamp(32px,4vw,60px);line-height:1.04;letter-spacing:-.04em}
+.help-card{background:var(--grad-deep);color:#fff;border-radius:26px;padding:28px;margin-top:26px;position:relative;overflow:hidden;isolation:isolate}
+.help-card::after{content:"";position:absolute;z-index:-1;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(127,209,197,.3),transparent 65%)}
+.help-card h4{font-size:22px;margin-bottom:6px;color:#fff}
+.help-card p{font-size:14.5px;color:#a9bfbb;margin-bottom:16px}
+.help-card .row{display:grid;gap:10px;font-weight:500}
+.help-card .link{color:var(--teal-300)}
+/* ---------- responsive ---------- */
+@media (max-width:1300px){.prob{grid-template-columns:80px minmax(0,1fr) minmax(0,1fr) 56px}.prob .tag{display:none}
+  .svc a{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.svc .end{grid-column:1/-1;flex-direction:row;align-items:center}.svc .glyph{font-size:110px;order:2}}
+@media (max-width:1200px) and (min-width:761px){.book{aspect-ratio:1.62}}
+@media (max-width:1200px){.hero>.wrap.hero-top{grid-template-columns:minmax(0,1fr);min-height:0}.hero h1{max-width:18ch}.book-tilt{width:min(720px,100%);margin:0 auto}}
+@media (max-width:1100px){.xs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1000px){
+  .cal,.faq-grid,.prob-head{grid-template-columns:minmax(0,1fr)}
+  .faq-side{position:static}
+  .prob-head{gap:8px}
+  .svc a{position:relative;top:auto!important;grid-template-columns:minmax(0,1fr);padding:34px;min-height:0;gap:24px}
+}
+@media (max-width:760px){
+  .prob{grid-template-columns:56px minmax(0,1fr) 44px;gap:14px;padding:22px 6px}.prob p{grid-column:2/3;grid-row:2}.prob .go{grid-row:1/3;grid-column:3}.prob .go i{width:42px;height:42px}.prob:hover{padding-left:14px}
+  /* book becomes an open notebook: pages stacked */
+  .book,.book-tilt{transform-style:flat}
+  .book{aspect-ratio:auto;transform:none;display:grid;gap:0}
+  .pg,.face.back{position:relative!important;inset:auto;left:auto!important;width:auto;transform:none!important}
+  .cover{display:contents}
+  .face.back{order:1}.pg.right{order:2;border-radius:0 0 18px 18px;box-shadow:0 2px 0 #f1ead9,0 4px 0 #e8dfca,0 6px 0 var(--teal-900),0 30px 50px -24px rgba(5,51,47,.45)}
+  .leaf,.book-shadow,.face.front{display:none}
+  .mo .book[data-mode=pad] .face.front{display:grid;position:absolute;inset:-2px;z-index:6;border-radius:20px;transform-origin:50% 0}
+  .pg.right::after{right:auto;left:10px;height:58px}
+  .face.back{border-radius:18px 18px 0 0;box-shadow:inset 0 -18px 24px -20px rgba(5,51,47,.3);min-height:0}
+  .pg.right::after{top:-2px;right:20px}
+  .lp-note{margin-bottom:16px}
+  .book .badge-float{position:relative;right:auto;bottom:auto;margin:18px auto 0;transform:none;order:3;justify-self:center}
+}
+@media (max-width:640px){
+  .hero{padding:22px 0 44px}
+  .hero h1{font-size:clamp(34px,10vw,46px)}
+  .asks a{font-size:13px;padding:8px 12px}
+  .trust .t{padding:12px 26px}
+  .xs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .svc a{padding:26px 22px;border-radius:26px}
+  .svc li{padding:11px 13px;font-size:15px}
+  .experts-band{border-radius:28px}
+  .dl{grid-template-columns:52px minmax(0,1fr);padding:14px 18px}.dl .chip{grid-column:2;justify-self:start}
+  #cal-rows::before{left:44px}
+  .flow p{font-size:13px}.flow h3{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.ribbon-track,.badge-float{animation:none}}
+.face.back .process-h{margin-bottom:clamp(10px,1.1vw,16px)}
+
+/* ---------- the ledger as a pinned, scroll-scrubbed scene ----------
+   One script drives every moving part from a single eased progress value, so the
+   cover, the riffling pages, the writing and the stamp never fight each other. */
+.hero{overflow:clip}
+.book,.cover,.leaf{will-change:transform}
+.book{transform:rotateX(14deg) rotateZ(-1.5deg)}
+.cover{transform:rotateY(-180deg)}
+.leaf{opacity:0;background:#fffdf8;background-image:linear-gradient(90deg,rgba(5,51,47,.10),transparent 22%,transparent 80%,rgba(5,51,47,.05)),linear-gradient(rgba(8,111,101,.07) 1px,transparent 1px);background-size:100% 100%,100% 30px;background-position:0 0,0 62px;box-shadow:0 0 0 1px rgba(184,137,59,.12)}
+.book-stage{contain:layout}
+/* ---------- 3D scroll scenes below the hero ---------- */
+.mo .prob[data-scrub]{transform:perspective(1400px) translate3d(calc((1 - var(--sp,1)) * var(--dx,-110px)),calc((1 - var(--sp,1)) * 40px),0) rotateX(calc((1 - var(--sp,1)) * 62deg));transform-origin:50% 100%;opacity:calc(var(--sp,1) * 1.4 - .4)}
+.prob:nth-child(even){--dx:110px}
+.xs>a:nth-child(2){--i:1}.xs>a:nth-child(3){--i:2}.xs>a:nth-child(4){--i:3}.xs>a:nth-child(5){--i:4}.xs>a:nth-child(6){--i:5}
+.mo .xs[data-scrub]>a{--k:clamp(0,calc((var(--sp,1) - var(--i,0) * .1) * 2.2),1);transform:perspective(1400px) translate3d(0,calc((1 - var(--k)) * 70px),calc((1 - var(--k)) * -220px)) rotateY(calc((1 - var(--k)) * -80deg));transform-origin:0 50%;opacity:var(--k);transition:border-color .25s,box-shadow .3s}
+.mo .experts-band[data-scrub]{clip-path:inset(0 calc((1 - var(--sp,1)) * 7vw) round calc(40px + (1 - var(--sp,1)) * 40px))}
+.mo .cal-list[data-scrub]{transform:perspective(1800px) translate3d(calc((1 - var(--sp,1)) * 160px),0,calc((1 - var(--sp,1)) * -200px)) rotateY(calc((1 - var(--sp,1)) * -38deg)) rotateX(calc((1 - var(--sp,1)) * 12deg));opacity:calc(.15 + var(--sp,1) * .85)}
+#cal-rows .dl:nth-child(2){--i:1}#cal-rows .dl:nth-child(3){--i:2}#cal-rows .dl:nth-child(4){--i:3}#cal-rows .dl:nth-child(5){--i:4}
+.mo .cal-list[data-scrub] .dl{--k:clamp(0,calc((var(--sp,1) - .3 - var(--i,0) * .1) * 3),1);opacity:var(--k);transform:translate3d(calc((1 - var(--k)) * 60px),0,0)}
+.faq-list>details:nth-child(2){--i:1}.faq-list>details:nth-child(3){--i:2}.faq-list>details:nth-child(4){--i:3}.faq-list>details:nth-child(5){--i:4}.faq-list>details:nth-child(6){--i:5}.faq-list>details:nth-child(7){--i:6}
+.mo .faq-list[data-scrub]>details{--k:clamp(0,calc((var(--sp,1) - var(--i,0) * .08) * 2.6),1);transform:perspective(1200px) rotateX(calc((1 - var(--k)) * -75deg));transform-origin:50% 0;opacity:var(--k)}
+.svc>a{transform-origin:50% 0}
+@media (max-width:760px){.mo .prob[data-scrub]{--dx:0px!important}.mo .cal-list[data-scrub]{transform:perspective(1400px) translate3d(0,calc((1 - var(--sp,1)) * 60px),0) rotateX(calc((1 - var(--sp,1)) * 24deg))}.mo .experts-band[data-scrub]{clip-path:none}}
+</style>
+</head>
+<body data-page="home">
+<div id="site-header"></div>
+
+<section class="hero">
+  <span class="orb o1" data-parallax=".08" aria-hidden="true"></span><span class="orb o2" data-parallax="-.05" aria-hidden="true"></span>
+  <div class="wrap hero-top">
+    <div class="hero-copy">
+      <a class="pill rv" href="services.html"><b>New</b> We now handle registrations and filings too <span style="color:var(--teal)">→</span></a>
+      <h1>Clear answers on tax, law &amp; compliance, <em>from a real expert.</em></h1>
+      <p class="lead rv">Talk directly to a verified Chartered Accountant, Company Secretary or Lawyer. Pick your expert, choose a time, and get a call that solves it. No retainers, no office visits.</p>
+      <div class="ctas rv">
+        <a href="experts.html" class="btn btn-primary btn-lg">Book a consultation · ₹590 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="experts.html" class="btn btn-ghost btn-lg">Browse our experts</a>
+      </div>
+      <div class="asks rv">
+        <span class="l">People ask us:</span>
+        <a href="chartered-accountants.html">Got an income tax notice</a>
+        <a href="chartered-accountants.html">Do I need GST?</a>
+        <a href="company-secretaries.html">Register my company</a>
+        <a href="lawyers.html">Reply to a legal notice</a>
+      </div>
+    </div>
+    <div class="book-stage">
+      <div class="book-shadow" aria-hidden="true"></div>
+      <div class="book-tilt">
+      <div class="book" id="how" aria-labelledby="how-h">
+        <div class="pg right">
+          <div class="pghd" aria-hidden="true"><span>Steps</span><span>1 – 4</span></div>
+          <ol class="flow">
+          <li><span class="dot" aria-hidden="true">1</span><div><h3>Choose your expert</h3><p>CA, CS or Lawyer. Browse verified profiles by specialisation.</p></div><svg class="tick" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l5 5L21 7"/></svg></li>
+          <li><span class="dot" aria-hidden="true">2</span><div><h3>Describe your issue</h3><p>A short summary so the expert comes prepared for your call.</p></div><svg class="tick" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l5 5L21 7"/></svg></li>
+          <li><span class="dot" aria-hidden="true">3</span><div><h3>Book a slot</h3><p>Pick a date and time that works for you and pay securely.</p></div><svg class="tick" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l5 5L21 7"/></svg></li>
+          <li><span class="dot" aria-hidden="true">4</span><div><h3>Get the call</h3><p>The professional calls you at your slot and walks you through it.</p></div><svg class="tick" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14l5 5L21 7"/></svg></li>
+          </ol>
+          <p class="rp-note">No retainers, no office visits.<span>Just a call that solves it.</span></p>
+        </div>
+        <span class="leaf l1" aria-hidden="true"></span><span class="leaf l2" aria-hidden="true"></span><span class="leaf l3" aria-hidden="true"></span>
+        <div class="cover">
+          <div class="face front" aria-hidden="true"><div class="emb"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 8v48M14 56h36M32 14l-18 6M32 14l18 6M14 20l-8 18a8 4 0 0 0 16 0zM50 20l-8 18a8 4 0 0 0 16 0z"/></svg><b>COUNSELLORE</b><small>CA · CS · LAW</small></div></div>
+          <div class="face back">
+            <div class="pghd" aria-hidden="true" style="padding-left:0"><span>Counsellore</span><span>₹ · § · ⚖</span></div>
+            <h2 class="process-h" id="how-h">From confused to clear in <em>four steps</em></h2>
+            <div class="lp-label"><div><b>Verified CAs, CSs &amp; Lawyers</b><span>ICAI, ICSI &amp; Bar Council checked</span></div><div class="stamp" aria-hidden="true">VERIFIED<br>ICAI · ICSI<br>BAR</div></div>
+            <ul class="ledger">
+              <li><span class="av ca" aria-hidden="true">CA</span><div><b>Chartered Accountants</b><small>Tax, GST &amp; your finances</small></div></li>
+              <li><span class="av cs" aria-hidden="true">CS</span><div><b>Company Secretaries</b><small>Company law &amp; ROC compliance</small></div></li>
+              <li><span class="av lawyer" aria-hidden="true">§</span><div><b>Lawyers</b><small>Legal advice, contracts &amp; notices</small></div></li>
+            </ul>
+            <div class="process-foot"><span><b>₹590</b> per call, incl. GST</span><a href="experts.html" class="btn btn-primary">Find your expert</a></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust"><div class="ribbon"><div class="ribbon-track">
+  <div class="ribbon-set">
+  <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Verified credentials</b><span>ICAI, ICSI &amp; Bar Council checked</span></div></div>
+  <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Your time, your slot</b><span>Book a time that suits you</span></div></div>
+  <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span><div><b>One clear price</b><span>₹590 per call. No retainer</span></div></div>
+  <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Anywhere in India</b><span>Every consultation is by phone</span></div></div>
+  </div>
+  <div class="ribbon-set" aria-hidden="true">
+  <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Verified credentials</b><span>ICAI, ICSI &amp; Bar Council checked</span></div></div>
+  <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Your time, your slot</b><span>Book a time that suits you</span></div></div>
+  <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span><div><b>One clear price</b><span>₹590 per call. No retainer</span></div></div>
+  <div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Anywhere in India</b><span>Every consultation is by phone</span></div></div>
+  </div>
+</div></div></div>
+
+<section class="s">
+  <div class="wrap">
+    <div class="prob-head">
+      <div><span class="eyebrow">Start with your problem</span>
+      <h2 data-split>Not sure who to ask? Start with what's worrying you.</h2></div>
+      <div class="side"><p class="rv">Most people don't struggle because compliance is hard. They struggle because they don't know what applies to them. Pick the closest match.</p>
+      <a href="experts.html" class="btn btn-ghost rv">Browse all experts →</a></div>
+    </div>
+    <div class="prob-grid">
+      <a href="chartered-accountants.html" class="prob" data-scrub=".5" data-start="1.02"><span class="ix" aria-hidden="true">01</span><h3>I got an income tax notice</h3><p>Understand what it means, the deadline to reply, and exactly what to submit.</p><div class="tag">INCOME TAX · CA</div><div class="go">Talk to a CA<i aria-hidden="true">→</i></div></a>
+      <a href="chartered-accountants.html" class="prob" data-scrub=".5" data-start="1.02"><span class="ix" aria-hidden="true">02</span><h3>Do I need GST registration?</h3><p>Thresholds, returns, input tax credit and notices, explained for your business.</p><div class="tag">GST · CA</div><div class="go">Talk to a CA<i aria-hidden="true">→</i></div></a>
+      <a href="company-secretaries.html" class="prob" data-scrub=".5" data-start="1.02"><span class="ix" aria-hidden="true">03</span><h3>I want to start a company</h3><p>Pvt Ltd, LLP, OPC or partnership? Choose the right structure and get it registered.</p><div class="tag">COMPANY LAW · CS</div><div class="go">Talk to a CS<i aria-hidden="true">→</i></div></a>
+      <a href="lawyers.html" class="prob" data-scrub=".5" data-start="1.02"><span class="ix" aria-hidden="true">04</span><h3>I received a legal notice</h3><p>Know your position, your options and how to respond before the deadline passes.</p><div class="tag">LEGAL · LAWYER</div><div class="go">Talk to a lawyer<i aria-hidden="true">→</i></div></a>
+      <a href="lawyers.html" class="prob" data-scrub=".5" data-start="1.02"><span class="ix" aria-hidden="true">05</span><h3>I need a contract checked</h3><p>Agreements, NDAs, rental deeds and founder agreements reviewed before you sign.</p><div class="tag">CONTRACTS · LAWYER</div><div class="go">Talk to a lawyer<i aria-hidden="true">→</i></div></a>
+      <a href="company-secretaries.html" class="prob" data-scrub=".5" data-start="1.02"><span class="ix" aria-hidden="true">06</span><h3>My company filings are pending</h3><p>Annual returns, DIR-3 KYC, director changes and strike-off, sorted on time.</p><div class="tag">ROC · CS</div><div class="go">Talk to a CS<i aria-hidden="true">→</i></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="s flush-top" id="services">
+  <div class="wrap">
+    <div class="s-head">
+      <div><span class="eyebrow">Our experts</span><h2>Three kinds of expertise.<br>One place to find them.</h2></div>
+      <p class="rv">Every professional is verified against their registration body before they can take a single call.</p>
+    </div>
+    <div class="svc" data-norv>
+      <a href="chartered-accountants.html" class="s1" data-notilt><div class="txt"><span class="mark">CHARTERED ACCOUNTANTS</span><h3>Tax, GST &amp; your finances, made clear.</h3><p>From your first ITR to a GST notice or a funding plan.</p></div><ul><li>Income tax &amp; ITR</li><li>GST registration &amp; returns</li><li>Tax notices &amp; audits</li><li>Startup CFO &amp; valuation</li></ul><div class="end"><span class="glyph" aria-hidden="true">₹</span><div class="go">Talk to a CA <span>→</span></div></div></a>
+      <a href="company-secretaries.html" class="s2" data-notilt><div class="txt"><span class="mark" style="color:var(--gold-ink)">COMPANY SECRETARIES</span><h3>Company law &amp; ROC compliance, handled right.</h3><p class="muted" style="opacity:1">Set up right, stay compliant, stay investor-ready.</p></div><ul><li>Pvt Ltd, LLP &amp; OPC setup</li><li>ROC annual filings</li><li>Director &amp; capital changes</li><li>ESOPs, cap tables &amp; strike-off</li></ul><div class="end"><span class="glyph" aria-hidden="true">§</span><div class="go">Talk to a CS <span>→</span></div></div></a>
+      <a href="lawyers.html" class="s3" data-notilt><div class="txt"><span class="mark">LAWYERS</span><h3>Legal advice, before it becomes a dispute.</h3><p>Understand your rights and your options.</p></div><ul><li>Contracts &amp; agreements</li><li>Legal notices &amp; recovery</li><li>Property &amp; family matters</li><li>Trademarks &amp; IP</li></ul><div class="end"><span class="glyph" aria-hidden="true">&amp;</span><div class="go">Talk to a lawyer <span>→</span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="s experts-band" data-scrub=".55" data-start="1.05">
+  <div class="wrap">
+    <div class="s-head">
+      <div><span class="eyebrow">Meet the experts</span><h2>Real professionals.<br>Verified credentials.</h2></div>
+      <a href="experts.html" class="btn btn-ghost rv">See all experts →</a>
+    </div>
+    <div class="xs" id="xs" data-scrub=".75" data-start="1"></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap cal">
+    <div class="rv rv-l">
+      <span class="eyebrow">Compliance calendar</span>
+      <h2>Never miss a deadline again.</h2>
+      <p class="lead">The dates that matter for your taxes, GST and company filings. Unsure if one applies to you? Ask an expert before it becomes a penalty.</p>
+      <a href="chartered-accountants.html#calendar" class="btn btn-ghost">See the full calendar →</a>
+    </div>
+    <div class="cal-list" data-scrub=".75" data-start="1">
+      <div class="top"><b id="cal-month"></b><span>Upcoming due dates</span></div>
+      <div id="cal-rows"></div>
+    </div>
+  </div>
+</section>
+
+<section class="s flush-top" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <span class="eyebrow">Questions</span>
+      <h2 style="margin-top:14px" data-split>Everything you need to know.</h2>
+      <div class="help-card rv">
+        <h4>Still have a question?</h4>
+        <p>Our support team usually replies within 24 hours.</p>
+        <div class="row"><a href="tel:+919016477418" class="link">+91 90164 77418</a><a href="mailto:support@counsellore.com" class="link">support@counsellore.com</a><a href="contact.html" class="link">Send us a message →</a></div>
+      </div>
+    </div>
+    <div class="faq-list" data-scrub=".8" data-start="1">
+      <details class="q" open><summary>What is Counsellore? <span class="pm">+</span></summary><p>Counsellore connects individuals and businesses in India with verified Chartered Accountants, Company Secretaries and Lawyers for direct consultation on tax, legal and compliance matters. Our team also handles the work itself, such as company, GST, FSSAI and trademark registrations and yearly compliance.</p></details>
+      <details class="q"><summary>What's the difference between a consultation and a service? <span class="pm">+</span></summary><p>A consultation is a ₹590 call where an expert advises you on your situation. A service is work we do for you, like registering your company or filing your GST returns, quoted separately. Message us on WhatsApp at +91 63548 29011 for a quote.</p></details>
+      <details class="q"><summary>How are the professionals verified? <span class="pm">+</span></summary><p>CAs are verified against ICAI membership, CSs against ICSI, and Lawyers against Bar Council registration, before they can take any consultation.</p></details>
+      <details class="q"><summary>How much does a consultation cost? <span class="pm">+</span></summary><p>Browsing professionals is free. Each consultation costs ₹590 including GST. There are no subscriptions, retainers or long-term commitments.</p></details>
+      <details class="q"><summary>How does the call happen? <span class="pm">+</span></summary><p>Once you book a slot and pay, the professional calls you directly at the time you chose. You can see and manage your bookings from your account.</p></details>
+      <details class="q"><summary>Can I consult a CA online for GST or ITR? <span class="pm">+</span></summary><p>Yes. Verified CAs on Counsellore help with GST registration and filing, ITC reconciliation, GST notices, ITR filing, TDS and advance tax.</p></details>
+      <details class="q"><summary>Is Counsellore available across India? <span class="pm">+</span></summary><p>Yes. Every consultation happens over a phone call, so you can talk to an expert wherever you are in India.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Stop guessing. Talk to someone who knows.</h2>
+    <p class="rv">Verified CAs, CSs and Lawyers, one call away.</p>
+    <div class="row rv"><a href="experts.html" class="btn btn-white btn-lg">Book a consultation · ₹590 →</a><a href="services.html" class="btn btn-outline-white btn-lg">Get it done for you</a></div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="assets/core.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/booking.js"></script>
+<script>
+/* Homepage: due dates from today and the experts free soonest. */
+(function () {
+  /* Due dates */
+  const due = CL.upcomingDeadlines(5);
+  document.getElementById('cal-month').textContent = due.length ? CL.fmtDate(due[0].date, { month: 'long', year: 'numeric' }) + (due[due.length - 1].date.getMonth() !== due[0].date.getMonth() ? ' onwards' : '') : '';
+  document.getElementById('cal-rows').innerHTML = due.map(d => {
+    const n = CL.daysBetween(CL.today(), d.date);
+    const chip = n <= 10 ? '<span class="chip red">' + (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days') + '</span>' : '<span class="chip ' + (d.tag === 'GST' ? 'gold' : '') + '">' + d.tag + '</span>';
+    return '<div class="dl"><div class="date"><b>' + String(d.date.getDate()).padStart(2, '0') + '</b><small>' + CL.fmtDate(d.date, { month: 'short' }) + '</small></div><div><h5>' + CL.esc(d.name) + '</h5><p>' + CL.esc(d.who) + '</p></div>' + chip + '</div>';
+  }).join('');
+
+  /* Experts strip: the six free soonest */
+  const feat = EXPERTS.filter(e => e.next).sort((a, b) => a.next.date - b.next.date || a.next.time.localeCompare(b.next.time)).slice(0, 6);
+  document.getElementById('xs').addEventListener('click', ev => { const a = ev.target.closest('[data-book]'); if (!a || !CL.Booking) return; ev.preventDefault(); CL.Booking.open({ expertId: a.dataset.book }); });
+  document.getElementById('xs').innerHTML = feat.map(e => '<a href="' + CL.url('experts.html') + '?book=' + encodeURIComponent(e.id) + '" data-book="' + CL.esc(e.id) + '" aria-label="Book ' + CL.esc(e.n) + '">' + avatar(e) + '<b>' + CL.esc(e.n) + '</b><span>' + ROLE[e.r].short + ' · ' + CL.esc(e.t.slice(0, 2).join(', ')) + '</span><div class="nx">Next: ' + CL.relDay(e.next.date) + '</div></a>').join('');
+
+})();
+/* Hero ledger: opens by itself once it is on screen, then rests open.
+   Desktop and tablet: a 3D two-page spread (the cover swings open, pages riffle,
+   the steps write in, ticks draw, the stamp lands). Phones: a flip-top notepad
+   (the cover lifts up and over, then the same writing sequence).
+   Every part is driven from one progress value in a single frame loop, so nothing
+   competes; styles are only written when a value actually changes. */
+(function () {
+  const stage = document.querySelector('.book-stage'), book = document.querySelector('.book');
+  if (!book) return;
+  const cover = book.querySelector('.cover'), front = book.querySelector('.face.front'), leaves = [...book.querySelectorAll('.leaf')];
+  const stamp = book.querySelector('.stamp'), shadow = document.querySelector('.book-shadow');
+  const left = [...book.querySelectorAll('.face.back > *')].filter(e => e !== stamp);
+  const rows = [...book.querySelectorAll('.flow li, .rp-note')], ticks = [...book.querySelectorAll('.tick path')];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, seg = (v, a, b) => cl((v - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t;
+  const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out = t => 1 - Math.pow(1 - t, 3);
+  const put = (el, k, v) => { if (!el) return; const c = el._c || (el._c = {}); if (c[k] !== v) { c[k] = v; el.style[k] = v; } };
+  const all = [book, cover, front, stamp, shadow, ...leaves, ...left, ...rows].filter(Boolean);
+  let mode = '', p = RM ? 1 : 0, t0 = 0, started = false, raf = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
+  const DUR = { spread: 4600, pad: 3800 };
+
+  function clear() { all.forEach(e => { e._c = {}; e.style.transform = ''; e.style.opacity = ''; }); ticks.forEach(t => { t._c = {}; t.style.strokeDashoffset = ''; }); }
+  function write(p) {           /* the shared writing sequence, from .45 to 1 */
+    left.forEach((e, i) => { const k = out(seg(p, .46 + i * .04, .58 + i * .04)); put(e, 'opacity', k.toFixed(2)); put(e, 'transform', k < 1 ? 'translate3d(0,' + ((1 - k) * 14).toFixed(1) + 'px,0)' : ''); });
+    rows.forEach((e, i) => { const k = out(seg(p, .52 + i * .06, .64 + i * .06)); put(e, 'opacity', k.toFixed(2)); put(e, 'transform', k < 1 ? 'translate3d(' + ((1 - k) * 22).toFixed(1) + 'px,0,0)' : ''); });
+    ticks.forEach((t, i) => put(t, 'strokeDashoffset', (30 * (1 - out(seg(p, .7 + i * .05, .78 + i * .05)))).toFixed(1)));
+    if (stamp) { const k = seg(p, .9, .97); put(stamp, 'opacity', (.75 * k).toFixed(2)); put(stamp, 'transform', 'rotate(-14deg) scale(' + mix(2.4, 1, 1 - Math.pow(1 - k, 4)).toFixed(3) + ')'); }
+  }
+  function renderSpread() {
+    const a = inOut(seg(p, .04, .46)), c = inOut(seg(p, .08, .44));
+    const rx = mix(48, 13, a) + my * 4, ry = mix(-20, 0, a) + mx * 6, rz = mix(8, -1.5, a);
+    const tx = mix(-25, 0, a), ty = mix(36, 0, a), sc = mix(.86, 1, a);
+    put(book, 'transform', 'translate3d(' + tx.toFixed(2) + '%,' + ty.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ') rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) rotateZ(' + rz.toFixed(2) + 'deg)');
+    put(book, 'opacity', cl(p * 9).toFixed(2));
+    put(cover, 'transform', 'rotateY(' + (-180 * c).toFixed(2) + 'deg)');
+    leaves.forEach((l, i) => {
+      const k = inOut(seg(p, .24 + i * .06, .48 + i * .06));
+      put(l, 'transform', 'rotateY(' + (-180 * k).toFixed(2) + 'deg)');
+      put(l, 'opacity', k > 0 && k < 1 ? '1' : '0');
+    });
+    if (shadow) { put(shadow, 'transform', 'scaleX(' + (.55 + .45 * a).toFixed(3) + ')'); put(shadow, 'opacity', cl(p * 9).toFixed(2)); }
+    write(p);
+  }
+  function renderPad() {
+    const e = out(seg(p, 0, .25)), f = inOut(seg(p, .06, .32));
+    put(book, 'transform', 'translate3d(0,' + ((1 - e) * 40).toFixed(1) + 'px,0) rotateX(' + ((1 - e) * 16).toFixed(2) + 'deg)');
+    put(book, 'opacity', cl(p * 8).toFixed(2));
+    /* the cover is hinged at the top and lifts up and over */
+    put(front, 'transform', 'perspective(1600px) translate3d(0,' + (-f * 30).toFixed(1) + 'px,0) rotateX(' + (-96 * f).toFixed(2) + 'deg)');
+    put(front, 'opacity', (1 - seg(p, .24, .32)).toFixed(2));
+    write(.45 + Math.max(0, p - .24) / .76 * .55);   /* writing starts as the cover clears */
+  }
+  function render() { if (mode === 'spread') renderSpread(); else if (mode === 'pad') renderPad(); }
+  function tick(now) {
+    raf = 0;
+    if (started && p < 1) { if (!t0) t0 = now; p = cl((now - t0) / DUR[mode]); }
+    mx += (tmx - mx) * .08; my += (tmy - my) * .08;
+    render();
+    if ((started && p < 1) || Math.abs(tmx - mx) > .002 || Math.abs(tmy - my) > .002) raf = requestAnimationFrame(tick);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  function setMode() {
+    const m = innerWidth <= 760 ? 'pad' : 'spread';
+    if (m === mode) return;
+    if (mode) { clear(); t0 = 0; if (started) p = 1; }   /* switching layout mid-way: show it finished */
+    mode = m; book.dataset.mode = m;
+    render(); kick();
+  }
+  setMode();
+  addEventListener('resize', setMode);
+  if (RM) return;
+  /* start when the book is actually on screen */
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => { started = true; kick(); }, 250); } }, { threshold: .25 }).observe(book);
+  if (FINE) addEventListener('pointermove', ev => {
+    if (mode !== 'spread' || p < 1 || scrollY > innerHeight) return;
+    tmx = (ev.clientX / innerWidth - .5) * 2; tmy = (ev.clientY / innerHeight - .5) * 2; kick();
+  }, { passive: true });
+})();
+/* Trust ribbon: drifts on its own and speeds up (or reverses) with the scroll. */
+(function () {
+  const tr = document.querySelector('.ribbon-track');
+  if (!tr || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  tr.style.animation = 'none';
+  const rib = tr.parentElement;
+  let x = 0, last = scrollY, v = 0, on = false, hover = false;
+  rib.addEventListener('mouseenter', () => { hover = true; }); rib.addEventListener('mouseleave', () => { hover = false; });
+  new IntersectionObserver(es => { const was = on; on = es[0].isIntersecting; if (on && !was) requestAnimationFrame(loop); }).observe(rib);
+  function loop() {
+    if (!on) return;
+    const w = tr.scrollWidth / 2, dy = scrollY - last; last = scrollY;
+    v += (dy * .5 - v) * .12;
+    x -= (hover ? .15 : .7) + v;
+    if (w) { x %= w; if (x > 0) x -= w; }
+    tr.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+    requestAnimationFrame(loop);
+  }
+})();
+/* Services: a card shrinks back as the next one slides over it. */
+(function () {
+  const cards = [...document.querySelectorAll('.svc>a')];
+  if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    const on = innerWidth > 1000;
+    cards.forEach((c, i) => {
+      const n = cards[i + 1];
+      if (!on) { c.style.transform = ''; c.style.filter = ''; return; }
+      const a = c.getBoundingClientRect(), vh = innerHeight;
+      /* e: how far it has risen into place; p: how far the next card covers it */
+      const e = Math.max(0, Math.min(1, (vh - a.top) / (vh * 0.6)));
+      const p = n ? Math.max(0, Math.min(1, 1 - (n.getBoundingClientRect().top - a.top) / a.height)) : 0;
+      const ee = 1 - Math.pow(1 - e, 3);
+      c.style.transform = 'perspective(1800px) translate3d(0,' + ((1 - ee) * 90 - p * 26).toFixed(1) + 'px,' + (-p * 120).toFixed(1) + 'px) rotateX(' + ((1 - ee) * 24 - p * 7).toFixed(2) + 'deg)';
+      c.style.filter = p > 0 ? 'brightness(' + (1 - p * 0.3).toFixed(3) + ')' : '';
+    });
+  };
+  const q = () => { if (!raf) raf = requestAnimationFrame(run); };
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); run();
+})();
+</script>
+</body>
+</html>

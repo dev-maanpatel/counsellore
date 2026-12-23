@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Counsellore</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/engine.css">
+<style>
+.nf{padding:40px 0 72px;text-align:center;position:relative;overflow:hidden;isolation:isolate}
+.nf::after{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:260px;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(8,111,101,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(8,111,101,.10) 1px,transparent 1px);background-size:56px 56px;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000,transparent 85%);mask-image:linear-gradient(to top,#000,transparent 85%)}
+.nf-stage{position:relative;display:grid;place-items:center;height:clamp(220px,30vw,360px)}
+.nf-stage canvas{position:absolute;left:50%;top:50%;width:clamp(280px,34vw,440px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.nf .big{font-family:var(--display);font-weight:700;font-size:clamp(110px,17vw,220px);line-height:.9;letter-spacing:-.06em;background:linear-gradient(160deg,var(--teal) 10%,var(--teal-900) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 24px 30px rgba(8,111,101,.25));animation:cl-float 6s ease-in-out infinite}
+@keyframes cl-float{50%{transform:translateY(-10px)}}
+.nf h1{font-size:clamp(30px,4vw,48px);margin:10px 0 12px}
+.nf p{color:var(--ink-2);font-size:18px;max-width:520px;margin:0 auto 28px}
+.nf .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.nf .links{margin-top:30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nf .links .chip{padding:8px 14px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<section class="nf">
+  <div class="wrap">
+    <div class="nf-stage"><canvas data-globe aria-hidden="true"></canvas><div class="big">404</div></div>
+    <h1>This page has gone missing.</h1>
+    <p>Unlike your tax deadlines, this one isn't urgent. Let's get you back on track.</p>
+    <div class="row"><a href="index.html" class="btn btn-primary btn-lg">Go to the homepage</a><a href="experts.html" class="btn btn-ghost btn-lg">Find an expert</a></div>
+    <div class="links"><a href="chartered-accountants.html" class="chip line">Chartered Accountants</a><a href="company-secretaries.html" class="chip line">Company Secretaries</a><a href="lawyers.html" class="chip line">Lawyers</a><a href="contact.html" class="chip line">Contact</a></div>
+  </div>
+</section>
+<div id="site-footer"></div>
+<script src="assets/core.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
+</body>
+</html>

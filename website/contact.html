@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Counsellore | Support for clients and professionals</title>
+
+<meta name="description" content="Questions about a booking, a payment or joining as a professional? Call +91 90164 77418 or email support@counsellore.com.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/engine.css">
+<style>
+.phero{padding-bottom:36px}
+.ct{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:stretch}
+.ct>div:first-child{display:flex;flex-direction:column}
+.ways{display:grid;gap:10px}
+.way{display:flex;gap:16px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px 20px;transition:border-color .25s,box-shadow .3s;position:relative}
+a.way:hover{border-color:rgba(8,111,101,.45);box-shadow:var(--shadow-lg)}
+a.way::after{content:"→";margin-left:auto;color:var(--muted);transition:transform .3s var(--ease),color .2s}
+a.way:hover::after{color:var(--teal);transform:translateX(4px)}
+.way .ic{width:46px;height:46px;border-radius:14px;background:var(--grad-teal);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 10px 20px -12px rgba(8,111,101,.8)}
+.way .ic svg{width:20px;height:20px}
+.way b{display:block;font-size:16px}.way span{font-size:13.5px;color:var(--muted)}
+.redirect{margin-top:14px;flex:1;background:var(--grad-deep);color:#fff;border-radius:24px;padding:28px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center}
+.redirect::after{content:"";position:absolute;z-index:-1;right:-70px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(127,209,197,.3),transparent 65%)}
+.redirect::before{content:"";position:absolute;z-index:-1;right:28px;top:28px;width:120px;height:120px;border-radius:50%;border:1px solid rgba(127,209,197,.35);box-shadow:0 0 0 22px rgba(127,209,197,.06),0 0 0 44px rgba(127,209,197,.04);background:radial-gradient(circle,rgba(127,209,197,.25),transparent 60%);animation:cl-ring2 4s ease-in-out infinite}
+@keyframes cl-ring2{50%{box-shadow:0 0 0 30px rgba(127,209,197,.08),0 0 0 60px rgba(127,209,197,.03)}}
+.redirect{justify-content:flex-end!important;min-height:260px}
+.redirect b{font-family:var(--display);font-weight:600;font-size:22px;display:block;margin-bottom:6px}
+.redirect p{color:#a9bfbb;font-size:14.5px;margin-bottom:18px}
+.redirect .btn{align-self:flex-start}
+.form{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.form::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--teal-300),var(--teal),var(--teal-900))}
+.form h2{font-size:30px;margin-bottom:6px}
+.form>p{color:var(--muted);margin-bottom:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{cursor:pointer}
+.seg input{display:none}
+.seg span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;transition:.2s}
+.seg span:hover{border-color:var(--teal)}
+.seg input:checked+span{background:var(--grad-teal);color:#fff;border-color:var(--teal);box-shadow:0 8px 18px -10px rgba(8,111,101,.8)}
+.sent{display:none;text-align:center;padding:40px 10px}
+.sent .ok{width:68px;height:68px;border-radius:50%;background:var(--grad-teal);color:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:var(--glow)}
+.sent h3{font-size:28px;margin-bottom:8px}
+.form.done .sent{display:block}.form.done form,.form.done>h2,.form.done>p{display:none}
+.faq-cols{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px;align-items:start}
+.faq-cols .s-head{position:sticky;top:calc(var(--nav-h) + 24px);margin:0}
+@media (max-width:1000px){.ct,.faq-cols{grid-template-columns:minmax(0,1fr)}.faq-cols .s-head{position:static}}
+@media (max-width:640px){.two{grid-template-columns:1fr}.form{padding:24px}}
+</style>
+</head>
+<body data-page="contact">
+<div id="site-header"></div>
+
+<section class="phero">
+  <div class="wrap hero-split">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span>Contact</div>
+    <h1>We're here to <em>help.</em></h1>
+    <p class="lead rv">Questions about a booking, a payment, your account or joining as a professional? Reach us any way you like.</p>
+  </div>
+</section>
+
+<section class="s flush-top">
+  <div class="wrap ct">
+    <div>
+      <div class="ways rv">
+        <a class="way" href="https://wa.me/916354829011?text=Hi%20Counsellore%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener"><div class="ic" style="background:#E3F6EA;color:#1FAF54"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></div><div><b>+91 63548 29011</b><span>WhatsApp us for a service quote</span></div></a>
+        <a class="way" href="tel:+919016477418"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4l2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><b>+91 90164 77418</b><span>Call us</span></div></a>
+        <a class="way" href="mailto:support@counsellore.com"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><b>support@counsellore.com</b><span>We usually reply within 24 hours</span></div></a>
+        <a class="way" href="https://www.instagram.com/counsellore_"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></div><div><b>@counsellore_</b><span>Follow us on Instagram</span></div></a>
+      </div>
+      <div class="redirect rv">
+        <b>Need advice on your own matter?</b>
+        <p>Our support team can't give tax or legal advice, but a verified expert can, on a call today.</p>
+        <a href="experts.html" class="btn btn-white">Book an expert · ₹590</a>
+      </div>
+    </div>
+
+    <div class="form rv" id="form">
+      <h2>Send us a message</h2>
+      <p>Tell us what you need and we'll get back to you.</p>
+      <form method="post" id="f-contact">
+        <div class="f"><label>I am</label>
+          <div class="seg">
+            <label><input type="radio" name="who" value="Client" checked><span>A client</span></label>
+            <label><input type="radio" name="who" value="Professional"><span>A professional</span></label>
+            <label><input type="radio" name="who" value="Other"><span>Something else</span></label>
+          </div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="n">Full name</label><input class="input" id="n" name="name" autocomplete="name" data-rules="required" data-msg-required="Enter your name" placeholder="Your name"></div>
+          <div class="f"><label for="p">Phone</label><input class="input" id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-rules="phone" placeholder="+91"></div>
+        </div>
+        <div class="f"><label for="e">Email</label><input class="input" id="e" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email so we can reply" placeholder="you@example.com"></div>
+        <div class="f"><label for="t">What's it about?</label>
+          <select class="input" id="t" name="topic"><option>A booking or consultation</option><option>A quote for a service (registration, filing)</option><option>Payment or refund</option><option>My account</option><option>Joining as a professional</option><option>Partnerships or media</option><option>Something else</option></select></div>
+        <div class="f"><label for="m">Message</label><textarea class="input" id="m" name="message" data-rules="required min" data-min="10" data-msg-required="Write your message" data-msg-min="Add a little more detail so we can help" placeholder="How can we help?"></textarea></div>
+        <label class="check" style="margin-bottom:22px"><input type="checkbox" id="c-consent" name="consent" data-rules="checked" data-msg-checked="Agree so we can use these details to reply"> I agree to Counsellore using these details to reply to me, as described in the <a href="privacy.html" style="text-decoration:underline">privacy policy</a>.</label>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Send message</button>
+      </form>
+      <div class="sent"><div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Message sent</h3><p class="muted" id="sent-msg">Thanks for writing in. We'll reply by email, usually within 24 hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap faq-cols">
+    <div class="s-head"><div><span class="eyebrow">Quick answers</span><h2>Before you write in</h2></div></div>
+    <div>
+      <details class="q"><summary>How do I reschedule a consultation? <span class="pm">+</span></summary><p>Go to your account, open the upcoming consultation and choose Reschedule. If you can't find a suitable slot, write to us and we'll help.</p></details>
+      <details class="q"><summary>When can I get a refund? <span class="pm">+</span></summary><p>Refunds are given if the expert doesn't attend, if a professional can't be assigned, or for a duplicate payment. Write to support@counsellore.com within 48 hours. Full details are in our <a href="refund.html" style="text-decoration:underline">refund policy</a>.</p></details>
+      <details class="q"><summary>Where do I find my invoice? <span class="pm">+</span></summary><p>Every invoice is in your account under Invoices, ready to view or download as a PDF.</p></details>
+      <details class="q"><summary>How do I join as a professional? <span class="pm">+</span></summary><p>Apply on our <a href="for-professionals.html" style="text-decoration:underline">For professionals</a> page with your membership details. We verify them before your profile goes live.</p></details>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="assets/core.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
+<script>
+/* Contact form: messages go to the admin portal inbox (Messages). On the live site, post to contact_code.php. */
+(function () {
+  const form = document.getElementById('f-contact');
+  const s = CL.session.get();
+  if (s) { form.elements.name.value = s.name || ''; form.elements.email.value = s.email || ''; form.elements.phone.value = s.phone || ''; }
+  CL.form(form, v => {
+    const ref = CL.uid('MSG');
+    const list = CL.store.get('messages', []);
+    list.push({ ref, at: new Date().toISOString(), status: 'new', who: v.who, name: v.name, email: v.email.toLowerCase(), phone: v.phone ? CL.normalisePhone(v.phone) : '', topic: v.topic, message: v.message });
+    CL.store.set('messages', list);
+    document.getElementById('sent-msg').textContent = 'Thanks, ' + v.name.split(' ')[0] + '. Your reference is ' + ref + '. We will reply to ' + v.email + ', usually within 24 hours.';
+    document.getElementById('form').classList.add('done');
+  });
+})();
+</script>
+</body>
+</html>

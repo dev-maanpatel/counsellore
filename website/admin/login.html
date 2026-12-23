@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin sign in | Counsellore</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/engine.css">
+<style>
+body{background:var(--grad-deep);min-height:100vh;display:grid;place-items:center;padding:24px;position:relative;overflow-x:hidden;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 70%)}
+.bg-globe{position:fixed;left:50%;top:50%;width:min(900px,140vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;opacity:.55}
+.card{background:rgba(250,248,244,.97);border-radius:28px;padding:38px;width:min(450px,100%);margin:0 auto;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.4);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--teal-300),var(--teal),var(--teal-900))}
+.card img{height:50px;width:auto;margin-bottom:24px}
+.card h1{font-size:28px;margin-bottom:6px}
+.card .sub{color:var(--muted);margin-bottom:22px;font-size:15px}
+.note{margin-top:20px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;line-height:1.6}
+.back{display:block;text-align:center;margin-top:18px;color:#a9cfc8;font-size:14px}
+.back:hover{color:#fff}
+</style>
+</head>
+<body>
+<canvas class="bg-globe" data-globe="dark" aria-hidden="true"></canvas>
+<main>
+  <div class="card">
+    <img src="../assets/logo.png" alt="Counsellore. Your Business. Our Expertise.">
+    <h1>Admin sign in</h1>
+    <p class="sub">Manage bookings, professionals, clients and content.</p>
+    <form method="post" id="f-admin">
+      <div class="f"><label for="ad-email">Admin email</label><input class="input" id="ad-email" name="email" type="email" autocomplete="username" data-rules="required email" data-msg-required="Enter your admin email"></div>
+      <div class="f"><label for="ad-pass">Password</label><input class="input" id="ad-pass" name="password" type="password" autocomplete="current-password" data-rules="required min" data-min="8" data-msg-required="Enter your password" data-msg-min="Passwords are at least 8 characters"></div>
+      <button class="btn btn-primary btn-lg btn-block" type="submit">Continue</button>
+    </form>
+    <section id="otp-step" hidden aria-labelledby="otp-step-h">
+      <h2 id="otp-step-h" style="font-size:20px;margin-bottom:6px">Check your email</h2>
+      <p class="sub" style="margin-bottom:16px">For extra security, enter the code we send to your admin email.</p>
+      <div id="otp-host"></div>
+    </section>
+    <p class="note">Sign-in takes two steps: your password, then a 6-digit code sent to your admin email. This static build has no server, so it accepts any password of 8 or more characters for an email on the admin list (Settings, Admin team) and shows the code on screen. The first admin is <b>admin@counsellore.com</b>. On the live site, both steps are checked on the server.</p>
+  </div>
+  <a class="back" href="../index.html">← Back to counsellore.com</a>
+</main>
+<script src="../assets/core.js"></script>
+<script src="../assets/data.js"></script>
+<script>
+(function (CL) {
+  if (CL.store.get('adminSession', null)) { location.replace('index.html'); return; }
+  CL.form(document.getElementById('f-admin'), v => {
+    const email = v.email.toLowerCase();
+    const admin = CL.settings().admins.find(a => a.email === email);
+    if (!admin) { CL.toast('That email is not on the admin list', 'error'); return; }
+    /* Second step: a one-time code to the admin's email (CL.otp; on the live site the server emails it). */
+    document.getElementById('f-admin').hidden = true;
+    document.querySelector('.card > .sub').hidden = true;
+    document.getElementById('otp-step').hidden = false;
+    CL.otpForm(document.getElementById('otp-host'), {
+      channel: 'email', email, id: 'ad-otp', submitLabel: 'Verify and sign in',
+      onChangeNumber: () => { document.getElementById('otp-step').hidden = true; document.getElementById('f-admin').hidden = false; document.querySelector('.card > .sub').hidden = false; document.getElementById('ad-email').focus(); },
+      onVerified: () => {
+        CL.store.set('adminSession', { email, name: admin.name, since: new Date().toISOString(), mfa: 'email' });
+        CL.adminLog && CL.adminLog('Signed in', 'password and email code');
+        const n = CL.qs('next');
+        location.replace(n && /^#[a-z-\/]+$/.test(n) ? 'index.html' + n : 'index.html');
+      }
+    });
+  });
+})(window.CL);
+</script>
+<script src="../assets/motion.js"></script>
+</body>
+</html>

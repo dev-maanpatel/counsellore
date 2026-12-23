@@ -1,0 +1,357 @@
+{
+ "source": "Published\\GST registration in India\\Finalised.docx",
+ "docTitle": null,
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Starting a business is exciting. Your idea is taking shape, your first customers are lined up, and then a classic question stops you cold: &quot;Do I need a GST number for this?&quot;"
+  },
+  {
+   "t": "p",
+   "text": "If you are confused, you are not alone. Most new business owners, freelancers, and online sellers stress over this exact question. The answer is simpler than it looks, it depends on three things: what you sell, how much you sell, and who you sell to."
+  },
+  {
+   "t": "key",
+   "text": "Most businesses in India only need GST registration once their annual turnover crosses ₹40 lakh (for goods) or ₹20 lakh (for services) in a financial year. However, certain businesses must register from day one regardless of turnover, including anyone selling across state lines, selling on Amazon or Flipkart, or serving foreign clients. Once your turnover crosses the threshold, you must apply within 30 days. Penalties apply for non-registration after this point."
+  },
+  {
+   "t": "h2",
+   "text": "What is the GST registration threshold in India?"
+  },
+  {
+   "t": "p",
+   "text": "The GST registration threshold is the annual turnover above which registration becomes mandatory. It is calculated on a PAN-India basis, meaning all your branches and business locations under the same PAN are added together, not calculated state by state."
+  },
+  {
+   "t": "h2",
+   "text": "For service providers (freelancers, consultants, designers, agencies)"
+  },
+  {
+   "t": "p",
+   "text": "The threshold is <strong>₹20 lakh per year</strong> in most states."
+  },
+  {
+   "t": "p",
+   "text": "<strong>Example:</strong> Rahul is a freelance graphic designer in Mumbai. His total billings for the year reach ₹19.5 lakh by January, he is still fine. The moment a new invoice pushes his total yearly earnings past ₹20 lakh, he must apply for GST within 30 days."
+  },
+  {
+   "t": "p",
+   "text": "<strong>Lower threshold states:</strong> If you operate from Manipur, Mizoram, Nagaland, Tripura, or other special category North-Eastern and hilly states, your limit is ₹10 lakh."
+  },
+  {
+   "t": "h2",
+   "text": "For product sellers (shopkeepers, traders, wholesalers, manufacturers)"
+  },
+  {
+   "t": "p",
+   "text": "The threshold is <strong>₹40 lakh per year</strong> in most states."
+  },
+  {
+   "t": "p",
+   "text": "<strong>Example:</strong> Priya runs a clothing boutique in Gujarat and sells only within the state. She does not need GST until her total annual sales cross ₹40 lakh."
+  },
+  {
+   "t": "p",
+   "text": "<strong>Lower threshold states:</strong> If you operate from Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura, or Uttarakhand, your limit for goods is ₹20 lakh."
+  },
+  {
+   "t": "p",
+   "text": "<strong>One important note:</strong> If your business supplies both goods and services, the lower threshold, ₹20 lakh, typically applies. When in doubt on a mixed-supply situation, consult a CA."
+  },
+  {
+   "t": "h2",
+   "text": "Who must register for GST from day one, regardless of turnover?"
+  },
+  {
+   "t": "p",
+   "text": "This is where most people get caught off-guard. Some businesses must register before making their first sale, no matter how small their turnover is."
+  },
+  {
+   "t": "h2",
+   "text": "Selling goods to other states (inter-state supply)"
+  },
+  {
+   "t": "p",
+   "text": "If you physically ship goods from one state to another, say you are based in Delhi and you mail a handmade table to a buyer in Pune, GST registration is mandatory from the very first such sale, with zero turnover threshold."
+  },
+  {
+   "t": "p",
+   "text": "<strong>Important distinction:</strong> This mandatory rule applies to goods, not services. If you provide services across states (online tutoring, consulting, design work), you still get the benefit of the ₹20 lakh threshold before needing to register."
+  },
+  {
+   "t": "h2",
+   "text": "Selling on Amazon, Flipkart, or any e-commerce platform"
+  },
+  {
+   "t": "p",
+   "text": "E-commerce operators are required to collect Tax at Source (TCS) on behalf of their sellers. To enable this, every seller on Amazon, Flipkart, Meesho, or any major marketplace must have a GST number before opening a seller account, regardless of their expected sales volume."
+  },
+  {
+   "t": "h2",
+   "text": "Reverse Charge Mechanism (RCM) payments"
+  },
+  {
+   "t": "p",
+   "text": "If your business pays for certain services where the law requires you, the recipient, to deposit the GST directly (called Reverse Charge), you need a GST number to do so. The most common example is paying fees to a lawyer. Even if you are a small business, if you regularly hire legal counsel, this triggers mandatory registration."
+  },
+  {
+   "t": "h2",
+   "text": "Agents and brokers"
+  },
+  {
+   "t": "p",
+   "text": "If you act as an agent or broker, selling goods or services on behalf of other businesses, GST registration is mandatory from day one."
+  },
+  {
+   "t": "h2",
+   "text": "Casual and non-resident taxable persons"
+  },
+  {
+   "t": "p",
+   "text": "If you set up a temporary stall at an exhibition in another state (say a 5-day pop-up in a different city), or if you are an NRI doing business in India, you need a temporary GST registration before your first sale at that location."
+  },
+  {
+   "t": "h2",
+   "text": "Foreign clients and export of services"
+  },
+  {
+   "t": "p",
+   "text": "If even one of your clients is based outside India, GST registration becomes mandatory regardless of your total income. The good news: exports of services are taxed at 0% GST, meaning you do not charge your foreign clients any GST. But you still need to register, then file a Letter of Undertaking (LUT) to invoice foreign clients legally at zero rate."
+  },
+  {
+   "t": "h2",
+   "text": "Who is completely exempt from GST?"
+  },
+  {
+   "t": "p",
+   "text": "Some businesses never need to register, no matter how large they grow:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<strong>Zero-rated goods only:</strong> If you exclusively sell items that carry 0% GST, such as fresh unbranded food, fresh milk, unpackaged rice, or books, you are out of the mandatory GST net.",
+    "<strong>Agricultural supply from own land:</strong> Farmers selling crops grown on their own land are fully outside the GST system."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "What is the GST Composition Scheme, and is it right for you?"
+  },
+  {
+   "t": "p",
+   "text": "If you cross the threshold and need to register, but are worried about complex monthly filings and high tax rates, there is a simpler option called the <strong>Composition Scheme</strong>, effectively &quot;GST Lite&quot; for small, local businesses."
+  },
+  {
+   "t": "p",
+   "text": "Instead of charging customers the standard GST rates (5%, 18%) and filing detailed monthly returns, composition dealers pay a flat, low tax rate out of their own pocket and file returns only once a quarter."
+  },
+  {
+   "t": "h2",
+   "text": "Who can use it?"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "<strong>Business type</strong>",
+     "<strong>Annual turnover limit</strong>",
+     "<strong>Flat tax rate</strong>"
+    ],
+    [
+     "Traders and shopkeepers",
+     "Up to ₹1.5 crore",
+     "1% of total sales"
+    ],
+    [
+     "Manufacturers",
+     "Up to ₹1.5 crore",
+     "1% of total sales"
+    ],
+    [
+     "Restaurants (no alcohol)",
+     "Up to ₹1.5 crore",
+     "5% of total sales"
+    ],
+    [
+     "Service providers (salons, repair shops)",
+     "Up to ₹50 lakh",
+     "6% of total sales"
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "What is the catch?"
+  },
+  {
+   "t": "p",
+   "text": "Before choosing Composition, understand the restrictions clearly:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "You <strong>cannot</strong> sell goods outside your state",
+    "You <strong>cannot</strong> list products on Amazon or Flipkart",
+    "You <strong>cannot</strong> pass the GST charge to your customers, you pay it yourself",
+    "You <strong>cannot</strong> claim Input Tax Credit on your purchases"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "This works well for a local grocery store or neighborhood restaurant. It does not work for a growing business that wants to sell nationally or work with corporate clients who need to claim ITC."
+  },
+  {
+   "t": "h2",
+   "text": "Should you register voluntarily even if you are below the threshold?"
+  },
+  {
+   "t": "p",
+   "text": "Yes, and many small businesses do. Two strong reasons:"
+  },
+  {
+   "t": "p",
+   "text": "<strong>1. Corporate clients require it.</strong> Many larger companies refuse to buy from unregistered vendors because they cannot claim Input Tax Credit on those purchases. A GST number makes you a credible business partner and opens doors to B2B clients."
+  },
+  {
+   "t": "p",
+   "text": "<strong>2. You can claim back the GST you pay on expenses.</strong> When you buy a laptop, furniture, or software for your business, you pay GST on them. With a GST registration, you can claim that tax back as Input Tax Credit, reducing your net tax burden. Without it, that GST is simply an extra cost you absorb."
+  },
+  {
+   "t": "h2",
+   "text": "Do you need GST?, Quick reference table"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "<strong>If your business…</strong>",
+     "<strong>GST required?</strong>"
+    ],
+    [
+     "Provides <strong>services</strong>, earns <strong>under ₹20 lakh/year</strong> (normal states)",
+     "No"
+    ],
+    [
+     "Sells <strong>goods within your state</strong>, earns <strong>under ₹40 lakh/year</strong>",
+     "No"
+    ],
+    [
+     "Sells <strong>only zero-rated goods</strong> (fresh food, books)",
+     "No"
+    ],
+    [
+     "<strong>Crosses the annual threshold</strong> for your category",
+     "Yes, within 30 days"
+    ],
+    [
+     "Sells <strong>goods to other states</strong> (inter-state shipping)",
+     "Yes, from day one"
+    ],
+    [
+     "Sells on <strong>Amazon, Flipkart, or any e-commerce platform</strong>",
+     "Yes, from day one"
+    ],
+    [
+     "Has <strong>foreign clients</strong> (export of services)",
+     "Yes, from day one"
+    ],
+    [
+     "Pays <strong>lawyer fees or other RCM services</strong> regularly",
+     "Yes, mandatory"
+    ],
+    [
+     "Acts as a <strong>business agent or broker</strong>",
+     "Yes, from day one"
+    ],
+    [
+     "Sets up a <strong>temporary stall in another state</strong>",
+     "Yes, temporary registration"
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Common mistakes businesses make around GST registration"
+  },
+  {
+   "t": "h2",
+   "text": "Mistake 1: Calculating turnover state-wise instead of PAN-wise"
+  },
+  {
+   "t": "p",
+   "text": "GST threshold is calculated across all your business operations under the same PAN, not just one branch or one state. If you run two locations in different states, their combined turnover determines whether you cross the threshold."
+  },
+  {
+   "t": "h2",
+   "text": "Mistake 2: Assuming inter-state services also trigger mandatory registration"
+  },
+  {
+   "t": "p",
+   "text": "The mandatory inter-state rule applies to goods, not services. Service providers, consultants, designers, online tutors, still benefit from the ₹20 lakh turnover threshold even if their clients are in different states."
+  },
+  {
+   "t": "h2",
+   "text": "Mistake 3: Missing the 30-day window after crossing the threshold"
+  },
+  {
+   "t": "p",
+   "text": "Once your turnover crosses the applicable limit, you have 30 days to apply. Missing this window can attract penalties. Set a monthly check on your running annual turnover, especially as you approach the limit."
+  },
+  {
+   "t": "h2",
+   "text": "Mistake 4: Choosing the Composition Scheme without checking e-commerce plans"
+  },
+  {
+   "t": "p",
+   "text": "If you plan to sell on Amazon or Flipkart even occasionally, the Composition Scheme immediately disqualifies you. Lock this decision before registering."
+  },
+  {
+   "t": "h2",
+   "text": "Frequently asked questions"
+  },
+  {
+   "t": "h2",
+   "text": "What happens if I do not register for GST after crossing the threshold?"
+  },
+  {
+   "t": "p",
+   "text": "Non-registration after crossing the threshold is an offence under GST law. The penalty is 10% of the tax due (minimum ₹10,000), or 100% of the tax due in cases of deliberate tax evasion. Tax authorities are now also cross-referencing UPI transaction data to identify businesses that have crossed thresholds but not registered."
+  },
+  {
+   "t": "h2",
+   "text": "Can I cancel my GST registration if my turnover later drops below the threshold?"
+  },
+  {
+   "t": "p",
+   "text": "Yes. You can apply for cancellation using Form GST REG-16. Ensure all pending GST returns are filed before applying, or the cancellation application may be rejected."
+  },
+  {
+   "t": "h2",
+   "text": "How long does GST registration take?"
+  },
+  {
+   "t": "p",
+   "text": "For non-risky businesses, the GST Council has streamlined approvals to approximately three working days. For others, it can take up to seven working days depending on document verification."
+  },
+  {
+   "t": "h2",
+   "text": "Is a GST number the same as a GSTIN?"
+  },
+  {
+   "t": "p",
+   "text": "Yes. Once registered, you are assigned a 15-digit GSTIN (GST Identification Number) which is your unique tax identity under the GST system."
+  },
+  {
+   "t": "h2",
+   "text": "Do I need separate GST registration for each state I operate in?"
+  },
+  {
+   "t": "p",
+   "text": "Yes. If your business has a physical presence (office, warehouse, branch) in multiple states, you need a separate GSTIN for each state. This is different from the turnover calculation, which is PAN-wide."
+  },
+  {
+   "t": "disclaimer",
+   "text": "This article is for informational purposes only and reflects GST rules applicable as of June 2026. GST thresholds and rules are subject to change by the GST Council. Please consult a qualified CA for advice specific to your situation."
+  }
+ ]
+}

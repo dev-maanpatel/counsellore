@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Counsellore | Verified CAs, CSs and Lawyers, one call away</title>
+<meta name="description" content="Counsellore was built for people who don't know what applies to them but know they need to get it right. Learn why we exist and how we verify every expert.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/engine.css">
+<style>
+.ab-hero{padding-bottom:36px}
+.ab-hero h1{font-size:clamp(36px,5vw,68px);max-width:1180px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.story blockquote{font-family:var(--display);font-weight:600;font-size:clamp(26px,2.8vw,36px);line-height:1.25;letter-spacing:-.02em;position:sticky;top:calc(var(--nav-h) + 30px);background:var(--grad-deep);color:#fff;border-radius:28px;padding:36px;overflow:hidden;isolation:isolate;box-shadow:var(--shadow-lg)}
+.story blockquote::after{content:"";position:absolute;z-index:-1;right:-90px;bottom:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(127,209,197,.3),transparent 65%)}
+.story blockquote::before{content:"\201C";display:block;font-size:90px;line-height:.6;color:var(--teal-300);margin-bottom:14px}
+.story .txt p{font-size:17px;color:var(--ink-2);margin-bottom:18px}
+.story .txt p:last-child{font-family:var(--display);font-weight:600;font-size:20px;color:var(--teal);margin:0}
+.story .txt p:first-child::first-letter{font-family:var(--display);font-weight:700;font-size:64px;float:left;line-height:.9;margin:6px 10px 0 0;color:var(--teal)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nums div{padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--white);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.nums div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad-teal)}
+.nums b{font-family:var(--display);font-weight:700;font-size:56px;line-height:1;display:block;letter-spacing:-.04em;color:var(--teal-700);margin-bottom:8px}
+.nums span{font-size:14.5px;color:var(--muted)}
+.mission{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.mission h2{color:#fff;font-size:clamp(28px,3.4vw,42px)}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vals div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px;backdrop-filter:blur(6px);transition:background .3s,transform .4s var(--ease)}
+.vals div:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.vals b{font-family:var(--display);font-weight:600;font-size:20px;display:block;margin-bottom:6px;color:#fff}
+.vals span{font-size:14px;color:#a9bfbb}
+.verify{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:v}
+.verify .card{counter-increment:v;padding:24px}
+.verify .card::before{content:"0" counter(v);font-family:var(--display);font-weight:700;color:#fff;font-size:15px;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--grad-teal);box-shadow:var(--glow);margin-bottom:18px}
+.verify h3{font-size:20px;margin-bottom:8px}
+.verify p{font-size:14.5px;color:var(--muted)}
+.bodies{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.bodies .chip{font-size:13px;padding:7px 14px}
+.wall{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.wall a{flex:0 0 calc((100% - 72px) / 7)}
+@media (max-width:1100px){.wall a{flex-basis:calc((100% - 48px) / 5)}}
+@media (max-width:760px){.wall a{flex-basis:calc((100% - 24px) / 3)}}
+@media (max-width:420px){.wall a{flex-basis:calc((100% - 12px) / 2)}}
+.wall a{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px 12px;text-align:center;transition:border-color .25s,box-shadow .3s;position:relative}
+.wall a:hover{border-color:rgba(8,111,101,.45);box-shadow:var(--shadow-lg)}
+.wall .av{width:56px;height:56px;margin:0 auto 10px;font-size:19px;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--teal-100)}
+.wall b{display:block;font-size:13.5px;line-height:1.3}.wall span{font-size:12px;color:var(--muted)}
+@media (max-width:1000px){.story,.mission{grid-template-columns:minmax(0,1fr)}.story blockquote{position:static}.verify{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.nums{grid-template-columns:minmax(0,1fr)}.nums b{font-size:44px}.vals,.verify{grid-template-columns:minmax(0,1fr)}.story blockquote{padding:26px}}
+</style>
+</head>
+<body data-page="about">
+<div id="site-header"></div>
+
+<section class="phero ab-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span>About</div>
+    <h1>Built for people who don't know what applies to them, <em>but know they need to get it right.</em></h1>
+  </div>
+</section>
+
+<section class="s tight" style="padding-top:8px">
+  <div class="wrap story">
+    <blockquote class="rv">Most people don't struggle with compliance because it's difficult. They struggle because they don't know what applies to them.</blockquote>
+    <div class="txt rv">
+      <p>A notice arrives. A deadline is coming. A business needs registering, a contract needs signing, a return needs filing. And the first question is always the same: who do I even ask?</p>
+      <p>Searching online gives you a hundred generic answers and none about your situation. Walking into an office means appointments, waiting and fees you can't predict. So people put it off, guess, or ask someone who isn't qualified.</p>
+      <p>Counsellore was built to remove that confusion. Instead of searching endlessly or relying on generic advice, you get connected to the right professional for your exact situation: a verified Chartered Accountant, Company Secretary or Lawyer, on a call, at a time you choose.</p>
+      <p>Simple, direct, and built for clarity.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s tight flush-top">
+  <div class="wrap">
+    <div class="nums rv">
+      <div><b id="n-ex" data-countup>19</b><span>Verified experts on the platform</span></div>
+      <div><b data-countup="3">3</b><span>Professions: CAs, CSs and Lawyers</span></div>
+      <div><b data-countup data-pre="₹">₹590</b><span>One clear price per consultation</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="panel-dark">
+  <div class="wrap mission">
+    <div class="rv">
+      <span class="eyebrow">What we stand for</span>
+      <h2 style="margin:16px 0 18px">To make professional advice simple, accessible and easy to act on.</h2>
+      <p style="font-size:17px">So individuals and businesses can move forward with clarity, without second-guessing or delays.</p>
+    </div>
+    <div class="vals rv">
+      <div><b>Excellence</b><span>The highest standards of professional service, on every call.</span></div>
+      <div><b>Integrity</b><span>Ethical practice and transparency, including on price.</span></div>
+      <div><b>Collaboration</b><span>CAs, CSs and Lawyers in one place, for problems that cross disciplines.</span></div>
+      <div><b>Client first</b><span>Your situation, your timing, your questions.</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="s">
+  <div class="wrap">
+    <div class="s-head rv">
+      <div><span class="eyebrow">How we verify</span><h2>No one takes a call<br>until they've been checked.</h2></div>
+      <p>Every professional applies with documents, and we check them against their registration body before their profile goes live.</p>
+    </div>
+    <div class="verify">
+      <div class="card rv"><h3>Membership number</h3><p>Each applicant gives their ICAI, ICSI or Bar Council registration number, which we check with the body.</p></div>
+      <div class="card rv"><h3>Membership certificate</h3><p>A copy of the membership certificate, plus a certificate of practice where it applies.</p></div>
+      <div class="card rv"><h3>Identity</h3><p>A government ID that matches the name on the membership records.</p></div>
+      <div class="card rv"><h3>Approval</h3><p>Only after these checks is the profile approved and opened for bookings.</p></div>
+    </div>
+    <div class="bodies rv"><span class="chip">CAs · ICAI</span><span class="chip gold">CSs · ICSI</span><span class="chip ink">Lawyers · Bar Council</span></div>
+  </div>
+</section>
+
+<section class="s flush-top">
+  <div class="wrap">
+    <div class="s-head rv">
+      <div><span class="eyebrow">The network</span><h2>The professionals behind Counsellore.</h2></div>
+      <a href="experts.html" class="btn btn-ghost">Book one of them →</a>
+    </div>
+    <div class="wall rv" id="wall"></div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="wrap">
+    <h2>Have a question that's been sitting on your mind?</h2>
+    <p>Get it answered by someone qualified. Today.</p>
+    <div class="row"><a href="experts.html" class="btn btn-white btn-lg">Book a consultation · ₹590 →</a><a href="for-professionals.html" class="btn btn-outline-white btn-lg">Join as a professional</a></div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="assets/core.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/booking.js"></script>
+<script>
+document.getElementById('n-ex').textContent=EXPERTS.length;document.getElementById('n-ex').dataset.countup=EXPERTS.length;
+/* Each professional opens their own booking (time slots), not the whole directory. */
+const wall=document.getElementById('wall');
+wall.innerHTML=[...EXPERTS].sort((a,b)=>a.r.localeCompare(b.r)).map(e=>`<a href="experts.html?book=${encodeURIComponent(e.id)}" data-book="${CL.esc(e.id)}" aria-label="Book ${CL.esc(e.n)}">${avatar(e)}<b>${CL.esc(e.n)}</b><span>${ROLE[e.r].short}</span></a>`).join('');
+wall.addEventListener('click',ev=>{const a=ev.target.closest('[data-book]');if(!a||!CL.Booking)return;ev.preventDefault();CL.Booking.open({expertId:a.dataset.book});});
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights | Counsellore</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.png">
+<script>
+/* Old article address (article.html?a=<slug>). Each guide now has its own page in articles/. */
+(function () {
+  var a = (new URLSearchParams(location.search).get('a') || '').replace(/[^a-z0-9-]/gi, '');
+  location.replace(a ? 'articles/' + a + '.html' : 'insights.html');
+})();
+</script>
+</head>
+<body><p><a href="insights.html">Go to Counsellore Insights</a></p>
+</body>
+</html>
