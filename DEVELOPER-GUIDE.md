@@ -15,7 +15,7 @@ This folder is the new counsellore.com: every page, the client and professional 
 | `DEVELOPER-GUIDE.docx` | The complete guide, in Word, ready to print. | No. |
 | `DEVELOPER-GUIDE.md` | This short summary. | No. |
 
-**Preview it locally:** open `website/index.html` in a browser, or serve the folder (`cd website && python -m http.server 8000`, then http://localhost:8000). Everything works with test data saved in the browser.
+**Preview it locally:** open `website/index.html` in a browser, or run `npm run dev` from this folder, then open http://localhost:5173. Everything works with test data saved in the browser.
 
 ## 2. How it works today
 
@@ -67,7 +67,7 @@ Notes:
 - **Availability:** `CL.slotsFor()` in `assets/data.js` gives the open times for an expert on a date. It uses the professional's saved schedule (`schedule:<id>`, including days off and the "repeat every week" option), minus booked slots. Professionals who never saved a schedule get a generated pattern (`firstFree` and a hash). That is demo data: on the live site, show only real schedules.
 - **Double booking:** the browser checks the slot before payment, but two people can still pay for the same slot at once. Lock the slot on the server when creating the Razorpay order, and confirm it when payment succeeds.
 - **The expert list** (`BASE_EXPERTS` in `assets/data.js`) holds the current team, taken from the live team page. Approved applications are added to it. On the live site, this list comes from the professionals table.
-- **Insights:** the 18 guides are static pages in `website/articles/`, built by `tools/build_articles.py`. Posts written in the admin portal are shown by `website/articles/post.html?id=…`, using Markdown that `assets/markdown.js` renders safely.
+- **Insights:** the 18 guides are static pages in `website/articles/`, edited directly as HTML. Posts written in the admin portal are shown by `website/articles/post.html?id=…`, using Markdown that `assets/markdown.js` renders safely.
 - **Shared demo database:** `assets/core.js` has a section "Shared demo database (claude.ai artifact db)" used only for the online preview. It does nothing elsewhere. Delete it when you connect your API.
 
 ## 5. Accounts and sign-in
@@ -182,7 +182,7 @@ Highlighted in yellow on the pages:
 - `for-professionals.html` FAQ: payout amount per consultation and payout cycle.
 - **Expert photos:** professionals can now upload their own. For the existing team, save photos as `website/assets/experts/<id>.jpg` and set `photo: true` on that expert in `assets/data.js`.
 
-The legal pages are generated from `tools/content/*.txt` by `tools/build_legal.py`. Edit the text there and rebuild, or edit the HTML directly.
+The legal pages are plain HTML: edit them directly. The original policy text is in `tools/content/*.txt`.
 
 ## 14. Old addresses to redirect (301)
 
@@ -230,17 +230,17 @@ Also add a `sitemap.xml` and `robots.txt` (disallow `/admin/`), and set the cano
   - publish and hide a post, edit a service
   - change the fee (it shows everywhere)
 - **Phones:** every page at 375 px wide, nothing scrolls sideways.
-- **Links:** `python tools/check_links.py` reports OK. Run it after any change.
+- **Links:** `npm run check` reports OK. Run it after any change.
 
-## 17. Rebuilding generated pages
+## 17. Editing pages, preview and deploy
 
-Run from this folder:
+All pages in `website/` are plain HTML and are edited directly: there is no build step. The guides, service pages and legal pages were first generated from the source text in `tools/content/`, which is kept for reference only.
 
 ```
-python tools/build_articles.py   # the 18 guides in website/articles/ and articles/post.html
-python tools/build_services.py   # chartered-accountants.html, company-secretaries.html, lawyers.html
-python tools/build_legal.py      # terms.html, privacy.html, refund.html
-python tools/check_links.py      # checks every local link
+npm run dev     # preview at http://localhost:5173 (Node 18+, no install needed)
+npm run check   # checks every local link resolves
 ```
 
-The rebuilt files overwrite the matching pages in `website/`. Hand edits to those pages are lost on rebuild, so edit the generator or its content files instead.
+## Deploying on Vercel
+
+Import the GitHub repo into Vercel and keep the default settings. `vercel.json` already sets the output folder to `website` and runs the link check as the build. Every push to `main` deploys again.

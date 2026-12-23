@@ -2,7 +2,7 @@
 
 The working Counsellore website, with a back-office admin portal. Montserrat headings, Inter text, teal `#086F65`. The logo always carries the tagline "Your Business. Our Expertise." (see `CLAUDE.md`).
 
-Everything works as a static site, including inside sandboxed viewers that block browser storage (data is then kept for the visit in the tab): open `index.html`, or serve the folder (for example `python -m http.server`). With no server, data is kept in the visitor's browser (`localStorage`, keys starting `counsellore:`). The website and the admin portal share that data, so something done on one shows on the other straight away (in the same browser). On the live PHP site, each read and write maps to a database call. The record shapes are listed below.
+Everything works as a static site, including inside sandboxed viewers that block browser storage (data is then kept for the visit in the tab): open `index.html`, or serve the folder (`npm run dev`). With no server, data is kept in the visitor's browser (`localStorage`, keys starting `counsellore:`). The website and the admin portal share that data, so something done on one shows on the other straight away (in the same browser). On the live PHP site, each read and write maps to a database call. The record shapes are listed below.
 
 ## Website pages
 
@@ -122,13 +122,17 @@ Uploaded documents are not stored in this build (only their names and sizes). On
 - For professionals FAQ: payout amount per consultation and payout cycle.
 - Expert photos: save as `assets/experts/<id>.jpg` and set `photo: true` in `data.js`.
 
-## Rebuilding generated pages
+## Editing pages, preview and deploy
+
+All pages in `website/` are plain HTML and are edited directly: there is no build step. The guides, service pages and legal pages were first generated from the source text in `tools/content/`, which is kept for reference only.
 
 ```
-python tools/build_articles.py   # the 18 guides and articles/post.html (from tools/content/)
-python tools/build_services.py   # CA, CS and Lawyers pages
-python tools/build_legal.py      # Terms, Privacy, Refund (from tools/content/*.txt)
-python tools/check_links.py      # checks every local link resolves
+npm run dev     # preview at http://localhost:5173 (Node 18+, no install needed)
+npm run check   # checks every local link resolves
 ```
+
+## Deploying on Vercel
+
+Import the GitHub repo into Vercel and keep the default settings. `vercel.json` already sets the output folder to `website` and runs the link check as the build. Every push to `main` deploys again.
 
 A copy of v2 from before the admin portal was added is in `../_archive/v2-static-before-backend/`.

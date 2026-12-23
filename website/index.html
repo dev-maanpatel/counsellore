@@ -67,8 +67,10 @@
 .face.front::before{content:"";position:absolute;inset:16px;border:1.5px solid rgba(231,201,143,.55);border-radius:6px 10px 10px 6px}
 .face.front::after{content:"";position:absolute;inset:24px;border:1px solid rgba(231,201,143,.25);border-radius:4px 8px 8px 4px}
 .emb{display:grid;gap:12px;justify-items:center;font-family:var(--display)}
-.emb svg{width:clamp(40px,4vw,64px);height:auto}
-.emb b{font-size:clamp(15px,1.5vw,24px);letter-spacing:.22em;font-weight:700}
+.emb{position:relative;z-index:1;width:100%;padding:0 12%}
+.plate{display:block;background:linear-gradient(180deg,#fdfbf6,#f1ead9);border:1.5px solid rgba(231,201,143,.9);border-radius:10px;padding:clamp(10px,1.3vw,20px) clamp(12px,1.6vw,24px);box-shadow:0 10px 24px -10px rgba(0,0,0,.55),inset 0 0 0 4px rgba(184,137,59,.12)}
+.plate img{display:block;width:100%;height:auto}
+.pglogo img{display:block;height:clamp(16px,1.35vw,22px);width:auto}
 .emb small{font-size:clamp(9px,.7vw,11px);letter-spacing:.32em;opacity:.8}
 .face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;background-color:#fffdf8;background-image:linear-gradient(rgba(8,111,101,.07) 1px,transparent 1px);background-size:100% 30px;background-position:0 62px;box-shadow:inset -26px 0 30px -24px rgba(5,51,47,.35),-2px 2px 0 #f1ead9,-4px 4px 0 #e8dfca,-6px 6px 0 #ded3ba,-8px 9px 0 var(--teal-900);padding:clamp(18px,2.4vw,34px);display:flex;flex-direction:column;overflow:hidden}
 .process-h{font-size:clamp(20px,2vw,32px);line-height:1.12;letter-spacing:-.035em;margin:6px 0 14px}
@@ -321,9 +323,9 @@
         </div>
         <span class="leaf l1" aria-hidden="true"></span><span class="leaf l2" aria-hidden="true"></span><span class="leaf l3" aria-hidden="true"></span>
         <div class="cover">
-          <div class="face front" aria-hidden="true"><div class="emb"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 8v48M14 56h36M32 14l-18 6M32 14l18 6M14 20l-8 18a8 4 0 0 0 16 0zM50 20l-8 18a8 4 0 0 0 16 0z"/></svg><b>COUNSELLORE</b><small>CA · CS · LAW</small></div></div>
+          <div class="face front" aria-hidden="true"><div class="emb"><span class="plate"><img src="assets/logo.png" alt="" width="1600" height="424" decoding="async"></span><small>CA · CS · LAW</small></div></div>
           <div class="face back">
-            <div class="pghd" aria-hidden="true" style="padding-left:0"><span>Counsellore</span><span>₹ · § · ⚖</span></div>
+            <div class="pghd" aria-hidden="true" style="padding-left:0"><span class="pglogo"><img src="assets/logo.png" alt="" width="1600" height="424" decoding="async"></span><span>₹ · § · ⚖</span></div>
             <h2 class="process-h" id="how-h">From confused to clear in <em>four steps</em></h2>
             <div class="lp-label"><div><b>Verified CAs, CSs &amp; Lawyers</b><span>ICAI, ICSI &amp; Bar Council checked</span></div><div class="stamp" aria-hidden="true">VERIFIED<br>ICAI · ICSI<br>BAR</div></div>
             <ul class="ledger">
