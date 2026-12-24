@@ -1,0 +1,185 @@
+:where(body.page-legal) .phero {
+  padding-bottom: 36px;
+}
+:where(body.page-legal) .ltabs {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+:where(body.page-legal) .ltabs a {
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-2);
+  transition: 0.2s;
+}
+:where(body.page-legal) .ltabs a:hover {
+  color: var(--teal);
+}
+:where(body.page-legal) .ltabs a.on {
+  background: var(--grad-teal);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgba(8, 111, 101, 0.8);
+}
+:where(body.page-legal) .legal {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding-bottom: 72px;
+}
+:where(body.page-legal) .toc {
+  position: sticky;
+  top: calc(var(--nav-h) + 20px);
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px 14px;
+  max-height: calc(100vh - var(--nav-h) - 40px);
+  overflow: auto;
+  box-shadow: var(--shadow);
+}
+:where(body.page-legal) .toc b {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px 12px;
+}
+:where(body.page-legal) .toc a {
+  padding: 7px 12px;
+  border-left: 2px solid var(--line);
+  color: var(--ink-2);
+  transition: 0.2s;
+}
+:where(body.page-legal) .toc a:hover,
+:where(body.page-legal) .toc a.on {
+  border-left-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-50);
+  border-radius: 0 10px 10px 0;
+}
+:where(body.page-legal) .doc {
+  font-size: 16px;
+  color: var(--ink-2);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 40px 48px;
+  box-shadow: var(--shadow);
+}
+:where(body.page-legal) .doc > * {
+  max-width: 780px;
+}
+:where(body.page-legal) .doc .meta {
+  font-size: 13.5px;
+  color: var(--teal-700);
+  padding: 12px 16px;
+  background: var(--teal-50);
+  border-radius: 12px;
+  margin-bottom: 30px;
+  display: inline-block;
+}
+:where(body.page-legal) .doc h2 {
+  font-size: 24px;
+  margin: 38px 0 12px;
+  color: var(--ink);
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+  padding-top: 26px;
+  border-top: 1px solid var(--line-2);
+}
+:where(body.page-legal) .doc h2:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+:where(body.page-legal) .doc h3 {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 22px 0 8px;
+  color: var(--ink);
+}
+:where(body.page-legal) .doc p {
+  margin-bottom: 14px;
+}
+:where(body.page-legal) .doc ul {
+  margin: 0 0 18px 0;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+:where(body.page-legal) .doc li {
+  position: relative;
+  padding-left: 22px;
+}
+:where(body.page-legal) .doc li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-50);
+}
+:where(body.page-legal) .doc a {
+  color: var(--teal);
+  text-decoration: underline;
+}
+:where(body.page-legal) .help {
+  margin-top: 40px;
+  background: var(--grad-deep);
+  color: #fff;
+  border-radius: 22px;
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  max-width: none !important;
+}
+:where(body.page-legal) .help b {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 20px;
+  display: block;
+}
+:where(body.page-legal) .help .muted {
+  color: #a9bfbb;
+}
+:where(body.page-legal) .help .btn {
+  background: #fff;
+  color: var(--teal);
+}
+@media (max-width: 900px) {
+  :where(body.page-legal) .legal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(body.page-legal) .toc {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  :where(body.page-legal) .doc {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+  :where(body.page-legal) .legal {
+    padding-bottom: 48px;
+  }
+}

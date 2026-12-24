@@ -1,5 +1,7 @@
 # Counsellore website (v2) and admin portal
 
+> These notes describe the earlier plain HTML version in `website/`. The features are the same in the React app; for its files, commands and data see `README.md` and `DEVELOPER-GUIDE.md`.
+
 The working Counsellore website, with a back-office admin portal. Montserrat headings, Inter text, teal `#086F65`. The logo always carries the tagline "Your Business. Our Expertise." (see `CLAUDE.md`).
 
 Everything works as a static site, including inside sandboxed viewers that block browser storage (data is then kept for the visit in the tab): open `index.html`, or serve the folder (`npm run dev`). With no server, data is kept in the visitor's browser (`localStorage`, keys starting `counsellore:`). The website and the admin portal share that data, so something done on one shows on the other straight away (in the same browser). On the live PHP site, each read and write maps to a database call. The record shapes are listed below.

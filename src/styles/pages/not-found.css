@@ -1,0 +1,86 @@
+:where(body.page-not-found) .nf {
+  padding: 40px 0 72px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+:where(body.page-not-found) .nf::after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 260px;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(8, 111, 101, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 111, 101, 0.1) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 85%);
+  mask-image: linear-gradient(to top, #000, transparent 85%);
+}
+:where(body.page-not-found) .nf-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(220px, 30vw, 360px);
+}
+:where(body.page-not-found) .nf-stage canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(280px, 34vw, 440px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+}
+:where(body.page-not-found) .nf .big {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(110px, 17vw, 220px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  background: linear-gradient(160deg, var(--teal) 10%, var(--teal-900) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 24px 30px rgba(8, 111, 101, 0.25));
+  animation: not-found-float 6s ease-in-out infinite;
+}
+@keyframes not-found-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+:where(body.page-not-found) .nf h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 10px 0 12px;
+}
+:where(body.page-not-found) .nf p {
+  color: var(--ink-2);
+  font-size: 18px;
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+:where(body.page-not-found) .nf .row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+:where(body.page-not-found) .nf .links {
+  margin-top: 30px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+:where(body.page-not-found) .nf .links .chip {
+  padding: 8px 14px;
+  font-size: 13px;
+}

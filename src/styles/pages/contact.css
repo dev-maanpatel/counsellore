@@ -1,0 +1,252 @@
+:where(body.page-contact) .phero {
+  padding-bottom: 36px;
+}
+:where(body.page-contact) .ct {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: stretch;
+}
+:where(body.page-contact) .ct > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+:where(body.page-contact) .ways {
+  display: grid;
+  gap: 10px;
+}
+:where(body.page-contact) .way {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 20px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.3s;
+  position: relative;
+}
+:where(body.page-contact) a.way:hover {
+  border-color: rgba(8, 111, 101, 0.45);
+  box-shadow: var(--shadow-lg);
+}
+:where(body.page-contact) a.way::after {
+  content: '→';
+  margin-left: auto;
+  color: var(--muted);
+  transition:
+    transform 0.3s var(--ease),
+    color 0.2s;
+}
+:where(body.page-contact) a.way:hover::after {
+  color: var(--teal);
+  transform: translateX(4px);
+}
+:where(body.page-contact) .way .ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--grad-teal);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-shadow: 0 10px 20px -12px rgba(8, 111, 101, 0.8);
+}
+:where(body.page-contact) .way .ic svg {
+  width: 20px;
+  height: 20px;
+}
+:where(body.page-contact) .way b {
+  display: block;
+  font-size: 16px;
+}
+:where(body.page-contact) .way span {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+:where(body.page-contact) .redirect {
+  margin-top: 14px;
+  flex: 1;
+  background: var(--grad-deep);
+  color: #fff;
+  border-radius: 24px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+:where(body.page-contact) .redirect::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -70px;
+  bottom: -90px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(127, 209, 197, 0.3), transparent 65%);
+}
+:where(body.page-contact) .redirect::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: 28px;
+  top: 28px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 209, 197, 0.35);
+  box-shadow:
+    0 0 0 22px rgba(127, 209, 197, 0.06),
+    0 0 0 44px rgba(127, 209, 197, 0.04);
+  background: radial-gradient(circle, rgba(127, 209, 197, 0.25), transparent 60%);
+  animation: contact-ring2 4s ease-in-out infinite;
+}
+@keyframes contact-ring2 {
+  50% {
+    box-shadow:
+      0 0 0 30px rgba(127, 209, 197, 0.08),
+      0 0 0 60px rgba(127, 209, 197, 0.03);
+  }
+}
+:where(body.page-contact) .redirect {
+  justify-content: flex-end !important;
+  min-height: 260px;
+}
+:where(body.page-contact) .redirect b {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 22px;
+  display: block;
+  margin-bottom: 6px;
+}
+:where(body.page-contact) .redirect p {
+  color: #a9bfbb;
+  font-size: 14.5px;
+  margin-bottom: 18px;
+}
+:where(body.page-contact) .redirect .btn {
+  align-self: flex-start;
+}
+:where(body.page-contact) .form {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 34px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+:where(body.page-contact) .form::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal-300), var(--teal), var(--teal-900));
+}
+:where(body.page-contact) .form h2 {
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+:where(body.page-contact) .form > p {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+:where(body.page-contact) .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+:where(body.page-contact) .seg {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+:where(body.page-contact) .seg label {
+  cursor: pointer;
+}
+:where(body.page-contact) .seg input {
+  display: none;
+}
+:where(body.page-contact) .seg span {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+:where(body.page-contact) .seg span:hover {
+  border-color: var(--teal);
+}
+:where(body.page-contact) .seg input:checked + span {
+  background: var(--grad-teal);
+  color: #fff;
+  border-color: var(--teal);
+  box-shadow: 0 8px 18px -10px rgba(8, 111, 101, 0.8);
+}
+:where(body.page-contact) .sent {
+  display: none;
+  text-align: center;
+  padding: 40px 10px;
+}
+:where(body.page-contact) .sent .ok {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--grad-teal);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  box-shadow: var(--glow);
+}
+:where(body.page-contact) .sent h3 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+:where(body.page-contact) .form.done .sent {
+  display: block;
+}
+:where(body.page-contact) .form.done form,
+:where(body.page-contact) .form.done > h2,
+:where(body.page-contact) .form.done > p {
+  display: none;
+}
+:where(body.page-contact) .faq-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 48px;
+  align-items: start;
+}
+:where(body.page-contact) .faq-cols .s-head {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  :where(body.page-contact) .ct,
+  :where(body.page-contact) .faq-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(body.page-contact) .faq-cols .s-head {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  :where(body.page-contact) .two {
+    grid-template-columns: 1fr;
+  }
+  :where(body.page-contact) .form {
+    padding: 24px;
+  }
+}

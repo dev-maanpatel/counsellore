@@ -1,0 +1,540 @@
+/* Counsellore — signed-in app shell (client account, professional dashboard, admin). Load after site.css. v3 */
+body.app {
+  background: radial-gradient(900px 500px at 100% 0%, rgba(8, 111, 101, 0.07), transparent 65%), var(--paper);
+}
+:where(body.app) .shell {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  min-height: 100vh;
+}
+:where(body.app) .side {
+  background: var(--grad-deep);
+  color: #cfe0dd;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 12px;
+  height: calc(100vh - 24px);
+  margin: 12px 0 12px 12px;
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 30px 60px -30px rgba(5, 51, 47, 0.6);
+}
+:where(body.app) .side::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 60%);
+  mask-image: linear-gradient(to bottom, #000, transparent 60%);
+}
+:where(body.app) .side::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -100px;
+  bottom: -120px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(127, 209, 197, 0.22), transparent 65%);
+  pointer-events: none;
+}
+:where(body.app) .side.ink {
+  background: var(--grad-ink);
+}
+:where(body.app) .side .logo {
+  padding: 0 10px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 16px;
+}
+:where(body.app) .side .logo img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+}
+:where(body.app) .side .tag {
+  display: block;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  white-space: normal;
+  margin: 0 10px 12px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal-300);
+  font-weight: 700;
+}
+:where(body.app) .side nav {
+  display: grid;
+  gap: 3px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+:where(body.app) .side nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  font-weight: 500;
+  font-size: 14.5px;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.25s var(--ease);
+  cursor: pointer;
+  position: relative;
+}
+:where(body.app) .side nav a svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0.8;
+  flex: none;
+}
+:where(body.app) .side nav a:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  transform: translateX(3px);
+}
+:where(body.app) .side nav a.on {
+  background: linear-gradient(90deg, rgba(127, 209, 197, 0.2), rgba(127, 209, 197, 0.06));
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(127, 209, 197, 0.22);
+}
+:where(body.app) .side nav a.on::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--teal-300);
+  box-shadow: 0 0 12px rgba(127, 209, 197, 0.8);
+}
+:where(body.app) .side nav a.on svg {
+  opacity: 1;
+  color: var(--teal-300);
+}
+:where(body.app) .side nav a .c {
+  margin-left: auto;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+:where(body.app) .side .cta-side {
+  margin: 20px 4px 0;
+}
+:where(body.app) .side .me {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 8px;
+}
+:where(body.app) .side .me .av {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 0 0 2px rgba(127, 209, 197, 0.35);
+}
+:where(body.app) .side .me b {
+  display: block;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+:where(body.app) .side .me span {
+  font-size: 12.5px;
+  word-break: break-all;
+}
+:where(body.app) .side .me a {
+  margin-left: auto;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+:where(body.app) .side .me a:hover {
+  opacity: 1;
+}
+:where(body.app) main.app-main {
+  padding: 34px 44px 64px;
+  max-width: 1160px;
+  width: 100%;
+}
+:where(body.app) .view {
+  display: none;
+}
+:where(body.app) .view.on {
+  display: block;
+  animation: app-vf 0.45s var(--ease);
+}
+@keyframes app-vf {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+:where(body.app) .page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+:where(body.app) .page-head h1 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+:where(body.app) .page-head p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+:where(body.app) .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+:where(body.app) .stats.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+:where(body.app) .stat {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.3s,
+    border-color 0.25s;
+}
+:where(body.app) .stat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal-300), var(--teal));
+}
+:where(body.app) .stat::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(8, 111, 101, 0.08), transparent 70%);
+}
+:where(body.app) .stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: rgba(8, 111, 101, 0.3);
+}
+:where(body.app) .stat b {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 30px;
+  display: block;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--teal-700);
+}
+:where(body.app) .stat span {
+  font-size: 13px;
+  color: var(--muted);
+}
+:where(body.app) h3.sec {
+  font-size: 21px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+:where(body.app) .list {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 27, 26, 0.03);
+}
+:where(body.app) .row {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line-2);
+  transition: background 0.2s;
+}
+:where(body.app) .row:not(.h):hover {
+  background: #fcfbf8;
+}
+:where(body.app) .row:last-child {
+  border-bottom: 0;
+}
+:where(body.app) .row.h {
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 12px 22px;
+}
+:where(body.app) .row .who {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+:where(body.app) .row .av {
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
+}
+:where(body.app) .row .who b {
+  display: block;
+  font-size: 14.5px;
+}
+:where(body.app) .row .who span,
+:where(body.app) .row .sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+:where(body.app) .row .acts {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+:where(body.app) .panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 1px 2px rgba(15, 27, 26, 0.03);
+}
+:where(body.app) .panel + .panel {
+  margin-top: 16px;
+}
+:where(body.app) .panel h3 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+:where(body.app) .panel > p.muted {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+:where(body.app) .grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+:where(body.app) .pref {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--line-2);
+  font-size: 14.5px;
+  gap: 16px;
+}
+:where(body.app) .pref span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+:where(body.app) .tgl {
+  width: 40px;
+  height: 23px;
+  border-radius: 999px;
+  background: var(--teal);
+  position: relative;
+  flex: none;
+  cursor: pointer;
+  border: 0;
+}
+:where(body.app) .tgl::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.15s;
+}
+:where(body.app) .tgl.off {
+  background: var(--line);
+}
+:where(body.app) .tgl.off::after {
+  right: auto;
+  left: 3px;
+}
+:where(body.app) .seg {
+  display: inline-flex;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
+}
+:where(body.app) .seg button {
+  border: 0;
+  background: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: 0.2s;
+}
+:where(body.app) .seg button.on {
+  background: var(--grad-teal);
+  color: #fff;
+  box-shadow: 0 6px 14px -8px rgba(8, 111, 101, 0.8);
+}
+:where(body.app) .toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 30px);
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  opacity: 0;
+  transition: 0.25s;
+  z-index: 90;
+  pointer-events: none;
+}
+:where(body.app) .toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* Settings panels use the full width instead of leaving the right half empty */
+@media (min-width: 1101px) {
+  :where(body.app) .view.profile-panels.on:has(> .panel + .panel) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  :where(body.app) .view.profile-panels.on:has(> .panel + .panel) > .page-head {
+    grid-column: 1/-1;
+    margin-bottom: 8px;
+  }
+  :where(body.app) .view.profile-panels.on:has(> .panel + .panel) > .panel {
+    max-width: none !important;
+    margin: 0;
+  }
+  :where(body.app) .view.profile-panels.on:has(> .panel + .panel) > .page-head + .panel {
+    grid-row: span 2;
+  }
+}
+:where(body.app) .view > .panel[style*='max-width:640px'] {
+  max-width: none !important;
+}
+@media (max-width: 900px) {
+  :where(body.app) .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(body.app) .side nav {
+    min-width: 0;
+  }
+  :where(body.app) .side {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    margin: 0;
+    border-radius: 0 0 20px 20px;
+  }
+  :where(body.app) .side .logo {
+    border: 0;
+    margin: 0;
+    padding: 0 6px 0 0;
+  }
+  :where(body.app) .side .logo img {
+    max-width: 120px;
+  }
+  :where(body.app) .side .tag,
+  :where(body.app) .side .cta-side,
+  :where(body.app) .side .me {
+    display: none;
+  }
+  :where(body.app) .side nav {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    flex: 1;
+    scrollbar-width: none;
+  }
+  :where(body.app) .side nav a {
+    padding: 8px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  :where(body.app) .side nav a svg,
+  :where(body.app) .side nav a .c {
+    display: none;
+  }
+  :where(body.app) .side nav a.on::before {
+    display: none;
+  }
+  :where(body.app) main.app-main {
+    padding: 24px 16px 56px;
+  }
+  :where(body.app) .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  :where(body.app) .stats.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :where(body.app) .stat {
+    padding: 14px;
+  }
+  :where(body.app) .stat b {
+    font-size: 24px;
+  }
+  :where(body.app) .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 14px 16px;
+  }
+  :where(body.app) .row .hide-m,
+  :where(body.app) .row.h {
+    display: none;
+  }
+  :where(body.app) .row .acts {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  :where(body.app) .grid2 {
+    grid-template-columns: 1fr;
+  }
+}

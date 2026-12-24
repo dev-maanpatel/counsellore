@@ -1,0 +1,186 @@
+:where(body.page-pro-dashboard) .off-form {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+:where(body.page-pro-dashboard) .off-form .f {
+  flex: 1 1 200px;
+  margin: 0;
+}
+:where(body.page-pro-dashboard) .off-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+:where(body.page-pro-dashboard) .off-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line-2);
+  font-size: 14.5px;
+}
+:where(body.page-pro-dashboard) .pp {
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 20px;
+  align-items: start;
+}
+:where(body.page-pro-dashboard) .pcard {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  position: sticky;
+  top: 30px;
+}
+:where(body.page-pro-dashboard) .pcard small {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+:where(body.page-pro-dashboard) .pcard .top {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 14px 0;
+}
+:where(body.page-pro-dashboard) .pcard h4 {
+  font-size: 20px;
+}
+:where(body.page-pro-dashboard) .pcard .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+:where(body.page-pro-dashboard) .specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:where(body.page-pro-dashboard) .specs label {
+  cursor: pointer;
+}
+:where(body.page-pro-dashboard) .specs input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+:where(body.page-pro-dashboard) .specs span {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  background: var(--white);
+}
+:where(body.page-pro-dashboard) .specs input:checked + span {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+:where(body.page-pro-dashboard) .specs input:focus-visible + span {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+:where(body.page-pro-dashboard) .slot-btn[aria-pressed='true'] {
+  color: var(--teal);
+}
+:where(body.page-pro-dashboard) .repeat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+:where(body.page-pro-dashboard) .repeat-row b {
+  display: block;
+  font-size: 15px;
+}
+:where(body.page-pro-dashboard) .repeat-row span {
+  font-size: 13px;
+  color: var(--muted);
+}
+:where(body.page-pro-dashboard) .repeat-row.on {
+  border-color: var(--teal);
+  background: var(--teal-50);
+}
+:where(body.page-pro-dashboard) .av--xl {
+  width: 96px;
+  height: 96px;
+  font-size: 32px;
+}
+:where(body.page-pro-dashboard) .photo-row {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+:where(body.page-pro-dashboard) .photo-btns {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+:where(body.page-pro-dashboard) .photo-note-ready {
+  color: var(--teal);
+  font-weight: 600;
+}
+:where(body.page-pro-dashboard) .crop {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+:where(body.page-pro-dashboard) .crop-frame {
+  width: 280px;
+  height: 280px;
+  max-width: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  background: var(--paper-2);
+  touch-action: none;
+  cursor: grab;
+  box-shadow: 0 0 0 1px var(--line);
+}
+:where(body.page-pro-dashboard) .crop-frame:active {
+  cursor: grabbing;
+}
+:where(body.page-pro-dashboard) .crop-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+:where(body.page-pro-dashboard) .crop-zoom {
+  width: 280px;
+  max-width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+:where(body.page-pro-dashboard) .crop-zoom input {
+  flex: 1;
+  accent-color: var(--teal);
+}
+@media (max-width: 1000px) {
+  :where(body.page-pro-dashboard) .pp {
+    grid-template-columns: 1fr;
+  }
+  :where(body.page-pro-dashboard) .pcard {
+    position: static;
+  }
+}

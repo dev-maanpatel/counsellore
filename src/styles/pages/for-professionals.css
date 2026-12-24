@@ -1,0 +1,493 @@
+:where(body.page-for-professionals) .pro-hero {
+  background: var(--grad-deep);
+  color: #fff;
+  padding: 64px 0 72px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 20px;
+  border-radius: 0 0 36px 36px;
+}
+:where(body.page-for-professionals) .pro-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 10%, transparent 75%);
+}
+:where(body.page-for-professionals) .pro-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -140px;
+  top: -160px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 0 70px rgba(255, 255, 255, 0.02),
+    0 0 0 140px rgba(255, 255, 255, 0.015),
+    inset 0 0 160px rgba(127, 209, 197, 0.18);
+  animation: cl-spin-slow 60s linear infinite;
+}
+:where(body.page-for-professionals) .pro-hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+:where(body.page-for-professionals) .pro-hero h1 {
+  color: #fff;
+}
+:where(body.page-for-professionals) .pro-hero h1 em {
+  color: var(--teal-300);
+}
+:where(body.page-for-professionals) .pro-hero .lead {
+  color: #b9cdc9;
+  margin: 20px 0 28px;
+}
+:where(body.page-for-professionals) .pro-hero .crumbs {
+  color: #8fa9a5;
+}
+:where(body.page-for-professionals) .prev {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  color: #fff;
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.55);
+  perspective: 900px;
+}
+:where(body.page-for-professionals) .prev small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-300);
+}
+:where(body.page-for-professionals) .prev .call {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 15px 16px;
+  margin-top: 12px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  position: relative;
+  transition: transform 0.4s var(--ease);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.6);
+}
+:where(body.page-for-professionals) .prev .call:nth-child(3) {
+  margin-left: 18px;
+}
+:where(body.page-for-professionals) .prev .call:nth-child(4) {
+  margin-left: 36px;
+}
+:where(body.page-for-professionals) .prev .call .t {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  width: 64px;
+  color: var(--teal-700);
+}
+:where(body.page-for-professionals) .prev .call b {
+  display: block;
+  font-size: 14.5px;
+}
+:where(body.page-for-professionals) .prev .call span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+:where(body.page-for-professionals) .prev .call .chip {
+  margin-left: auto;
+}
+:where(body.page-for-professionals) .benefits .card {
+  padding: 24px;
+}
+:where(body.page-for-professionals) .benefits .card h3 {
+  font-size: 21px;
+  margin: 16px 0 8px;
+}
+:where(body.page-for-professionals) .benefits .card p {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+:where(body.page-for-professionals) .benefits .ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--grad-teal);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--glow);
+}
+:where(body.page-for-professionals) .benefits .ic svg {
+  width: 22px;
+  height: 22px;
+}
+:where(body.page-for-professionals) .need {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+:where(body.page-for-professionals) .need div {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px 18px 56px;
+  font-size: 14.5px;
+  position: relative;
+  transition: border-color 0.25s;
+}
+:where(body.page-for-professionals) .need div::before {
+  content: '✓';
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--teal-50);
+  color: var(--teal);
+}
+:where(body.page-for-professionals) .need div:hover {
+  border-color: rgba(8, 111, 101, 0.4);
+}
+:where(body.page-for-professionals) .need b {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+:where(body.page-for-professionals) .need span {
+  color: var(--muted);
+  font-size: 13px;
+}
+/* wizard */
+:where(body.page-for-professionals) .apply {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+:where(body.page-for-professionals) .rail {
+  background: var(--grad-deep);
+  color: #cfe0dd;
+  padding: 32px 26px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+:where(body.page-for-professionals) .rail::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -80px;
+  bottom: -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(127, 209, 197, 0.25), transparent 65%);
+}
+:where(body.page-for-professionals) .rail h3 {
+  font-size: 24px;
+  margin-bottom: 22px;
+  color: #fff;
+}
+:where(body.page-for-professionals) .rail ol {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  counter-reset: r;
+}
+:where(body.page-for-professionals) .rail li {
+  counter-increment: r;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  font-weight: 500;
+  color: #8fb0ab;
+  font-size: 14.5px;
+  transition: color 0.3s;
+}
+:where(body.page-for-professionals) .rail li::before {
+  content: counter(r);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  flex: none;
+  transition: 0.3s;
+}
+:where(body.page-for-professionals) .rail li.on {
+  color: #fff;
+}
+:where(body.page-for-professionals) .rail li.on::before {
+  border-color: var(--teal-300);
+  color: var(--teal-300);
+  box-shadow: 0 0 0 5px rgba(127, 209, 197, 0.14);
+}
+:where(body.page-for-professionals) .rail li.done {
+  color: #cfe0dd;
+}
+:where(body.page-for-professionals) .rail li.done::before {
+  content: '✓';
+  background: var(--teal-300);
+  border-color: var(--teal-300);
+  color: var(--teal-900);
+}
+:where(body.page-for-professionals) .rail p {
+  font-size: 13px;
+  color: #8fb0ab;
+  margin-top: 24px;
+}
+:where(body.page-for-professionals) .rail p a {
+  color: #fff;
+}
+:where(body.page-for-professionals) .pane {
+  padding: 34px 40px;
+}
+:where(body.page-for-professionals) .stepv {
+  display: none;
+}
+:where(body.page-for-professionals) .stepv.on {
+  display: block;
+  animation: for-professionals-f 0.4s var(--ease);
+}
+@keyframes for-professionals-f {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+:where(body.page-for-professionals) .stepv h4 {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+:where(body.page-for-professionals) .stepv > p {
+  color: var(--muted);
+  margin-bottom: 22px;
+  font-size: 14.5px;
+}
+:where(body.page-for-professionals) .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+:where(body.page-for-professionals) .prof {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 6px;
+}
+:where(body.page-for-professionals) .prof label {
+  cursor: pointer;
+}
+:where(body.page-for-professionals) .prof input {
+  display: none;
+}
+:where(body.page-for-professionals) .prof span {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  font-weight: 600;
+  transition: 0.2s;
+}
+:where(body.page-for-professionals) .prof span:hover {
+  border-color: var(--teal);
+}
+:where(body.page-for-professionals) .prof span small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+:where(body.page-for-professionals) .prof input:checked + span {
+  border-color: var(--teal);
+  background: var(--teal-50);
+  color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-50);
+}
+:where(body.page-for-professionals) .specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:where(body.page-for-professionals) .specs label {
+  cursor: pointer;
+}
+:where(body.page-for-professionals) .specs input {
+  display: none;
+}
+:where(body.page-for-professionals) .specs span {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 14px;
+  transition: 0.15s;
+}
+:where(body.page-for-professionals) .specs input:checked + span {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+:where(body.page-for-professionals) .drop {
+  border: 1.5px dashed var(--line);
+  border-radius: 16px;
+  padding: 15px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  background: var(--paper);
+  transition: 0.2s;
+  cursor: pointer;
+}
+:where(body.page-for-professionals) .drop:hover {
+  border-color: var(--teal);
+  background: var(--teal-50);
+}
+:where(body.page-for-professionals) .drop b {
+  display: block;
+  font-size: 14.5px;
+}
+:where(body.page-for-professionals) .drop span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+:where(body.page-for-professionals) .drop input {
+  display: none;
+}
+:where(body.page-for-professionals) .drop .btn {
+  flex: none;
+}
+:where(body.page-for-professionals) .drop.ok {
+  border-style: solid;
+  border-color: var(--teal);
+  background: var(--teal-50);
+}
+:where(body.page-for-professionals) .nav-btns {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-2);
+}
+:where(body.page-for-professionals) .done-v {
+  text-align: center;
+  padding: 30px 10px;
+}
+:where(body.page-for-professionals) .done-v .ok {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--grad-teal);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  box-shadow: var(--glow);
+}
+:where(body.page-for-professionals) .faq-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: 48px;
+  align-items: start;
+}
+:where(body.page-for-professionals) .faq-cols .s-head {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  :where(body.page-for-professionals) .pro-hero {
+    margin: 0 14px;
+  }
+  :where(body.page-for-professionals) .pro-hero .wrap,
+  :where(body.page-for-professionals) .apply,
+  :where(body.page-for-professionals) .faq-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(body.page-for-professionals) .faq-cols .s-head {
+    position: static;
+  }
+  :where(body.page-for-professionals) .rail {
+    padding: 20px;
+  }
+  :where(body.page-for-professionals) .rail ol {
+    grid-template-columns: repeat(4, auto);
+    overflow-x: auto;
+  }
+  :where(body.page-for-professionals) .rail li {
+    font-size: 0;
+    gap: 0;
+  }
+  :where(body.page-for-professionals) .rail p,
+  :where(body.page-for-professionals) .rail h3 {
+    display: none;
+  }
+  :where(body.page-for-professionals) .need {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  :where(body.page-for-professionals) .pro-hero {
+    margin: 0;
+    border-radius: 0 0 28px 28px;
+    padding: 40px 0 48px;
+  }
+  :where(body.page-for-professionals) .pane {
+    padding: 24px;
+  }
+  :where(body.page-for-professionals) .two,
+  :where(body.page-for-professionals) .prof,
+  :where(body.page-for-professionals) .need {
+    grid-template-columns: 1fr;
+  }
+  :where(body.page-for-professionals) .prev .call:nth-child(n) {
+    margin-left: 0;
+  }
+  :where(body.page-for-professionals) .f[style*='max-width:50%'] {
+    max-width: none !important;
+  }
+}
+@media (min-width: 1001px) {
+  :where(body.page-for-professionals) .benefits {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  :where(body.page-for-professionals) .benefits > * {
+    grid-column: span 2;
+  }
+  :where(body.page-for-professionals) .benefits > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}

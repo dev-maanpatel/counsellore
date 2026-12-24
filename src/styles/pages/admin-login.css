@@ -1,0 +1,86 @@
+body.page-admin-login #root {
+  background: var(--grad-deep);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  position: relative;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+body.page-admin-login #root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000, transparent 70%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000, transparent 70%);
+}
+:where(body.page-admin-login) .bg-globe {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(900px, 140vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+:where(body.page-admin-login) .card {
+  background: rgba(250, 248, 244, 0.97);
+  border-radius: 28px;
+  padding: 38px;
+  width: min(450px, 100%);
+  margin: 0 auto;
+  box-shadow:
+    0 40px 90px -30px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+:where(body.page-admin-login) .card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal-300), var(--teal), var(--teal-900));
+}
+:where(body.page-admin-login) .card img {
+  height: 50px;
+  width: auto;
+  margin-bottom: 24px;
+}
+:where(body.page-admin-login) .card h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+:where(body.page-admin-login) .card .sub {
+  color: var(--muted);
+  margin-bottom: 22px;
+  font-size: 15px;
+}
+:where(body.page-admin-login) .note {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  line-height: 1.6;
+}
+:where(body.page-admin-login) .back {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  color: #a9cfc8;
+  font-size: 14px;
+}
+:where(body.page-admin-login) .back:hover {
+  color: #fff;
+}
