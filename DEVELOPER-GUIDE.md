@@ -1,5 +1,7 @@
 # Counsellore website: developer handoff
 
+> **Updated December 2026:** the backend is built. Read `BACKEND.md` first. Sections 2 to 6, 10 and 12 below describe the old browser-only version; sections 7 and 8 (WhatsApp, Razorpay) are the next step.
+
 > **The complete, printable guide is DEVELOPER-GUIDE.docx** (Word, 54 pages: setup, database, API, sign-in, WhatsApp, Razorpay, invoices and GST, security, hosting, testing, launch day and after launch). This file is the short summary.
 
 This folder is the new counsellore.com: every page, the client and professional areas, and an admin portal. The front end is finished. What it needs to go live is a server behind it: a database, real sign-in, WhatsApp messages, Razorpay payments, email and file storage. This guide says exactly where each one plugs in.
@@ -67,7 +69,7 @@ Notes:
 - **Availability:** `CL.slotsFor()` in `assets/data.js` gives the open times for an expert on a date. It uses the professional's saved schedule (`schedule:<id>`, including days off and the "repeat every week" option), minus booked slots. Professionals who never saved a schedule get a generated pattern (`firstFree` and a hash). That is demo data: on the live site, show only real schedules.
 - **Double booking:** the browser checks the slot before payment, but two people can still pay for the same slot at once. Lock the slot on the server when creating the Razorpay order, and confirm it when payment succeeds.
 - **The expert list** (`BASE_EXPERTS` in `assets/data.js`) holds the current team, taken from the live team page. Approved applications are added to it. On the live site, this list comes from the professionals table.
-- **Insights:** the 18 guides are static pages in `website/articles/`, edited directly as HTML. Posts written in the admin portal are shown by `website/articles/post.html?id=…`, using Markdown that `assets/markdown.js` renders safely.
+- **Insights:** the 19 guides are static pages in `website/articles/`, edited directly as HTML. Posts written in the admin portal are shown by `website/articles/post.html?id=…`, using Markdown that `assets/markdown.js` renders safely.
 - **Shared demo database:** `assets/core.js` has a section "Shared demo database (claude.ai artifact db)" used only for the online preview. It does nothing elsewhere. Delete it when you connect your API.
 
 ## 5. Accounts and sign-in

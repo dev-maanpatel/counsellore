@@ -3,6 +3,7 @@
   'use strict';
   const A = CL.Admin;
   const $ = id => document.getElementById(id);
+  const waTo = (phone, text) => CL.esc('https://wa.me/' + String(phone || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text));
   const tel = p => 'tel:' + String(p || '').replace(/\s/g, '');
 
   /* ================= Appointments ================= */
@@ -74,49 +75,43 @@
         '<dt>Booking ID</dt><dd>' + CL.esc(b.id) + '</dd>' +
         '<dt>Booked</dt><dd>' + A.dt(b.createdAt) + '</dd>' +
         '<dt>Payment</dt><dd>' + (b.payment ? A.money(b.fee) + ' via ' + CL.esc(b.payment.method || 'Razorpay') + ', ' + CL.esc(b.payment.paymentId) + '<br><a href="../invoice.html?id=' + encodeURIComponent(b.id) + '&admin=1" target="_blank" rel="noopener">Invoice ' + CL.esc(b.invoiceNo) + '</a>' : 'Not paid') + '</dd>' +
-        (b.status === 'cancelled' ? '<dt>Cancelled</dt><dd>' + A.dt(b.cancelledAt) + ' by ' + (b.cancelledBy === 'admin' ? 'an admin' : 'the client') + (b.cancelReason ? '<br>' + CL.esc(b.cancelReason) : '') + '</dd>' : '') +
-        (b.refund ? '<dt>Refund</dt><dd>' + A.money(b.fee) + ' refunded ' + A.dt(b.refund.at) + (b.refund.reason ? '<br>' + CL.esc(b.refund.reason) : '') + '</dd>' : '') +
+        (b.status === 'cancelled' ? '<dt>Cancelled</dt><dd>' + A.dt(b.cancelledAt) + ' by ' + ({ admin: 'an admin', system: 'the system' }[b.cancelledBy] || 'the client') + (b.cancelReason ? '<br>' + CL.esc(b.cancelReason) : '') + '</dd>' : '') +
+        (b.refund ? '<dt>Refund</dt><dd>' + A.money(b.fee) + (refunded ? ' refunded ' : ' refund in progress since ') + A.dt(b.refund.at) + (b.refund.reason ? '<br>' + CL.esc(b.refund.reason) : '') + '</dd>' : '') +
         '</dl>' +
         '<h3 style="font-size:16px;margin:22px 0 8px">Internal notes</h3>' +
         (notes.length ? '<ul class="mini" style="margin-bottom:12px">' + notes.map(n => '<li><div class="grow">' + CL.esc(n.text) + '<span style="display:block">' + CL.esc(n.by) + ', ' + A.dt(n.at) + '</span></div></li>').join('') + '</ul>' : '<p class="empty-line">Only admins see these notes.</p>') +
         '<form method="post" id="bk-note" style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><label class="sr-only" for="bk-note-t">Add a note</label><input class="input" id="bk-note-t" name="text" placeholder="Add a note, for example: called the client to confirm" data-rules="required" data-msg-required="Write the note first" style="flex:1"><button class="btn btn-ghost" type="submit">Add note</button></form>',
       foot: '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
         (state === 'upcoming' ? '<button type="button" class="btn btn-ghost" id="bk-move">Move</button><button type="button" class="btn btn-ghost" id="bk-done">Mark completed</button><button type="button" class="btn btn-ghost" id="bk-cancel" style="color:var(--red)">Cancel</button>' : '') +
-        (b.payment && !refunded ? '<button type="button" class="btn btn-ghost" id="bk-refund">Refund</button>' : '') +
+        (b.payment && !b.refund ? '<button type="button" class="btn btn-ghost" id="bk-refund">Refund</button>' : '') +
         '</div><a class="btn btn-primary" href="' + tel(b.client.phone) + '">Call client</a>',
       onMount: d => {
-        CL.form(d.querySelector('#bk-note'), v => {
-          CL.bookings.update(b.id, { adminNotes: notes.concat({ text: v.text.trim(), by: A.me.email, at: new Date().toISOString() }) });
-          A.log('Added a note to booking', b.id); openBooking(b.id);
+        CL.form(d.querySelector('#bk-note'), async v => {
+          if (await A.act('POST', '/bookings/' + b.id + '/note', { text: v.text })) openBooking(b.id);
         });
         const on = (sel, fn) => { const x = d.querySelector(sel); if (x) x.addEventListener('click', fn); };
-        on('#bk-done', () => { CL.bookings.update(b.id, { status: 'completed', completedAt: new Date().toISOString() }); A.log('Marked booking completed', b.id + ', ' + b.client.name); CL.toast('Marked as completed'); A.refresh(); openBooking(b.id); });
+        on('#bk-done', async () => { if (await A.act('POST', '/bookings/' + b.id + '/complete', {}, 'Marked as completed')) { A.refresh(); openBooking(b.id); } });
         on('#bk-move', () => moveBooking(b));
         on('#bk-cancel', () => A.dialog({
           title: 'Cancel this call?',
           sub: CL.esc(b.client.name) + ' with ' + CL.esc(A.expertName(b.expertId)) + ', ' + A.slot(b),
-          body: '<form method="post" id="cx-form"><div class="f"><label for="cx-reason">Reason</label><textarea class="input" id="cx-reason" name="reason" rows="3" data-rules="required" data-msg-required="Add a reason. The client sees it in their cancellation message."></textarea></div>' +
-            (b.payment ? '<label class="check"><input type="checkbox" name="refund" checked> Refund ' + A.money(b.fee) + ' to the client</label>' : '') + '</form>',
+          body: '<form method="post" id="cx-form"><div class="f"><label for="cx-reason">Reason</label><textarea class="input" id="cx-reason" placeholder="e.g. The expert is unwell today" name="reason" rows="3" data-rules="required" data-msg-required="Add a reason. The client sees it in their cancellation message."></textarea></div>' +
+            (b.payment && !b.refund ? '<label class="check"><input type="checkbox" name="refund" checked> Refund ' + A.money(b.fee) + ' to the client</label>' : '') + '</form>',
           foot: '<button type="button" class="btn btn-ghost" data-close>Keep the booking</button><button type="button" class="btn btn-danger" id="cx-yes">Cancel the call</button>',
           onMount: d2 => {
             const f = d2.querySelector('#cx-form');
-            CL.form(f, v => {
-              const now = new Date().toISOString();
-              const patch = { status: 'cancelled', cancelledAt: now, cancelledBy: 'admin', cancelReason: v.reason.trim() };
-              if (v.refund) patch.refund = { status: 'refunded', at: now, by: A.me.email, reason: 'Cancelled by Counsellore: ' + v.reason.trim() };
-              CL.bookings.update(b.id, patch);
-              A.log('Cancelled booking' + (v.refund ? ' and refunded' : ''), b.id + ', ' + b.client.name + ': ' + v.reason.trim());
-              CL.toast('Call cancelled' + (v.refund ? ' and refunded' : '')); A.refresh(); openBooking(b.id);
+            CL.form(f, async v => {
+              if (await A.act('POST', '/bookings/' + b.id + '/cancel', { reason: v.reason, refund: !!v.refund }, 'Call cancelled' + (v.refund ? ' and refunded' : ''))) { A.refresh(); openBooking(b.id); }
             });
             d2.querySelector('#cx-yes').addEventListener('click', () => f.requestSubmit());
           }
         }));
         on('#bk-refund', () => A.confirm({
-          title: 'Refund ' + A.money(b.fee) + '?', message: 'The full fee goes back to ' + CL.esc(b.client.name) + ' through Razorpay. The invoice is marked refunded. This cannot be undone here.',
+          title: 'Refund ' + A.money(b.fee) + '?', message: 'The full fee goes back to ' + CL.esc(b.client.name) + '. The invoice is marked refunded. This cannot be undone here.',
           reason: 'Reason for the refund', yes: 'Refund ' + A.money(b.fee), danger: true,
-          onYes: reason => {
-            CL.bookings.update(b.id, { refund: { status: 'refunded', at: new Date().toISOString(), by: A.me.email, reason } });
-            A.log('Refunded booking', b.id + ', ' + A.money(b.fee) + ': ' + reason); CL.toast('Refund recorded'); A.refresh(); openBooking(b.id);
+          onYes: async reason => {
+            if (await A.act('POST', '/bookings/' + b.id + '/refund', { reason }, 'Refunded')) A.refresh();
+            openBooking(b.id);
           }
         }));
       }
@@ -141,11 +136,10 @@
           return !clash;
         };
         f.addEventListener('change', check); check();
-        CL.form(f, v => {
+        CL.form(f, async v => {
           if (!check()) { CL.toast('Choose a time when the expert is free', 'error'); return; }
-          if (new Date(v.date + 'T' + v.time) < new Date()) { CL.toast('Choose a time in the future', 'error'); return; }
-          CL.bookings.update(b.id, { date: v.date, time: v.time, rescheduledAt: new Date().toISOString() });
-          A.log('Moved booking', b.id + ' to ' + v.date + ' ' + v.time); CL.toast('Call moved'); A.refresh(); openBooking(b.id);
+          if (CL.bookings.isPast(v)) { CL.toast('Choose a time in the future', 'error'); return; }
+          if (await A.act('POST', '/bookings/' + b.id + '/move', { date: v.date, time: v.time }, 'Call moved')) { A.refresh(); openBooking(b.id); }
         });
         d.querySelector('#mv-yes').addEventListener('click', () => f.requestSubmit());
       }
@@ -160,7 +154,6 @@
     if (['applications', 'listed', 'decided'].includes(arg)) prf.tab = arg;
     const apps = CL.store.get('applications', []);
     const pending = apps.filter(a => a.status === 'pending'), decided = apps.filter(a => a.status !== 'pending');
-    CL.loadExperts();
     el.innerHTML = A.head('professionals', 'Professionals', 'Review applications, and manage who is listed on the website.',
       '<a class="btn btn-ghost" href="../for-professionals.html#apply" target="_blank" rel="noopener">Open the application form</a>') +
       '<div class="tabs-row" role="tablist" aria-label="Professionals">' +
@@ -181,7 +174,7 @@
             const n = CL.nextSlot(e), up = bks.filter(b => b.expertId === e.id && A.state(b) === 'upcoming').length;
             return '<tr class="clickable" data-pro="' + e.id + '"><td data-label="Professional"><div class="who">' + CL.avatar(e) + '<div><b>' + CL.esc(e.n) + '</b><span>' + CL.ROLE[e.r].label + '</span></div></div></td>' +
               '<td data-label="Specialisations"><div class="clip">' + CL.esc(e.t.join(', ')) + '</div></td>' +
-              '<td data-label="Next free slot" class="nowrap">' + (n ? CL.relDay(n.date) + ', ' + CL.fmtTime(n.time) : '<span class="muted">Fully booked</span>') + '</td>' +
+              '<td data-label="Next free slot" class="nowrap">' + (n ? CL.relDay(n.date) + ', ' + CL.fmtTime(n.time) : '<span class="muted">No open slots</span>') + '</td>' +
               '<td data-label="Upcoming calls" class="num">' + up + '</td>' +
               '<td data-label="Status">' + (e.status === 'active' ? '<span class="tag tag--teal">Listed</span>' : '<span class="tag tag--red">Suspended</span>') + '</td>' +
               '<td class="acts"><button type="button" class="btn btn-ghost btn-sm" data-pro="' + e.id + '">Open</button></td></tr>';
@@ -214,9 +207,6 @@
     draw();
   });
 
-  const saveApps = fn => { const apps = CL.store.get('applications', []); fn(apps); CL.store.set('applications', apps); CL.loadExperts(); };
-  const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
-
   function openApplication(ref) {
     const a = CL.store.get('applications', []).find(x => x.ref === ref);
     if (!a) return;
@@ -234,11 +224,11 @@
         '<dt>Specialisations</dt><dd>' + ((a.specialisations || []).map(s => '<div style="margin-bottom:8px"><span class="tag tag--teal">' + CL.esc(s) + '</span>' + ((a.subs || {})[s] && a.subs[s].length ? '<div class="sub" style="margin-top:4px;font-size:13px;color:var(--muted)">' + a.subs[s].map(x => CL.esc(x)).join(' · ') + '</div>' : '') + '</div>').join('') || '<span class="muted">None chosen</span>') + '</dd>' +
         (a.gstin ? '<dt>GSTIN</dt><dd>' + CL.esc(a.gstin) + '</dd>' : '') +
         '<dt>Bio</dt><dd>' + CL.esc(a.bio || '') + '</dd>' +
-        '<dt>Documents</dt><dd>' + ((a.documents || []).length ? '<ul class="doc-list">' + a.documents.map(d => '<li><span>' + CL.esc(d.type) + '</span><span class="muted">' + CL.esc(d.name) + ', ' + Math.max(1, Math.round(d.size / 1024)) + ' KB</span></li>').join('') + '</ul><p class="hint" style="margin-top:6px">On the live site the files open from secure storage. This build keeps only their names.</p>' : '<span class="muted">None uploaded</span>') + '</dd>' +
+        '<dt>Documents</dt><dd>' + ((a.documents || []).length ? '<ul class="doc-list">' + a.documents.map(d => '<li><span>' + CL.esc(d.type) + '</span><a href="../api/admin/files/' + encodeURIComponent(d.id) + '" style="text-decoration:underline" target="_blank" rel="noopener">' + CL.esc(d.name) + ', ' + Math.max(1, Math.round(d.size / 1024)) + ' KB</a></li>').join('') + '</ul><p class="hint" style="margin-top:6px">Documents are stored encrypted. Each time one is opened, it is recorded in the activity log.</p>' : '<span class="muted">None uploaded</span>') + '</dd>' +
         '</dl>',
       foot: a.status === 'pending'
         ? '<button type="button" class="btn btn-ghost" id="app-reject" style="color:var(--red)">Reject</button><button type="button" class="btn btn-primary" id="app-approve">Approve and list</button>'
-        : (a.status === 'approved' ? '<span></span><button type="button" class="btn btn-ghost" id="app-pro">Open their listing</button>' : '<span></span><button type="button" class="btn btn-ghost" data-close>Close</button>'),
+        : (a.status === 'approved' ? '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + waTo(a.phone, 'Hi ' + a.name + ', your Counsellore profile is approved. Sign in with your email and password to open your slots: ' + CL.url('login.html?pro=1')) + '">Tell them on WhatsApp</a><button type="button" class="btn btn-ghost" id="app-pro">Open their listing</button>' : '<span></span><button type="button" class="btn btn-ghost" data-close>Close</button>'),
       onMount: d => {
         const on = (sel, fn) => { const x = d.querySelector(sel); if (x) x.addEventListener('click', fn); };
         on('#app-pro', () => openPro(a.expertId));
@@ -246,69 +236,74 @@
           title: 'Approve ' + CL.esc(a.name) + '?',
           message: 'They will be listed on the website as a verified ' + R.label + ' and can sign in to the professional dashboard to open slots. Confirm you have checked their ' + R.body + ' membership.',
           yes: 'Approve and list',
-          onYes: () => {
-            let id = 'pro-' + slugify(a.name);
-            if (CL.expert(id)) id += '-' + a.ref.slice(-4).toLowerCase();
-            const now = new Date().toISOString();
-            saveApps(apps => { const x = apps.find(y => y.ref === ref); Object.assign(x, { status: 'approved', expertId: id, decidedAt: now, decidedBy: A.me.email }); });
-            const listed = CL.store.get('listed', {}); listed[id] = { n: a.name, r: a.profession, t: (a.specialisations || []).slice(0, 5), subs: a.subs || {}, bio: a.bio || '', joined: now };
-            CL.store.set('listed', listed); CL.loadExperts();
-            A.log('Approved professional', a.name + ' (' + R.short + ', ' + a.membership + ')');
-            CL.toast(a.name + ' is now listed'); A.refresh(); openApplication(ref);
-          }
+          onYes: async () => { if (await A.act('POST', '/applications/' + ref + '/approve', {}, a.name + ' is now listed')) A.refresh(); openApplication(ref); }
         }));
         on('#app-reject', () => A.confirm({
           title: 'Reject ' + CL.esc(a.name) + '\'s application?', message: 'They will not be listed. Tell them why so they can reapply with the right details.',
           reason: 'Reason', reasonHint: 'For example: the membership number does not match the name on the register.', yes: 'Reject application', danger: true,
-          onYes: reason => {
-            saveApps(apps => { const x = apps.find(y => y.ref === ref); Object.assign(x, { status: 'rejected', reason, decidedAt: new Date().toISOString(), decidedBy: A.me.email }); });
-            A.log('Rejected application', a.name + ': ' + reason); CL.toast('Application rejected'); A.refresh(); A.close();
-          }
+          onYes: async reason => { if (await A.act('POST', '/applications/' + ref + '/reject', { reason }, 'Application rejected')) A.refresh(); }
         }));
       }
     });
   }
 
   function openPro(id) {
-    CL.loadExperts();
     const e = CL.expert(id);
     if (!e) return;
     const bks = CL.bookings.all().filter(b => b.expertId === id).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
     const up = bks.filter(b => A.state(b) === 'upcoming');
-    const sched = CL.scheduleFor(id), prof = CL.store.get('proProfile:' + id, {});
+    const sched = CL.scheduleFor(id), prof = e, login = e.login || {};
     const slots7 = [1, 2, 3, 4, 5, 6, 7].reduce((n, i) => n + CL.slotsFor(e, CL.addDays(CL.today(), i)).length, 0);
     const earned = bks.filter(b => b.payment && b.status !== 'cancelled' && !(b.refund && b.refund.status === 'refunded')).reduce((s, b) => s + b.fee, 0);
     A.dialog({
       wide: true, title: CL.esc(e.n), sub: CL.ROLE[e.r].label + (e.joined ? ' · joined ' + A.d(e.joined) : '') + (CL.isBase(id) ? '' : ' · approved through the portal'),
       body: '<p style="margin-bottom:16px">' + (e.status === 'active' ? '<span class="tag tag--teal">Listed</span>' : '<span class="tag tag--red">Suspended</span>') + '</p>' +
+        '<div class="photo-row" style="margin-bottom:20px"><span class="av av--xl ' + e.r + '" aria-hidden="true">' + CL.initials(e.n) + (CL.photoUrl(e) ? '<img src="' + CL.photoUrl(e) + '" alt="">' : '') + '</span><div><div class="photo-btns"><input type="file" id="pro-photo" accept="image/jpeg,image/png,image/webp" class="sr-only"><label class="btn btn-ghost btn-sm" for="pro-photo">' + (CL.photoUrl(e) ? 'Change photo' : 'Upload photo') + '</label>' + (CL.photoUrl(e) ? '<button type="button" class="btn btn-link btn-sm" id="pro-photo-x">Remove</button>' : '') + '</div><p class="hint">' + (CL.photoUrl(e) ? 'This photo is on their listing. They can change it too.' : 'JPG, PNG or WebP, up to 8 MB. It shows on their listing at once.') + '</p></div></div>' +
         '<div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px"><div class="kpi"><b>' + up.length + '</b><span>Upcoming calls</span></div><div class="kpi"><b>' + slots7 + '</b><span>Open slots, next 7 days</span></div><div class="kpi"><b>' + A.money(earned) + '</b><span>Fees collected</span></div></div>' +
         '<dl class="kv"><dt>Specialisations</dt><dd>' + e.t.map(s => '<div style="margin-bottom:8px"><span class="tag tag--teal">' + CL.esc(s) + '</span>' + ((e.subs || {})[s] ? '<div style="margin-top:4px;font-size:13px;color:var(--muted)">' + e.subs[s].map(x => CL.esc(x)).join(' · ') + '</div>' : '') + '</div>').join('') + '</dd>' +
         (prof.bio ? '<dt>Bio</dt><dd>' + CL.esc(prof.bio) + '</dd>' : '') + (prof.languages ? '<dt>Languages</dt><dd>' + CL.esc(prof.languages) + '</dd>' : '') +
-        '<dt>Schedule</dt><dd>' + (sched ? 'Set by the professional' + ((sched.off || []).length ? ', ' + sched.off.length + ' days off' : '') : 'Default weekly pattern') + '</dd>' +
-        (e.status !== 'active' ? '<dt>Suspended</dt><dd>' + CL.esc((CL.store.get('proStatusNote', {})[id] || {}).reason || '') + '</dd>' : '') + '</dl>' +
+        '<dt>Schedule</dt><dd>' + (sched ? 'Set by the professional' + ((sched.off || []).length ? ', ' + sched.off.length + ' days off' : '') : '<span class="tag tag--gold">Not set</span> Nobody can book them until they sign in and open slots.') + '</dd>' +
+        (e.status !== 'active' ? '<dt>Suspended</dt><dd>' + CL.esc((e.suspended || {}).reason || '') + '</dd>' : '') + '</dl>' +
+        '<h3 style="font-size:16px;margin:22px 0 8px">Sign-in</h3><p class="hint" style="margin-bottom:10px">' +
+        (login.active ? 'Signs in with ' + CL.esc(login.email) + '.' + (login.lastSignIn ? ' Last signed in ' + A.ago(login.lastSignIn) + '.' : '') + ' Make a new link if they cannot get in.'
+          : login.email ? 'A link was made for ' + CL.esc(login.email) + ', but they have not chosen a password yet.' : 'They cannot sign in yet. Enter their email and WhatsApp number, make a link and send it to them. They choose their own password.') + '</p>' +
+        '<form method="post" id="pro-access"><div class="form-grid"><div class="f"><label for="pa-email">Email</label><input class="input" id="pa-email" placeholder="e.g. name@example.com" name="email" type="email" value="' + CL.esc(login.email || '') + '" data-rules="required email" data-msg-required="Enter their email"></div>' +
+        '<div class="f"><label for="pa-phone">WhatsApp number</label><input class="input" id="pa-phone" placeholder="e.g. 98765 43210" name="phone" type="tel" value="' + CL.esc(login.phone || '') + '" data-rules="required phone" data-msg-required="Enter their WhatsApp number"></div></div>' +
+        '<button type="submit" class="btn btn-ghost btn-sm">Make a sign-in link</button></form>' +
         '<h3 style="font-size:16px;margin:22px 0 8px">Calls</h3>' +
         (bks.length ? '<ul class="mini">' + bks.slice(0, 12).map(b => '<li><div class="grow"><b>' + CL.esc(b.client.name) + '</b><span class="clip" style="display:block">' + CL.esc(b.question) + '</span></div>' + A.stateTag(b) + '<button type="button" class="btn btn-link btn-sm" data-bk="' + b.id + '">' + CL.fmtDate(CL.parseYmd(b.date), { day: 'numeric', month: 'short' }) + ', ' + CL.fmtTime(b.time) + '</button></li>').join('') + '</ul>' : '<p class="empty-line">No calls booked yet.</p>'),
       foot: '<a class="btn btn-ghost" href="../experts.html?q=' + encodeURIComponent(e.n) + '" target="_blank" rel="noopener">See their listing</a>' +
         (e.status === 'active' ? '<button type="button" class="btn btn-ghost" id="pro-suspend" style="color:var(--red)">Suspend</button>' : '<button type="button" class="btn btn-primary" id="pro-restore">Reactivate</button>'),
       onMount: d => {
         d.querySelectorAll('[data-bk]').forEach(x => x.addEventListener('click', () => openBooking(x.dataset.bk)));
-        const setStatus = (status, reason) => {
-          const st = CL.store.get('proStatus', {}), notes = CL.store.get('proStatusNote', {});
-          if (status === 'active') { delete st[id]; delete notes[id]; } else { st[id] = status; notes[id] = { reason, at: new Date().toISOString(), by: A.me.email }; }
-          CL.store.set('proStatus', st); CL.store.set('proStatusNote', notes); CL.loadExperts();
-        };
+        const setPhoto = async photo => { if (await A.act('PUT', '/experts/' + id + '/photo', { photo }, photo ? 'Photo saved. It is on their listing.' : 'Photo removed')) { A.refresh(); openPro(id); } };
+        d.querySelector('#pro-photo').addEventListener('change', x => CL.photo.pick(x.target, setPhoto));
+        const px = d.querySelector('#pro-photo-x');
+        if (px) px.addEventListener('click', () => A.confirm({ title: 'Remove the photo of ' + CL.esc(e.n) + '?', message: 'Their initials show instead. You can upload another photo at any time.', yes: 'Remove photo', danger: true, onYes: async () => { await setPhoto(''); openPro(id); } }));
+        CL.form(d.querySelector('#pro-access'), async v => {
+          const r = await A.act('POST', '/experts/' + id + '/access', { email: v.email, phone: v.phone });
+          if (r) A.showLink(e.n, r.link, v.phone, 'Hi ' + e.n + ', here is your Counsellore sign-in link. Choose your password within 7 days, then open your slots: ' + r.link);
+        });
         const s = d.querySelector('#pro-suspend');
         if (s) s.addEventListener('click', () => A.confirm({
           title: 'Suspend ' + CL.esc(e.n) + '?',
           message: 'They disappear from the website, nobody can book them and they cannot sign in to their dashboard.' + (up.length ? ' <b>They have ' + up.length + ' upcoming ' + (up.length === 1 ? 'call' : 'calls') + '.</b> Those stay booked: move, reassign or cancel them from Appointments.' : ''),
           reason: 'Reason (kept in the activity log)', yes: 'Suspend', danger: true,
-          onYes: reason => { setStatus('suspended', reason); A.log('Suspended professional', e.n + ': ' + reason); CL.toast(e.n + ' is suspended'); A.refresh(); openPro(id); }
+          onYes: async reason => { if (await A.act('POST', '/experts/' + id + '/suspend', { reason }, e.n + ' is suspended')) A.refresh(); openPro(id); }
         }));
         const r = d.querySelector('#pro-restore');
-        if (r) r.addEventListener('click', () => { setStatus('active'); A.log('Reactivated professional', e.n); CL.toast(e.n + ' is listed again'); A.refresh(); openPro(id); });
+        if (r) r.addEventListener('click', async () => { if (await A.act('POST', '/experts/' + id + '/restore', {}, e.n + ' is listed again')) { A.refresh(); openPro(id); } });
       }
     });
   }
+
+  /** Show a one-time link to copy or send. */
+  A.showLink = (name, link, phone, message) => A.dialog({
+    title: 'Link for ' + CL.esc(name), sub: 'It works once, for 7 days. Send it only to them.',
+    body: '<label class="sr-only" for="lk">Link</label><input class="input" id="lk" readonly value="' + CL.esc(link) + '">',
+    foot: '<button type="button" class="btn btn-ghost" id="lk-copy">Copy link</button>' + (phone ? '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + waTo(CL.normalisePhone(phone), message) + '">Send on WhatsApp</a>' : ''),
+    onMount: d => { d.querySelector('#lk').select(); d.querySelector('#lk-copy').addEventListener('click', () => CL.copy(link).then(ok => CL.toast(ok ? 'Link copied' : 'Select the link and copy it', ok ? '' : 'error'))); }
+  });
 
   /* ================= Clients ================= */
   const clf = { q: '', status: 'all' };
@@ -332,14 +327,13 @@
     el.innerHTML = A.head('clients', 'Clients', 'Everyone who has signed up or booked a call. Block an account to stop it signing in and booking.',
       '<button type="button" class="btn btn-ghost" id="cl-csv"' + (all.length ? '' : ' disabled') + '>Export CSV</button>') +
       '<div class="toolbar">' + A.search('cl-q', 'Search by name, email or phone', clf.q) +
-      A.select('cl-status', 'Status', [['all', 'All clients'], ['booked', 'Have booked'], ['never', 'Never booked'], ['unverified', 'Number not verified'], ['blocked', 'Blocked']], clf.status) +
+      A.select('cl-status', 'Status', [['all', 'All clients'], ['booked', 'Have booked'], ['never', 'Never booked'], ['blocked', 'Blocked']], clf.status) +
       '<span class="count" id="cl-n"></span></div><div id="cl-list"></div>';
     const draw = () => {
       const rows = A.clients().filter(c => {
         if (clf.status === 'booked' && !c.bookings.length) return false;
         if (clf.status === 'never' && c.bookings.length) return false;
         if (clf.status === 'blocked' && !c.blocked) return false;
-        if (clf.status === 'unverified' && (!c.hasAccount || c.verified)) return false;
         return A.match(clf.q, c.name, c.email, c.phone);
       }).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
       $('cl-n').textContent = rows.length + (rows.length === 1 ? ' client' : ' clients');
@@ -379,32 +373,21 @@
         '<h3 style="font-size:16px;margin:22px 0 8px">Calls</h3>' +
         (bks.length ? '<ul class="mini">' + bks.map(b => '<li><div class="grow"><b>' + CL.esc(A.expertName(b.expertId)) + '</b><span class="clip" style="display:block">' + CL.esc(b.question) + '</span></div>' + A.stateTag(b) + '<button type="button" class="btn btn-link btn-sm" data-bk="' + b.id + '">' + CL.fmtDate(CL.parseYmd(b.date), { day: 'numeric', month: 'short' }) + ', ' + CL.fmtTime(b.time) + '</button></li>').join('') + '</ul>' : '<p class="empty-line">No calls booked.</p>'),
       foot: '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (c.hasAccount ? '<button type="button" class="btn btn-ghost" id="cl-del" style="color:var(--red)">Delete account</button>' : '') +
-        (c.hasAccount && !c.verified ? '<button type="button" class="btn btn-ghost" id="cl-verify">Mark as verified</button>' : '') + '</div>' +
+        '</div>' +
         (c.blocked ? '<button type="button" class="btn btn-primary" id="cl-unblock">Unblock</button>' : '<button type="button" class="btn btn-ghost" id="cl-block">Block</button>'),
       onMount: d => {
         d.querySelectorAll('[data-bk]').forEach(x => x.addEventListener('click', () => openBooking(x.dataset.bk)));
-        const flags = () => CL.store.get('userFlags', {});
         const on = (sel, fn) => { const x = d.querySelector(sel); if (x) x.addEventListener('click', fn); };
         on('#cl-block', () => A.confirm({
           title: 'Block ' + CL.esc(c.name || c.email) + '?', message: 'They cannot sign in or book. Calls already booked stay booked: cancel them from Appointments if needed.',
           reason: 'Reason (kept in the activity log)', yes: 'Block', danger: true,
-          onYes: reason => { const f = flags(); f[email] = { blocked: true, reason, at: new Date().toISOString(), by: A.me.email }; CL.store.set('userFlags', f); A.log('Blocked client', email + ': ' + reason); CL.toast('Client blocked'); A.refresh(); openClient(email); }
+          onYes: async reason => { if (await A.act('POST', '/clients/block', { email, reason }, 'Client blocked')) A.refresh(); openClient(email); }
         }));
-        on('#cl-verify', () => A.confirm({
-          title: 'Mark ' + CL.esc(c.name || c.email) + ' as verified?', message: 'Do this only if you have confirmed ' + CL.esc(c.phone || 'their number') + ' belongs to them, for example on a call. They can then sign in without a WhatsApp code.',
-          reason: 'How you confirmed it (kept in the activity log)', yes: 'Mark as verified',
-          onYes: reason => { const acc = CL.store.get('accounts', {}); acc[email] = Object.assign({}, acc[email], { verified: true, verifiedAt: new Date().toISOString(), verifiedBy: A.me.email }); CL.store.set('accounts', acc); A.log('Verified client by hand', email + ': ' + reason); CL.toast('Marked as verified'); A.refresh(); openClient(email); }
-        }));
-        on('#cl-unblock', () => { const f = flags(); delete f[email]; CL.store.set('userFlags', f); A.log('Unblocked client', email); CL.toast('Client unblocked'); A.refresh(); openClient(email); });
+        on('#cl-unblock', async () => { if (await A.act('POST', '/clients/unblock', { email }, 'Client unblocked')) { A.refresh(); openClient(email); } });
         on('#cl-del', () => A.confirm({
           title: 'Delete this account?', message: 'Their sign-in, saved profile and preferences are deleted. Booking and invoice records are kept, because the law requires us to keep tax records. This cannot be undone.',
           yes: 'Delete account', danger: true,
-          onYes: () => {
-            const acc = CL.store.get('accounts', {}); delete acc[email]; CL.store.set('accounts', acc);
-            CL.store.remove('profile:' + email); CL.store.remove('prefs:' + email);
-            const s = CL.session.get(); if (s && s.email === email) CL.session.signOut();
-            A.log('Deleted client account', email); CL.toast('Account deleted'); A.refresh();
-          }
+          onYes: async () => { if (await A.act('POST', '/clients/delete', { email }, 'Account deleted')) A.refresh(); }
         }));
       }
     });

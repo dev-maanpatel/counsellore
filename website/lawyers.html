@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get legal advice from a verified lawyer online | Counsellore</title>
+<link rel="canonical" href="https://counsellore.com/lawyers.html">
+<meta property="og:site_name" content="Counsellore">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get legal advice from a verified lawyer online | Counsellore">
+<meta property="og:description" content="Talk to a verified lawyer about contracts, legal notices, property, family matters, IP and workplace issues. ₹590 per consultation by phone, anywhere in India.">
+<meta property="og:url" content="https://counsellore.com/lawyers.html">
+<meta property="og:image" content="https://counsellore.com/assets/logo.png">
 <meta name="description" content="Talk to a verified lawyer about contracts, legal notices, property, family matters, IP and workplace issues. ₹590 per consultation by phone, anywhere in India.">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,6 +150,7 @@
 
 <div id="site-footer"></div>
 <script src="assets/core.js"></script>
+<script src="api/boot.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/motion.js"></script>
@@ -152,7 +160,7 @@
 const R='lawyer';
 function drawAvail(){
   const list=EXPERTS.filter(e=>e.r===R).sort((a,b)=>(a.next?a.next.date-0:Infinity)-(b.next?b.next.date-0:Infinity)).slice(0,4);
-  document.getElementById('avail-list').innerHTML=list.map(e=>`<button type="button" class="who" data-book-x="${e.id}">${avatar(e)}<div><b>${CL.esc(e.n)}</b><span>${CL.esc(e.t.slice(0,3).join(' · '))}</span></div><div class="nx">${e.next?'Next available<strong>'+CL.relDay(e.next.date)+', '+CL.fmtTime(e.next.time)+'</strong>':'Fully booked<strong style="color:var(--muted)">Get notified</strong>'}</div></button>`).join('')||'<p class="who">No experts listed yet.</p>';
+  document.getElementById('avail-list').innerHTML=list.map(e=>`<button type="button" class="who" data-book-x="${e.id}">${avatar(e)}<div><b>${CL.esc(e.n)}</b><span>${CL.esc(e.t.slice(0,3).join(' · '))}</span></div><div class="nx">${e.next?'Next available<strong>'+CL.relDay(e.next.date)+', '+CL.fmtTime(e.next.time)+'</strong>':'No open slots<strong style="color:var(--muted)">Get notified</strong>'}</div></button>`).join('')||'<p class="who">No experts listed yet.</p>';
 }
 drawAvail();
 document.getElementById('avail-list').addEventListener('click',ev=>{

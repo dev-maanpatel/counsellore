@@ -27,7 +27,7 @@
           <a href="${R}experts.html"><div class="ic av ca" style="font-family:var(--sans);font-size:12px">All</div><div><b>All experts</b><span>See who's available this week · ₹590 a call</span></div></a>
           <a href="${R}chartered-accountants.html"><div class="ic av ca">CA</div><div><b>Chartered Accountants</b><span>Income tax, GST, audit, startup finance</span></div></a>
           <a href="${R}company-secretaries.html"><div class="ic av cs">CS</div><div><b>Company Secretaries</b><span>Incorporation, ROC filings, governance</span></div></a>
-          <a href="${R}lawyers.html"><div class="ic av lawyer">§</div><div><b>Lawyers</b><span>Contracts, notices, property, family, IP</span></div></a>
+          <a href="${R}lawyers.html"><div class="ic av lawyer"><svg class="mini" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8M5 6.5 12 5l7 1.5M5 6.5 2 14h6zM19 6.5 16 14h6zM2 14a3 3 0 0 0 6 0M16 14a3 3 0 0 0 6 0"/></svg></div><div><b>Lawyers</b><span>Contracts, notices, property, family, IP</span></div></a>
         </div></div></li>
       <li><a href="${R}services.html"${on('services')}>Services <span class="chip" style="font-size:10.5px;padding:2px 7px;margin-left:2px;vertical-align:2px">New</span></a></li>
       <li><a href="${R}index.html#how"${on('how')}>How it works</a></li>

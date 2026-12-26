@@ -2,9 +2,8 @@
    Views live in people.js (appointments, professionals, clients), content.js (insights, services,
    inbox) and business.js (payments, settings). Each registers with CL.Admin.view(name, render).
 
-   Data: this static build reads and writes the same browser storage as the website, so anything
-   done here shows on the site at once. On the live site each read/write maps to an admin API call;
-   the record shapes are the same. Requires core.js, data.js. */
+   Data comes from GET api/me?admin=1. Every change goes through A.act(), which sends it to the server
+   (where the admin's session is checked and the change is logged) and then loads fresh data. */
 (function (CL) {
   'use strict';
   const A = CL.Admin = {};
@@ -68,7 +67,7 @@
   A.confirm = opts => {
     A.dialog({
       title: opts.title,
-      body: '<p>' + opts.message + '</p>' + (opts.reason ? '<form method="post" id="cf-form" style="margin-top:16px"><div class="f"><label for="cf-reason">' + opts.reason + '</label><textarea class="input" id="cf-reason" name="reason" rows="3" data-rules="required" data-msg-required="Add a reason"></textarea><div class="hint">' + (opts.reasonHint || '') + '</div></div></form>' : ''),
+      body: '<p>' + opts.message + '</p>' + (opts.reason ? '<form method="post" id="cf-form" style="margin-top:16px"><div class="f"><label for="cf-reason">' + opts.reason + '</label><textarea class="input" id="cf-reason" placeholder="e.g. The client asked us to do this" name="reason" rows="3" data-rules="required" data-msg-required="Add a reason"></textarea><div class="hint">' + (opts.reasonHint || '') + '</div></div></form>' : ''),
       foot: '<button type="button" class="btn btn-ghost" data-close>' + (opts.no || 'Go back') + '</button><button type="button" class="btn ' + (opts.danger ? 'btn-danger' : 'btn-primary') + '" id="cf-yes">' + opts.yes + '</button>',
       onMount: d => {
         const yes = d.querySelector('#cf-yes');
@@ -86,7 +85,31 @@
   };
 
   /* ---------- Activity log ---------- */
-  A.log = (action, detail) => { CL.adminLog(action, detail); };
+  /** Record an export. Changes are logged by the server itself. */
+  A.log = (action, detail) => { CL.api('POST', '/admin/log', { action, detail: detail || '' }).catch(() => {}); };
+
+  /** Load fresh data and rebuild the lists made from it. */
+  A.sync = async () => {
+    const d = await CL.reload(true);
+    if (!d.adminSession) { location.replace('login.html?next=' + encodeURIComponent(location.hash)); return; }
+    CL.loadExperts();
+  };
+  /** Send one change. Resolves with the server's answer (truthy), or null after showing what went wrong. */
+  let busy = false;
+  A.act = async (method, path, body, done) => {
+    if (busy) return null;
+    busy = true;
+    try {
+      const r = await CL.api(method, '/admin' + path, body);
+      await A.sync();
+      if (done) CL.toast(done);
+      return r;
+    } catch (e) {
+      CL.toast(e.message, 'error');
+      if (e.status === 401) setTimeout(() => location.replace('login.html'), 1200);
+      return null;
+    } finally { busy = false; }
+  };
 
   /* ---------- Sidebar counts ---------- */
   A.counts = () => {
@@ -129,22 +152,20 @@
   /* ---------- Start ---------- */
   A.start = () => {
     const me = CL.store.get('adminSession', null);
-    /* A session must have passed both steps (password and email code). */
-    if (!me || !me.mfa || !CL.settings().admins.some(a => a.email === me.email)) {
-      CL.store.remove('adminSession');
+    if (!me) {
+      if (CL.offline) { $('main').innerHTML = A.empty('The portal could not load', 'The server or database could not be reached. Refresh the page in a minute.'); return; }
       location.replace('login.html' + (location.hash ? '?next=' + encodeURIComponent(location.hash) : ''));
       return;
     }
-    A.me = Object.assign({}, me, { name: CL.settings().admins.find(a => a.email === me.email).name });
+    A.me = me;
     $('me-name').textContent = A.me.name || 'Admin';
     $('me-email').textContent = me.email;
     $('me-av').textContent = CL.initials(A.me.name || me.email);
-    $('signout').addEventListener('click', e => { e.preventDefault(); A.log('Signed out'); CL.store.remove('adminSession'); location.replace('login.html'); });
+    $('signout').addEventListener('click', e => { e.preventDefault(); CL.api('POST', '/admin/logout').then(() => location.replace('login.html'), err => CL.toast(err.message, 'error')); });
     addEventListener('hashchange', () => route(false));
-    /* Changes made on the website in another tab show here without a reload. */
-    addEventListener('storage', e => { if (e.key && e.key.startsWith('counsellore:') && !dlg.open) route(true); });
-    /* Records from other people arriving from the shared demo database. */
-    document.addEventListener('cl:sync', () => { if (!dlg.open && !document.querySelector('.editor')) route(true); });
+    /* New bookings and messages appear by themselves, unless something is being edited. */
+    const idle = () => !dlg.open && !busy && !document.hidden && !document.querySelector('.view.on .editor, .view.on #st-form') && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName);
+    setInterval(() => { if (idle()) A.sync().then(() => { if (idle()) route(true); }).catch(() => {}); }, 60000);
     route(false);
   };
 
@@ -183,7 +204,7 @@
       '</div><div>' +
       '<div class="box"><h2>Recent activity <a href="#activity">Full log</a></h2>' + recentActivity() + '</div>' +
       '<div class="box"><h2>Messages <a href="#inbox">Inbox</a></h2>' +
-      (msgs.length ? '<ul class="mini">' + msgs.slice(-5).reverse().map(m => '<li><div class="grow"><b>' + CL.esc(m.name) + '</b><span>' + CL.esc(m.topic) + '</span></div><span class="when">' + A.ago(m.at) + '</span></li>').join('') + '</ul>' : '<p class="empty-line">No unread messages.</p>') + '</div>' +
+      (msgs.length ? '<ul class="mini">' + msgs.slice(0, 5).map(m => '<li><div class="grow"><b>' + CL.esc(m.name) + '</b><span>' + CL.esc(m.topic) + '</span></div><span class="when">' + A.ago(m.at) + '</span></li>').join('') + '</ul>' : '<p class="empty-line">No unread messages.</p>') + '</div>' +
       '</div></div>';
   });
 
@@ -204,7 +225,7 @@
   /* ================= Activity log ================= */
   A.view('activity', el => {
     const log = CL.store.get('audit', []);
-    el.innerHTML = A.head('activity', 'Activity log', 'Every change made in this portal, newest first. The last 1,000 entries are kept.',
+    el.innerHTML = A.head('activity', 'Activity log', 'Every change made in this portal, newest first. It shows the last 1,000 entries.',
       log.length ? '<button type="button" class="btn btn-ghost" id="log-csv">Export CSV</button>' : '') +
       (log.length ? '<div class="toolbar">' + A.search('log-q', 'Search the log') + '<span class="count" id="log-n"></span></div><div class="box"><ul class="log" id="log-list"></ul></div>'
         : A.empty('No activity yet', 'Approvals, cancellations, edits and settings changes are recorded here.'));

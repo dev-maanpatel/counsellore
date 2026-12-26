@@ -4,7 +4,7 @@
    - articles/post.html?id=<id>: a post written in the admin portal, rendered from Markdown.
    Then: table of contents, reading progress, share links, "ask an expert" box and related posts.
    Requires core.js, data.js, site.js, markdown.js. */
-(function (CL) {
+(async function (CL) {
   'use strict';
   const $ = id => document.getElementById(id);
   const body = document.body;
@@ -31,7 +31,7 @@
   $('by').textContent = post.by;
   $('av').textContent = CL.initials(post.by);
   $('av').className = 'av ' + (role === 'cs' ? 'cs' : 'ca');
-  $('meta').textContent = fmt(post.iso) + ' · ' + (post.min || CL.readMinutes(post.body)) + ' min read';
+  $('meta').textContent = fmt(post.iso) + ' · ' + (post.min || 1) + ' min read';
   $('cover').src = CL.coverUrl(post);
   const desc = document.querySelector('meta[name="description"]'); if (desc) desc.content = post.x;
   if (asAdmin && post.status !== 'published') {
@@ -39,9 +39,14 @@
   }
 
   /* Body: Markdown for portal posts, and for built guides whose text was replaced in the portal. */
-  if (post.body && CL.md) {
+  let text = '';
+  if ((post.hasBody || post.body) && CL.md) {
+    try { text = post.body || (await CL.api('GET', '/posts/' + encodeURIComponent(post.id))).body; }
+    catch (e) { if (isCms) { notFound(); return; } }
+  }
+  if (text) {
     $('prose').querySelectorAll(':scope > :not(.end-cta)').forEach(n => n.remove());
-    $('prose').insertAdjacentHTML('afterbegin', CL.md(post.body));
+    $('prose').insertAdjacentHTML('afterbegin', CL.md(text));
     const first = $('prose').querySelector('p'); if (first) first.classList.add('lede');
   }
 

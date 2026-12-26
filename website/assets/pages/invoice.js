@@ -10,7 +10,7 @@
   document.getElementById('print').addEventListener('click', () => window.print());
   if (asAdmin) document.querySelector('.bar .back').setAttribute('href', CL.url('admin/index.html') + '#payments');
 
-  if (!b || !b.payment || (!asAdmin && b.client.email !== me.email)) {
+  if (!b || !b.payment) {
     document.getElementById('print').hidden = true;
     el.innerHTML = '<h1 style="font-size:28px;margin-bottom:10px">Invoice not found</h1><p class="muted" style="margin-bottom:20px">This invoice does not exist, or it belongs to a different account.</p><a class="btn btn-primary" href="' + CL.url('account.html') + '#invoices">Go to my invoices</a>';
     return;
@@ -36,6 +36,6 @@
     '<tr><td><div class="d">Expert consultation, up to ' + (b.minutes || 30) + ' minutes</div><div class="s">With ' + CL.ROLE[e.r].short + ' ' + CL.esc(e.n) + '<br>' + CL.fmtDate(CL.parseYmd(b.date), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + CL.fmtTime(b.time) + ' IST</div><div class="s">Management consultancy services</div></td><td>' + CL.esc(hsn) + '</td><td>' + inr(taxable) + '</td></tr></tbody></table>' +
     '<div class="totals"><div><span>Taxable value</span><span>' + inr(taxable) + '</span></div><div><span>GST @ 18%</span><span>' + inr(gst) + '</span></div><div class="grand"><span>Total paid</span><span>' + inr(b.fee) + '</span></div>' +
     (refunded ? '<div style="color:var(--red)"><span>Refunded on ' + CL.fmtDate(new Date(b.refund.at), { day: 'numeric', month: 'short', year: 'numeric' }) + '</span><span>−' + inr(b.fee) + '</span></div>' : '') + '</div>' +
-    '<div class="pay"><div><span>Paid via</span>' + CL.esc(b.payment.method || 'Razorpay') + '</div><div><span>Payment ID</span>' + CL.esc(b.payment.paymentId) + '</div><div><span>Paid on</span>' + CL.fmtDate(paidAt, { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + paidAt.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) + '</div></div>' +
+    '<div class="pay"><div><span>Paid via</span>' + CL.esc(b.payment.method || 'Online') + '</div><div><span>Payment ID</span>' + CL.esc(b.payment.paymentId) + '</div><div><span>Paid on</span>' + CL.fmtDate(paidAt, { day: 'numeric', month: 'short', year: 'numeric' }) + ', ' + paidAt.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) + '</div></div>' +
     '<p class="foot">This is a computer-generated invoice and does not need a signature. GST is split into CGST and SGST, or charged as IGST, according to the place of supply. Refunds follow our refund policy.</p>';
 })(window.CL);

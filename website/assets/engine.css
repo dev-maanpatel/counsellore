@@ -150,7 +150,6 @@ mark.todo { background: var(--gold-50); color: var(--gold-ink); border-radius: 4
 
 /* WhatsApp verification code (CL.otpForm) */
 .otp-lead { margin-bottom: 14px; }
-.otp-demo { background: var(--gold-50); color: var(--gold-ink); border-radius: 12px; padding: 10px 14px; font-size: 14px; margin-bottom: 16px; }
 .otp-input { max-width: 240px; font-size: 24px; letter-spacing: .4em; text-align: center; font-variant-numeric: tabular-nums; }
 .otp-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
 .otp .error-text { margin: -6px 0 12px; }

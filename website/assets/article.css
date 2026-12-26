@@ -103,3 +103,6 @@
 .end-cta .btn-ghost,.inline-cta .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.3)}
 .end-cta .btn-ghost:hover,.inline-cta .btn-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff;color:#fff}
 .layout+section.s{padding-top:0}
+
+/* Small screens: one column. Must stay after the .layout and .toc rules above, which would otherwise win. */
+@media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);gap:40px}.side{position:static}.toc{display:none}}

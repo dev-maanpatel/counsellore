@@ -47,8 +47,8 @@
         <h3>Your details</h3><p class="muted">Shared with your expert only after you book.</p>
         <form method="post" id="f-profile">
           <div class="grid2">
-            <div class="f"><label for="p-name">Full name</label><input class="input" id="p-name" name="name" autocomplete="name" data-rules="required" data-msg-required="Enter your full name"></div>
-            <div class="f"><label for="p-phone">Phone (WhatsApp)</label><input class="input" id="p-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-rules="required phone" data-msg-required="Enter your mobile number"><div class="hint">Your expert calls this number.</div></div>
+            <div class="f"><label for="p-name">Full name</label><input class="input" id="p-name" placeholder="e.g. Rahul Sharma" name="name" autocomplete="name" data-rules="required" data-msg-required="Enter your full name"></div>
+            <div class="f"><label for="p-phone">Phone (WhatsApp)</label><input class="input" id="p-phone" placeholder="e.g. 98765 43210" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-rules="required phone" data-msg-required="Enter your mobile number"><div class="hint">Your expert calls this number.</div></div>
           </div>
           <div class="f"><label for="p-email">Email</label><input class="input" id="p-email" name="email" type="email" readonly disabled><div class="hint">To change your email, contact support@counsellore.com</div></div>
           <button class="btn btn-primary" type="submit">Save changes</button>
@@ -74,6 +74,7 @@
 </dialog>
 
 <script src="assets/core.js"></script>
+<script src="api/boot.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/booking.js"></script>
 <script src="assets/pages/account.js"></script>

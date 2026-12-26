@@ -21,9 +21,9 @@ const read = f => fs.readFileSync(f, 'utf8');
 function check(origin, baseDir, url) {
   if (/^(http|mailto:|tel:|#|data:|javascript:)/.test(url)) return;
   const p = url.split('#')[0].split('?')[0];
-  if (!p) return;
+  if (!p || /^(\.\.\/|\/)?api\//.test(p)) return; /* served by the API, not a file */
   seen++;
-  if (!fs.existsSync(path.normalize(path.join(baseDir, p)))) bad.push([path.relative(ROOT, origin), url]);
+  if (!fs.existsSync(path.normalize(p.startsWith('/') ? path.join(ROOT, p) : path.join(baseDir, p)))) bad.push([path.relative(ROOT, origin), url]);
 }
 
 const pages = [...list(ROOT, '.html'), ...list(path.join(ROOT, 'articles'), '.html'), ...list(path.join(ROOT, 'admin'), '.html')];

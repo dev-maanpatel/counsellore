@@ -41,7 +41,7 @@
 .pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--teal);font-size:13px;font-weight:600;cursor:pointer;padding:8px}
 .row{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 20px;font-size:14px;gap:10px;flex-wrap:wrap}
 .alt{text-align:center;font-size:14px;color:var(--muted);margin-top:20px}
-.pro{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;display:flex;justify-content:space-between;align-items:center;font-size:14px;background:var(--white);gap:12px;transition:border-color .25s,box-shadow .3s}
+.pro{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;display:flex;justify-content:space-between;align-items:center;font-size:14px;background:var(--white);gap:12px;transition:border-color .25s,box-shadow .3s}.pro .btn{flex:none}
 .pro b{display:block}.pro span{color:var(--muted);font-size:13px}
 .pro:hover{border-color:rgba(8,111,101,.45);box-shadow:var(--shadow)}
 @media (max-width:900px){.auth{grid-template-columns:minmax(0,1fr)}.aside{display:none}.main{padding:22px 20px}}
@@ -82,9 +82,8 @@
         <h1 id="in-title">Welcome back.</h1>
         <p class="sub" id="in-sub">Sign in to see your consultations and invoices.</p>
         <form method="post" id="f-in">
-          <div class="f" id="pro-who" hidden><label for="in-pro">Your Counsellore profile</label><select class="input" id="in-pro" name="expertId"></select><div class="hint">On the live site this is linked to your account automatically.</div></div>
-          <div class="f"><label for="in-email">Email</label><input class="input" id="in-email" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div>
-          <div class="f"><label for="in-pass">Password</label><div class="pw"><input class="input" id="in-pass" name="password" type="password" autocomplete="current-password" data-rules="required" data-msg-required="Enter your password"><button type="button" data-show="in-pass" aria-pressed="false">Show</button></div></div>
+          <div class="f"><label for="in-email">Email</label><input class="input" id="in-email" readonly data-nofill placeholder="e.g. name@example.com" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div>
+          <div class="f"><label for="in-pass">Password</label><div class="pw"><input class="input" id="in-pass" readonly data-nofill placeholder="Enter your password" name="password" type="password" autocomplete="current-password" data-rules="required" data-msg-required="Enter your password"><button type="button" data-show="in-pass" aria-pressed="false">Show</button></div></div>
           <div class="row"><label class="check"><input type="checkbox" name="remember" checked> Keep me signed in</label><button type="button" class="btn btn-link btn-sm" data-view="forgot">Forgot password?</button></div>
           <button class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
         </form>
@@ -94,12 +93,12 @@
         <h1>Create your account.</h1>
         <p class="sub">It takes a minute. You only pay when you book a consultation.</p>
         <form method="post" id="f-up">
-          <div class="f"><label for="up-name">Full name</label><input class="input" id="up-name" name="name" autocomplete="name" data-rules="required" data-msg-required="Enter your full name"></div>
+          <div class="f"><label for="up-name">Full name</label><input class="input" id="up-name" placeholder="e.g. Rahul Sharma" name="name" autocomplete="name" data-rules="required" data-msg-required="Enter your full name"></div>
           <div class="grid-2">
-            <div class="f"><label for="up-email">Email</label><input class="input" id="up-email" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div>
-            <div class="f"><label for="up-phone">Phone (WhatsApp)</label><input class="input" id="up-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-rules="required phone" data-msg-required="Enter your mobile number" placeholder="+91"></div>
+            <div class="f"><label for="up-email">Email</label><input class="input" id="up-email" placeholder="e.g. name@example.com" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div>
+            <div class="f"><label for="up-phone">Phone (WhatsApp)</label><input class="input" id="up-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-rules="required phone" data-msg-required="Enter your mobile number" placeholder="e.g. 98765 43210"></div>
           </div>
-          <div class="f"><label for="up-pass">Password</label><div class="pw"><input class="input" id="up-pass" name="password" type="password" autocomplete="new-password" data-rules="required min" data-min="8" data-msg-required="Create a password" data-msg-min="Use at least 8 characters"><button type="button" data-show="up-pass" aria-pressed="false">Show</button></div><div class="hint">At least 8 characters.</div></div>
+          <div class="f"><label for="up-pass">Password</label><div class="pw"><input class="input" id="up-pass" placeholder="At least 8 characters" name="password" type="password" autocomplete="new-password" data-rules="required min" data-min="8" data-msg-required="Create a password" data-msg-min="Use at least 8 characters"><button type="button" data-show="up-pass" aria-pressed="false">Show</button></div><div class="hint">At least 8 characters.</div></div>
           <label class="check" style="margin-bottom:22px"><input type="checkbox" id="up-terms" name="terms" data-rules="checked" data-msg-checked="Agree to the terms to create an account"> I agree to the <a href="terms.html" style="text-decoration:underline">terms of use</a> and <a href="privacy.html" style="text-decoration:underline">privacy policy</a>.</label>
           <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
         </form>
@@ -115,20 +114,7 @@
       <section id="v-forgot" hidden>
         <h1>Reset your password</h1>
         <p class="sub">Enter the email you signed up with. We'll send a code to your WhatsApp so you can set a new password.</p>
-        <form method="post" id="f-forgot"><div class="f"><label for="fg-email">Email</label><input class="input" id="fg-email" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div><button class="btn btn-primary btn-block" type="submit">Send code on WhatsApp</button></form>
-        <p class="alt"><button type="button" class="btn btn-link btn-sm" data-view="in">Back to sign in</button></p>
-      </section>
-
-      <section id="v-resend" hidden>
-        <h1>Resend verification email</h1>
-        <p class="sub">We'll send a fresh link to confirm your email address.</p>
-        <form method="post" id="f-resend"><div class="f"><label for="rs-email">Email</label><input class="input" id="rs-email" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div><button class="btn btn-primary btn-block" type="submit">Send verification email</button></form>
-        <p class="alt"><button type="button" class="btn btn-link btn-sm" data-view="in">Back to sign in</button></p>
-      </section>
-
-      <section id="v-sent" hidden>
-        <h1>Check your email</h1>
-        <p class="sub" id="sent-msg"></p>
+        <form method="post" id="f-forgot"><div class="f"><label for="fg-email">Email</label><input class="input" id="fg-email" placeholder="e.g. name@example.com" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email"></div><button class="btn btn-primary btn-block" type="submit">Send code on WhatsApp</button></form>
         <p class="alt"><button type="button" class="btn btn-link btn-sm" data-view="in">Back to sign in</button></p>
       </section>
 
@@ -137,6 +123,7 @@
   </main>
 </div>
 <script src="assets/core.js"></script>
+<script src="api/boot.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/pages/login.js"></script>
 <script src="assets/motion.js"></script>

@@ -1,15 +1,10 @@
-/* Counsellore core: shared helpers used by every page.
-   No dependencies. Loaded first, as a classic script, so the site also works when opened from disk.
-
-   Storage note: this static build keeps sessions, bookings and settings in the visitor's browser
-   (localStorage). On the live site each CL.store / CL.session / CL.bookings call maps to an API
-   endpoint; the shapes stored here are the shapes those endpoints should return. */
+/* Counsellore core: shared helpers used by every page. Loaded first, as a classic script.
+   Page data comes from the API (server/ folder); see "Data from the server" below. */
 (function () {
   'use strict';
 
   const script = document.currentScript;
   const ROOT = script ? new URL('../', script.src).href : './';
-  const PREFIX = 'counsellore:';
   const WA_NUMBER = '916354829011';
 
   const CL = {
@@ -45,8 +40,8 @@
     }
   };
 
-  /* ---------- Dates (always local time, never UTC) ---------- */
-  CL.today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  /* ---------- Dates (calendar dates in Indian time) ---------- */
+  CL.today = () => CL.parseYmd(new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10)); /* the date in India */
   CL.addDays = (date, n) => { const d = new Date(date); d.setDate(d.getDate() + n); return d; };
   CL.ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   CL.parseYmd = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
@@ -65,62 +60,54 @@
     return CL.fmtDate(d, { day: 'numeric', month: 'short' });
   };
 
-  /* ---------- Storage ----------
-     localStorage where the browser allows it. Some embedded viewers (sandboxed frames) block it;
-     there the data is kept in window.name instead, which survives moving between pages in the same
-     tab, so signing in and the admin portal still work for the visit. */
-  const backend = (function () {
-    try {
-      const t = PREFIX + '__test';
-      localStorage.setItem(t, '1'); localStorage.removeItem(t);
-      return {
-        getItem: k => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v),
-        removeItem: k => localStorage.removeItem(k), keys: () => Object.keys(localStorage)
-      };
-    } catch (e) {
-      const TAG = 'counsellore-store:';
-      let mem = {};
-      try { if (String(window.name).startsWith(TAG)) mem = JSON.parse(window.name.slice(TAG.length)) || {}; } catch (err) { mem = {}; }
-      const save = () => { try { window.name = TAG + JSON.stringify(mem); } catch (err) { /* keep in memory only */ } };
-      return {
-        getItem: k => (Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null),
-        setItem: (k, v) => { mem[k] = String(v); save(); },
-        removeItem: k => { delete mem[k]; save(); }, keys: () => Object.keys(mem)
-      };
-    }
-  })();
-  const raw = {
-    get(key) { try { const v = backend.getItem(PREFIX + key); return v == null ? undefined : JSON.parse(v); } catch (e) { return undefined; } },
-    set(key, value) { try { backend.setItem(PREFIX + key, JSON.stringify(value)); return true; } catch (e) { return false; } },
-    remove(key) { try { backend.removeItem(PREFIX + key); } catch (e) { /* storage unavailable */ } }
-  };
+  /* ---------- Data from the server ----------
+     Every page starts with the data it needs already loaded: api/boot.js (public data) and, for a
+     signed-in visitor, api/me.js (their own data). Both call CL.hydrate(). CL.store is only a copy in
+     memory for the page to read. Changes are always sent with CL.api() and checked by the server. */
+  const data = Object.create(null);
   CL.store = {
-    get(key, fallback) { const v = raw.get(key); return v === undefined ? fallback : v; },
-    /** Save locally, then (when the shared demo database is on) send just what changed. */
-    set(key, value) {
-      const prev = raw.get(key);
-      const ok = raw.set(key, value);
-      if (ok && CL.sync) CL.sync.changed(key, prev, value);
-      return ok;
-    },
-    remove(key) {
-      const prev = raw.get(key);
-      raw.remove(key);
-      if (CL.sync && prev !== undefined) CL.sync.changed(key, prev, undefined);
-    },
-    keys() { try { return backend.keys().filter(k => k.startsWith(PREFIX) && !k.startsWith(PREFIX + '__')).map(k => k.slice(PREFIX.length)); } catch (e) { return []; } },
-    clearAll() { CL.store.keys().forEach(k => CL.store.remove(k)); raw.remove('__localOnly'); }
+    get(key, fallback) { return data[key] == null ? fallback : data[key]; },
+    /** Update this page's copy after the server has accepted a change. */
+    put(key, value) { data[key] = value; }
   };
+  /** Add server data. Personal data loads first and wins over the (briefly cached) public copy. */
+  CL.hydrate = values => Object.keys(values).forEach(k => { if (!(k in data)) data[k] = values[k]; });
+
+  /** Call the API. Resolves with its answer, or throws an Error with a message that can be shown, .code and .status. */
+  CL.api = async (method, path, body) => {
+    const raw = body instanceof Blob;
+    let res, out = {};
+    try {
+      res = await fetch(ROOT + 'api' + path, { method, credentials: 'same-origin', cache: 'no-store',
+        headers: Object.assign({ 'X-CL': '1' }, body === undefined ? {} : { 'Content-Type': raw ? 'application/octet-stream' : 'application/json' }), body: body === undefined ? undefined : raw ? body : JSON.stringify(body) });
+    } catch (e) { throw Object.assign(new Error('Could not reach Counsellore. Check your internet connection and try again.'), { code: 'offline', status: 0 }); }
+    try { out = await res.json(); } catch (e) { /* not JSON: handled below */ }
+    if (!res.ok) throw Object.assign(new Error(out.message || 'Something went wrong. Try again in a minute.'), { code: out.error || 'server', status: res.status });
+    return out;
+  };
+  /** Reload this page's personal data from the server. */
+  CL.reload = async admin => { const d = await CL.api('GET', '/me' + (admin ? '?admin=1' : '')); Object.keys(d).forEach(k => { data[k] = d[k]; }); return d; };
+
+  /* Ask for personal data only when a sign-in marker is present, so ordinary visits stay fast. The marker
+     holds nothing private; the real session is in a cookie that scripts cannot read. */
+  (function () {
+    const has = n => document.cookie.split('; ').includes(n + '=1');
+    const path = location.pathname, q = new URLSearchParams(location.search);
+    const wantsAdmin = /\/admin\//.test(path) || q.get('admin') === '1' || q.get('preview') === '1';
+    const load = src => document.write('<script src="' + ROOT + 'api/me.js' + src + '"><\/script>');
+    if (wantsAdmin && has('cl_a')) load('?admin=1');
+    if (!/\/admin\//.test(path) && has('cl_s')) load('');
+    /* Earlier test versions kept data in the browser: clear it. */
+    try { Object.keys(localStorage).filter(k => k.startsWith('counsellore:')).forEach(k => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
+  })();
+  addEventListener('DOMContentLoaded', () => { if (CL.offline) CL.toast('Some information could not be loaded. Refresh the page in a minute.', 'error'); });
+
   /* ---------- Session ---------- */
   CL.session = {
     get() { return CL.store.get('session', null); },
-    signIn(user) {
-      const s = { name: user.name || '', email: String(user.email || '').toLowerCase(), phone: user.phone || '', role: user.role || 'client', since: new Date().toISOString() };
-      CL.store.set('session', s);
-      return s;
-    },
-    update(patch) { const s = CL.session.get(); if (!s) return null; const n = Object.assign({}, s, patch); CL.store.set('session', n); return n; },
-    signOut() { CL.store.remove('session'); },
+    /** Update the copy on this page, after the server has accepted the change. */
+    update(patch) { data.session = Object.assign({}, data.session, patch); return data.session; },
+    async signOut() { await CL.api('POST', '/auth/logout'); data.session = null; },
     /** Redirect to sign-in when there is no session of the right role. Returns the session or null. */
     require(role) {
       const s = CL.session.get();
@@ -131,245 +118,51 @@
     }
   };
 
-  /* ---------- Bookings ---------- */
+  /* ---------- Bookings (the ones this person may see) ---------- */
   CL.bookings = {
     all() { return CL.store.get('bookings', []); },
-    save(list) {
-      const prev = CL.bookings.all();
-      CL.store.set('bookings', list);
-      /* Public, anonymous copy of which slots are taken, so everyone sees real availability. */
-      const was = {}; prev.forEach(b => { was[b.id] = JSON.stringify([b.expertId, b.date, b.time, b.status]); });
-      const taken = Object.assign({}, CL.store.get('taken', {})); let dirty = false;
-      list.forEach(b => { const sig = JSON.stringify([b.expertId, b.date, b.time, b.status]); if (was[b.id] !== sig) { taken[b.id] = { expertId: b.expertId, date: b.date, time: b.time, status: b.status }; dirty = true; } });
-      const now = new Set(list.map(b => b.id));
-      Object.keys(was).forEach(id => { if (!now.has(id) && taken[id]) { delete taken[id]; dirty = true; } });
-      if (dirty) CL.store.set('taken', taken);
-    },
     get(id) { return CL.bookings.all().find(b => b.id === id) || null; },
-    add(b) { const list = CL.bookings.all(); list.push(b); CL.bookings.save(list); return b; },
-    update(id, patch) {
-      const list = CL.bookings.all().map(b => (b.id === id ? Object.assign({}, b, patch) : b));
-      CL.bookings.save(list);
-      return CL.bookings.get(id);
+    /** Replace or add one booking in this page's copy, and keep the taken times in step. */
+    put(b) {
+      const old = CL.bookings.get(b.id), same = t => o => o.expertId === t.expertId && o.date === t.date && o.time === t.time;
+      let taken = CL.store.get('taken', []);
+      if (old) taken = taken.filter(t => !same(old)(t));
+      if (b.status !== 'cancelled') taken = taken.concat({ expertId: b.expertId, date: b.date, time: b.time });
+      data.taken = taken; data.bookings = CL.bookings.all().filter(x => x.id !== b.id).concat(b);
+      return b;
     },
-    forEmail(email) { const e = String(email || '').toLowerCase(); return CL.bookings.all().filter(b => b.client && b.client.email === e); },
     /** Time slots already taken for an expert on a date (yyyy-mm-dd). */
-    taken(expertId, date) {
-      const own = CL.bookings.all(), ids = new Set(own.map(b => b.id));
-      const others = Object.keys(CL.store.get('taken', {})).filter(id => !ids.has(id)).map(id => CL.store.get('taken', {})[id])
-        .filter(t => t && t.expertId === expertId && t.date === date && t.status !== 'cancelled').map(t => t.time);
-      return own.filter(b => b.expertId === expertId && b.date === date && b.status !== 'cancelled').map(b => b.time).concat(others);
-    },
-    isPast(b) { return new Date(b.date + 'T' + b.time) < new Date(); }
-  };
-
-  /* ---------- Shared demo database (claude.ai artifact "db") ----------
-     When the site runs inside the claude.ai viewer with the db capability, every shared key below is
-     mirrored to the database, one document per record, and everyone's records are pulled back in.
-     Anywhere else (opened from disk, any normal web host) this does nothing and the site keeps its
-     data in the browser. On the live site, replace this with your own API. */
-  const COLS = {
-    bookings: { key: 'bookings', kind: 'list', id: i => i.id, t: i => i.createdAt },
-    applications: { key: 'applications', kind: 'list', id: i => i.ref, t: i => i.submittedAt },
-    messages: { key: 'messages', kind: 'list', id: i => i.ref, t: i => i.at },
-    notify: { key: 'notify', kind: 'list', id: i => i.at + '_' + i.phone, t: i => i.at },
-    subscribers: { key: 'subscribers', kind: 'list', id: i => i.email, t: i => i.at },
-    posts: { key: 'posts', kind: 'list', id: i => i.id, t: i => i.createdAt },
-    audit: { key: 'audit', kind: 'list', id: i => i.at + '_' + i.by, t: i => i.at, desc: true },
-    accounts: { key: 'accounts', kind: 'map' }, userFlags: { key: 'userFlags', kind: 'map' },
-    proStatus: { key: 'proStatus', kind: 'map' }, proStatusNote: { key: 'proStatusNote', kind: 'map' },
-    postEdits: { key: 'postEdits', kind: 'map' }, serviceEdits: { key: 'serviceEdits', kind: 'map' },
-    listed: { key: 'listed', kind: 'map' }, taken: { key: 'taken', kind: 'map' },
-    settings: { kind: 'doc', docs: { main: 'settings' } }, site: { kind: 'doc', docs: { invoiceSeq: 'invoiceSeq' } },
-    schedules: { kind: 'prefix', prefix: 'schedule:' }, proProfiles: { kind: 'prefix', prefix: 'proProfile:' },
-    profiles: { kind: 'prefix', prefix: 'profile:' }
-  };
-  const colFor = key => {
-    for (const c in COLS) {
-      const s = COLS[c];
-      if (s.key === key) return c;
-      if (s.kind === 'doc' && Object.values(s.docs).includes(key)) return c;
-      if (s.kind === 'prefix' && key.startsWith(s.prefix)) return c;
-    }
-    return null;
-  };
-  const enc = s => { const e = String(s).replace(/[^A-Za-z0-9_\-.:@+]/g, c => '~' + c.charCodeAt(0).toString(16).padStart(2, '0')).slice(0, 180); return e === '.' || e === '..' ? '~' + e : e; };
-  const asMap = (spec, v) => {
-    const m = {};
-    if (spec.kind === 'list') (Array.isArray(v) ? v : []).forEach(i => { if (i) m[enc(spec.id(i))] = { k: String(spec.id(i)), t: spec.t(i) || '', v: i }; });
-    else if (spec.kind === 'map') Object.keys(v && typeof v === 'object' ? v : {}).forEach(k => { m[enc(k)] = { k, v: v[k] }; });
-    return m;
-  };
-  const localOnly = () => raw.get('__localOnly') || {};
-  const markLocal = (key, ids) => { const lo = localOnly(); lo[key] = Array.from(new Set((lo[key] || []).concat(ids))); raw.set('__localOnly', lo); };
-
-  let db = null, state = window.claude && typeof window.claude.use === 'function' ? 'pending' : 'off';
-  const queue = [], chains = {}, inflight = {};
-  let warned = false;
-  const refused = (e) => {
-    if (warned) return; warned = true;
-    const msg = e && e.code === 'quota_exceeded' ? 'The shared demo database is full. This was saved in this browser only.'
-      : 'Saved in this browser only: your access to this link cannot save to the shared demo data.';
-    setTimeout(() => CL.toast && CL.toast(msg, 'error'), 400);
-  };
-  /** Write or delete one document, one write at a time per document. */
-  function put(path, body, key, id) {
-    const f = inflight[key] || (inflight[key] = new Set());
-    if (body) f.add(id);
-    chains[path] = (chains[path] || Promise.resolve()).then(() => (body ? db.doc(path).set(body) : db.doc(path).delete()))
-      .catch(e => { if (body) { markLocal(key, [id]); refused(e); } })
-      .then(() => { f.delete(id); });
-  }
-  function push(key, prev, next) {
-    const col = colFor(key); if (!col) return;
-    const spec = COLS[col];
-    if (state !== 'on') {
-      if (state === 'pending') { queue.push([key, prev, next]); return; }
-      return; /* no database: stays local, as before */
-    }
-    if (spec.kind === 'doc') {
-      const id = Object.keys(spec.docs).find(d => spec.docs[d] === key);
-      put(col + '/' + id, next === undefined ? null : { v: next }, key, '*'); return;
-    }
-    if (spec.kind === 'prefix') {
-      const k = key.slice(spec.prefix.length);
-      put(col + '/' + enc(k), next === undefined ? null : { k, v: next }, key, '*'); return;
-    }
-    const a = asMap(spec, prev), b = asMap(spec, next);
-    Object.keys(b).forEach(id => { if (JSON.stringify(a[id]) !== JSON.stringify(b[id])) put(col + '/' + id, b[id], key, b[id].k); });
-    Object.keys(a).forEach(id => { if (!(id in b)) put(col + '/' + id, null, key, a[id].k); });
-  }
-  CL.sync = {
-    get on() { return state === 'on'; },
-    changed: push
-  };
-
-  /** Rebuild the local copy of one collection from the database, keeping records that could not be shared. */
-  function rebuild(col, snap) {
-    const spec = COLS[col], docs = snap.docs.filter(d => d.exists).map(d => d.data());
-    const lo = localOnly(); let changed = false;
-    const write = (key, v) => {
-      const before = JSON.stringify(raw.get(key));
-      if (v === undefined) { if (before !== undefined) { raw.remove(key); changed = true; } return; }
-      if (JSON.stringify(v) !== before) { raw.set(key, v); changed = true; }
-    };
-    if (spec.kind === 'list' || spec.kind === 'map') {
-      const keep = new Set((lo[spec.key] || []).concat(Array.from(inflight[spec.key] || []))), prev = raw.get(spec.key);
-      const prevMap = asMap(spec, prev), remote = {};
-      docs.forEach(d => { remote[enc(d.k)] = d; });
-      Object.keys(prevMap).forEach(id => { if (!(id in remote) && keep.has(prevMap[id].k)) remote[id] = prevMap[id]; });
-      const rows = Object.values(remote);
-      if (spec.kind === 'list') {
-        rows.sort((x, y) => String(x.t || '').localeCompare(String(y.t || '')) * (spec.desc ? -1 : 1));
-        write(spec.key, rows.map(r => r.v));
-      } else {
-        const o = {}; rows.forEach(r => { o[r.k] = r.v; }); write(spec.key, o);
-      }
-    } else if (spec.kind === 'doc') {
-      Object.keys(spec.docs).forEach(id => {
-        const key = spec.docs[id], d = snap.docs.find(x => x.id === id && x.exists);
-        if (d) write(key, d.data().v); else if (!(lo[key] || []).length) write(key, undefined);
-      });
-    } else {
-      const seen = new Set();
-      docs.forEach(d => { seen.add(spec.prefix + d.k); write(spec.prefix + d.k, d.v); });
-      CL.store.keys().filter(k => k.startsWith(spec.prefix) && !seen.has(k) && !(lo[k] || []).length).forEach(k => write(k, undefined));
-    }
-    return changed;
-  }
-
-  if (state === 'pending') {
-    let typed = false;
-    addEventListener('input', () => { typed = true; }, true);
-    window.claude.use('db').then(d => {
-      if (!d) { state = 'off'; queue.splice(0).forEach(([k]) => markLocal(k, ['*'])); return; }
-      db = d; state = 'on';
-      queue.splice(0).forEach(args => push.apply(null, args));
-      const cols = Object.keys(COLS), first = new Set(); let anyChange = false, done = false;
-      const settle = () => {
-        if (done) return; done = true;
-        if (anyChange) {
-          document.dispatchEvent(new CustomEvent('cl:sync', { detail: { initial: true } }));
-          /* Public pages read their data once at load: reload them once so they show the shared data. */
-          const last = raw.get('__syncReload') || 0, open = document.querySelector('dialog[open]');
-          if (!document.body.classList.contains('admin') && !typed && !open && Date.now() - last > 20000) { raw.set('__syncReload', Date.now()); location.reload(); }
-        }
-      };
-      const timer = setTimeout(settle, 10000);
-      cols.forEach(col => {
-        try {
-          db.collection(col).onSnapshot(snap => {
-            const ch = rebuild(col, snap);
-            if (!snap.metadata.fromCache) first.add(col);
-            if (done && ch) document.dispatchEvent(new CustomEvent('cl:sync', { detail: { col } }));
-            anyChange = anyChange || ch;
-            if (!done && first.size === cols.length) { clearTimeout(timer); settle(); }
-          }, () => { first.add(col); if (!done && first.size === cols.length) { clearTimeout(timer); settle(); } });
-        } catch (e) { first.add(col); }
-      });
-    }, () => { state = 'off'; });
-  }
-  /* ---------- WhatsApp one-time codes ----------
-     INTEGRATION POINT. In this static build no message is sent: the code is made in the browser and
-     shown on screen (marked as a demo). On the live site, replace send() and verify() with calls to
-     your server: send() asks the server to text a 6-digit code through the WhatsApp Business API (an
-     approved "authentication" template) and returns only a reference; verify() sends the reference
-     and the code back, and the server checks it. Never let the browser see the real code. */
-  const OTP_TTL = 10 * 60 * 1000, OTP_TRIES = 5, pending = {};
-  CL.otp = {
-    DEMO: true,
-    /** Send a code to a WhatsApp number. Resolves { ref, demoCode } (demoCode only in this build). */
-    send(phone) {
-      return new Promise(resolve => setTimeout(() => {
-        const n = new Uint32Array(1); (window.crypto || window.msCrypto).getRandomValues(n);
-        const code = String(100000 + (n[0] % 900000)), ref = CL.uid('OTP');
-        pending[ref] = { phone, code, expires: Date.now() + OTP_TTL, tries: 0 };
-        resolve({ ref, demoCode: CL.otp.DEMO ? code : undefined });
-      }, 500));
-    },
-    /** Check a code. Resolves { ok } or { ok: false, reason: 'wrong' | 'expired' | 'locked', left }. */
-    verify(ref, code) {
-      return new Promise(resolve => {
-        const p = pending[ref];
-        if (!p || Date.now() > p.expires) return resolve({ ok: false, reason: 'expired' });
-        if (p.tries >= OTP_TRIES) return resolve({ ok: false, reason: 'locked' });
-        p.tries++;
-        if (String(code) === p.code) { delete pending[ref]; return resolve({ ok: true }); }
-        resolve({ ok: false, reason: p.tries >= OTP_TRIES ? 'locked' : 'wrong', left: OTP_TRIES - p.tries });
-      });
-    }
+    taken(expertId, date) { return CL.store.get('taken', []).filter(t => t.expertId === expertId && t.date === date).map(t => t.time); },
+    isPast(b) { return Date.parse(b.date + 'T' + b.time + ':00+05:30') < Date.now(); }
   };
 
   /**
-   * Put a "verify your WhatsApp number" step into host: sends a code, takes the 6 digits, allows a
-   * resend after 30 seconds. opts: { phone, id, submitLabel, after (extra fields HTML), check(form) -> error or '',
-   * onVerified(form), onChangeNumber() }
+   * Put a "enter the 6-digit code" step into host. The server makes, sends and checks the code.
+   * opts: { id, submitLabel, send() -> { ref, to }, verify(ref, code, form) -> result (throws if wrong),
+   * onVerified(result), after (extra fields HTML), check(form) -> error or '', onChangeNumber() }
    */
   CL.otpForm = (host, opts) => {
-    const id = opts.id || 'otp', byEmail = opts.channel === 'email';
-    const phone = byEmail ? String(opts.email || '') : CL.normalisePhone(opts.phone);
-    const via = byEmail ? { to: 'by email to', label: 'Code from your email', demo: 'Demo build: no email is sent yet.' }
-      : { to: 'on WhatsApp to', label: 'Code from WhatsApp', demo: 'Demo build: no WhatsApp message is sent yet.' };
+    const id = opts.id || 'otp';
     host.innerHTML = '<div class="otp">' +
-      '<p class="otp-lead" id="' + id + '-lead" aria-live="polite">Sending a 6-digit code ' + via.to + ' <b>' + CL.esc(phone) + '</b>…</p>' +
-      '<p class="otp-demo" id="' + id + '-demo" hidden></p>' +
+      '<p class="otp-lead" id="' + id + '-lead" aria-live="polite">Sending a 6-digit code on WhatsApp…</p>' +
       '<form method="post" id="' + id + '-form" novalidate>' +
-      '<div class="field"><label for="' + id + '-code">' + via.label + '</label><input class="input otp-input" id="' + id + '-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="' + id + '-err"></div>' +
+      '<div class="field"><label for="' + id + '-code">Code from WhatsApp</label><input class="input otp-input" id="' + id + '-code" placeholder="123456" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="' + id + '-err"></div>' +
       (opts.after || '') +
       '<p class="error-text" id="' + id + '-err" role="alert" hidden></p>' +
       '<div class="otp-actions"><button class="btn btn-primary" type="submit" disabled>' + CL.esc(opts.submitLabel || 'Verify') + '</button>' +
       '<button type="button" class="btn btn-link btn-sm" id="' + id + '-resend" disabled>Resend code</button>' +
-      (opts.onChangeNumber ? '<button type="button" class="btn btn-link btn-sm" id="' + id + '-change">' + (byEmail ? 'Use a different email' : 'Change number') + '</button>' : '') + '</div></form></div>';
+      (opts.onChangeNumber ? '<button type="button" class="btn btn-link btn-sm" id="' + id + '-change">' + 'Change number' + '</button>' : '') + '</div></form></div>';
     const q = s => host.querySelector('#' + id + s);
     const input = q('-code'), err = q('-err'), resend = q('-resend'), submit = host.querySelector('[type=submit]');
     let ref = null, timer = null;
     const showErr = m => { err.textContent = m; err.hidden = !m; input.setAttribute('aria-invalid', m ? 'true' : 'false'); };
     const send = async () => {
       resend.disabled = true; showErr('');
-      const r = await CL.otp.send(phone);
+      let r;
+      try { r = await opts.send(); }
+      catch (e) { q('-lead').textContent = 'The code could not be sent.'; showErr(e.message); resend.disabled = false; resend.textContent = 'Try again'; return; }
       ref = r.ref;
-      q('-lead').innerHTML = 'We sent a 6-digit code ' + via.to + ' <b>' + CL.esc(phone) + '</b>. It works for 10 minutes.';
-      if (r.demoCode) { const d = q('-demo'); d.hidden = false; d.innerHTML = via.demo + ' Your code is <b>' + r.demoCode + '</b>.'; }
+      q('-lead').innerHTML = 'We sent a 6-digit code on WhatsApp to <b>' + CL.esc(r.to) + '</b>. It works for 10 minutes.';
       submit.disabled = false; input.value = ''; input.focus();
       let left = 30; clearInterval(timer);
       const tick = () => {
@@ -384,51 +177,37 @@
     q('-form').addEventListener('submit', async e => {
       e.preventDefault();
       const code = input.value.replace(/\D/g, '');
-      if (code.length !== 6) { showErr('Enter the 6-digit code ' + (byEmail ? 'from your email' : 'from WhatsApp')); input.focus(); return; }
+      if (code.length !== 6) { showErr('Enter the 6-digit code ' + 'from WhatsApp'); input.focus(); return; }
       const form = q('-form');
       if (opts.check) { const m = opts.check(form); if (m) { showErr(m); return; } }
       submit.setAttribute('aria-busy', 'true');
-      const r = await CL.otp.verify(ref, code);
-      submit.removeAttribute('aria-busy');
-      if (r.ok) { clearInterval(timer); opts.onVerified(form); return; }
-      showErr(r.reason === 'expired' ? 'This code has expired. Send a new one.'
-        : r.reason === 'locked' ? 'Too many wrong tries. Send a new code.'
-        : 'That code is not right. ' + r.left + (r.left === 1 ? ' try' : ' tries') + ' left.');
-      if (r.reason !== 'wrong') { submit.disabled = true; resend.disabled = false; resend.textContent = 'Send a new code'; clearInterval(timer); }
-      input.select();
+      try {
+        const r = await opts.verify(ref, code, form);
+        clearInterval(timer); opts.onVerified(r);
+      } catch (e2) {
+        showErr(e2.message);
+        if (e2.code === 'expired' || e2.code === 'locked') { submit.disabled = true; resend.disabled = false; resend.textContent = 'Send a new code'; clearInterval(timer); }
+        input.select();
+      } finally { submit.removeAttribute('aria-busy'); }
     });
     resend.addEventListener('click', send);
     const change = q('-change'); if (change) change.addEventListener('click', () => { clearInterval(timer); opts.onChangeNumber(); });
     send();
   };
 
-  /* ---------- Passwords ----------
-     Stored only as a salted PBKDF2-SHA256 hash (150,000 rounds), never as typed. On the live site,
-     hash on the server instead (bcrypt or Argon2) and never send hashes to the browser. */
-  const b64 = buf => btoa(String.fromCharCode.apply(null, new Uint8Array(buf)));
-  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  /* ---------- Sign-in fields start empty: browsers do not auto-fill a read-only field when the page opens.
+     It unlocks on the first tap, click or Tab, and the browser can still offer the saved sign-in there. ---------- */
+  ['pointerdown', 'focusin'].forEach(t => document.addEventListener(t, e => {
+    const f = e.target.closest && e.target.closest('form');
+    if (f) f.querySelectorAll('[data-nofill][readonly]').forEach(x => { x.readOnly = false; });
+  }, true));
+
+  /* ---------- Password fields (passwords are hashed and checked on the server only) ---------- */
   CL.pw = {
-    ok: !!(window.crypto && crypto.subtle),
-    async derive(password, salt, rounds) {
-      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
-      return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: rounds }, key, 256));
-    },
-    /** Resolves { s, h, i } to keep with the account, or null where the browser cannot hash. */
-    async hash(password) {
-      if (!CL.pw.ok) return null;
-      const salt = crypto.getRandomValues(new Uint8Array(16)), rounds = 150000;
-      return { s: b64(salt), h: await CL.pw.derive(password, salt, rounds), i: rounds };
-    },
-    /** True when the password matches the stored hash. */
-    async check(password, rec) {
-      if (!rec || !rec.h) return false;
-      if (!CL.pw.ok) return false;
-      return (await CL.pw.derive(password, unb64(rec.s), rec.i || 150000)) === rec.h;
-    },
     /** Two "set a password" fields for CL.otpForm's `after` option. */
     fields(id, label) {
-      return '<div class="grid-2 pw-fields"><div class="field"><label for="' + id + '-pw">' + (label || 'Create a password') + '</label><input class="input" id="' + id + '-pw" name="password" type="password" autocomplete="new-password" minlength="8"><p class="hint">At least 8 characters.</p></div>' +
-        '<div class="field"><label for="' + id + '-pw2">Confirm password</label><input class="input" id="' + id + '-pw2" name="password2" type="password" autocomplete="new-password"></div></div>';
+      return '<div class="grid-2 pw-fields"><div class="field"><label for="' + id + '-pw">' + (label || 'Create a password') + '</label><input class="input" id="' + id + '-pw" placeholder="At least 8 characters" name="password" type="password" autocomplete="new-password" minlength="8"><p class="hint">At least 8 characters.</p></div>' +
+        '<div class="field"><label for="' + id + '-pw2">Confirm password</label><input class="input" id="' + id + '-pw2" placeholder="Type the same password again" name="password2" type="password" autocomplete="new-password"></div></div>';
     },
     /** Error text for those fields, or ''. */
     problem(form) {
@@ -452,7 +231,7 @@
     t.className = 'toast' + (type === 'error' ? ' toast--error' : '');
     t.textContent = message;
     region.appendChild(t);
-    setTimeout(() => t.remove(), 3200);
+    setTimeout(() => t.remove(), type === 'error' ? 6000 : 3200);
   };
 
   /* ---------- Files ---------- */
@@ -583,6 +362,7 @@
       const btn = form.querySelector('[type="submit"]');
       if (btn) btn.setAttribute('aria-busy', 'true');
       try { await onValid(values, form); }
+      catch (ex) { CL.toast(ex.message || 'Something went wrong. Try again.', 'error'); if (ex.status === undefined) console.error(ex); }
       finally { if (btn) btn.removeAttribute('aria-busy'); }
     });
   };

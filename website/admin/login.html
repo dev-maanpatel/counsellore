@@ -32,42 +32,62 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linea
     <h1>Admin sign in</h1>
     <p class="sub">Manage bookings, professionals, clients and content.</p>
     <form method="post" id="f-admin">
-      <div class="f"><label for="ad-email">Admin email</label><input class="input" id="ad-email" name="email" type="email" autocomplete="username" data-rules="required email" data-msg-required="Enter your admin email"></div>
-      <div class="f"><label for="ad-pass">Password</label><input class="input" id="ad-pass" name="password" type="password" autocomplete="current-password" data-rules="required min" data-min="8" data-msg-required="Enter your password" data-msg-min="Passwords are at least 8 characters"></div>
+      <div class="f"><label for="ad-email">Admin email</label><input class="input" id="ad-email" readonly data-nofill placeholder="e.g. admin@example.com" name="email" type="email" autocomplete="username" data-rules="required email" data-msg-required="Enter your admin email"></div>
+      <div class="f"><label for="ad-pass">Password</label><input class="input" id="ad-pass" readonly data-nofill placeholder="Enter your password" name="password" type="password" autocomplete="current-password" data-rules="required min" data-min="8" data-msg-required="Enter your password" data-msg-min="Passwords are at least 8 characters"></div>
       <button class="btn btn-primary btn-lg btn-block" type="submit">Continue</button>
     </form>
     <section id="otp-step" hidden aria-labelledby="otp-step-h">
-      <h2 id="otp-step-h" style="font-size:20px;margin-bottom:6px">Check your email</h2>
-      <p class="sub" style="margin-bottom:16px">For extra security, enter the code we send to your admin email.</p>
-      <div id="otp-host"></div>
+      <h2 id="otp-step-h" style="font-size:20px;margin-bottom:6px">Enter your code</h2>
+      <p class="sub" style="margin-bottom:16px" id="otp-step-p">Open your authenticator app and enter the 6-digit code for Counsellore.</p>
+      <div id="enrol" hidden style="margin-bottom:16px"><img id="qr" alt="QR code for your authenticator app" style="display:block;width:200px;height:200px;margin:0 auto 10px"><p class="note" style="word-break:break-all">Cannot scan it? Add this key by hand: <b id="key"></b></p></div>
+      <form method="post" id="f-code">
+        <div class="f"><label for="ad-code">6-digit code</label><input class="input otp-input" id="ad-code" placeholder="123456" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-rules="required min" data-min="6" data-msg-required="Enter the 6-digit code" data-msg-min="Enter all 6 digits"></div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Verify and sign in</button>
+        <button class="btn btn-ghost btn-block" type="button" id="resend" style="margin-top:10px" hidden>Send a new code</button>
+      </form>
     </section>
-    <p class="note">Sign-in takes two steps: your password, then a 6-digit code sent to your admin email. This static build has no server, so it accepts any password of 8 or more characters for an email on the admin list (Settings, Admin team) and shows the code on screen. The first admin is <b>admin@counsellore.com</b>. On the live site, both steps are checked on the server.</p>
+    <p class="note">Sign-in takes two steps: your password, then a 6-digit code.</p>
   </div>
   <a class="back" href="../index.html">← Back to counsellore.com</a>
 </main>
 <script src="../assets/core.js"></script>
+<script src="../api/boot.js"></script>
 <script src="../assets/data.js"></script>
 <script>
 (function (CL) {
   if (CL.store.get('adminSession', null)) { location.replace('index.html'); return; }
-  CL.form(document.getElementById('f-admin'), v => {
-    const email = v.email.toLowerCase();
-    const admin = CL.settings().admins.find(a => a.email === email);
-    if (!admin) { CL.toast('That email is not on the admin list', 'error'); return; }
-    /* Second step: a one-time code to the admin's email (CL.otp; on the live site the server emails it). */
-    document.getElementById('f-admin').hidden = true;
-    document.querySelector('.card > .sub').hidden = true;
-    document.getElementById('otp-step').hidden = false;
-    CL.otpForm(document.getElementById('otp-host'), {
-      channel: 'email', email, id: 'ad-otp', submitLabel: 'Verify and sign in',
-      onChangeNumber: () => { document.getElementById('otp-step').hidden = true; document.getElementById('f-admin').hidden = false; document.querySelector('.card > .sub').hidden = false; document.getElementById('ad-email').focus(); },
-      onVerified: () => {
-        CL.store.set('adminSession', { email, name: admin.name, since: new Date().toISOString(), mfa: 'email' });
-        CL.adminLog && CL.adminLog('Signed in', 'password and email code');
-        const n = CL.qs('next');
-        location.replace(n && /^#[a-z-\/]+$/.test(n) ? 'index.html' + n : 'index.html');
-      }
-    });
+  const $ = id => document.getElementById(id);
+  let ticket = '';
+  const back = () => { ticket = ''; $('otp-step').hidden = true; $('f-admin').hidden = false; $('ad-pass').value = ''; $('ad-pass').focus(); };
+  const start = async () => {
+    const email = $('ad-email').value.trim(), r = await CL.api('POST', '/admin/login', { email, password: $('ad-pass').value });
+    ticket = r.ticket;
+    $('f-admin').hidden = true; $('otp-step').hidden = false;
+    $('enrol').hidden = r.step !== 'enrol';
+    if (r.step === 'enrol') {
+      $('otp-step-h').textContent = 'Connect an authenticator app';
+      $('otp-step-p').textContent = 'You do this once. Install Google Authenticator (or a similar app), scan this code with it, then enter the 6 digits it shows.';
+      $('qr').src = r.qr; $('key').textContent = r.secret;
+    }
+    $('resend').hidden = r.step !== 'email';
+    if (r.step === 'email') {
+      $('otp-step-h').textContent = 'Check your email';
+      $('otp-step-p').textContent = 'We sent a 6-digit code to ' + email + '. It works for 10 minutes. Check Spam if you cannot see it.';
+    }
+    $('ad-code').value = ''; $('ad-code').focus();
+  };
+  CL.form($('f-admin'), start);
+  $('resend').onclick = async () => {
+    const b = $('resend'); b.disabled = true;
+    try { await start(); CL.toast('New code sent. The old one no longer works.'); }
+    catch (e) { CL.toast(e.message); if (e.code !== 'not_sent' && e.code !== 'slow_down') back(); }
+    setTimeout(() => { b.disabled = false; }, 30000);
+  };
+  CL.form($('f-code'), async v => {
+    try { await CL.api('POST', '/admin/login/verify', { ticket, code: v.code }); }
+    catch (e) { $('ad-code').select(); if (e.code === 'expired') back(); throw e; }
+    const n = CL.qs('next');
+    location.replace(n && /^#[a-z-\/]+$/.test(n) ? 'index.html' + n : 'index.html');
   });
 })(window.CL);
 </script>

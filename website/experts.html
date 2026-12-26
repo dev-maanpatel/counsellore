@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find a verified CA, CS or Lawyer | Counsellore</title>
+<link rel="canonical" href="https://counsellore.com/experts.html">
+<meta property="og:site_name" content="Counsellore">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Find a verified CA, CS or Lawyer | Counsellore">
+<meta property="og:description" content="Browse verified Chartered Accountants, Company Secretaries and Lawyers on Counsellore. See specialisations and availability, then book a ₹590 consultation.">
+<meta property="og:url" content="https://counsellore.com/experts.html">
+<meta property="og:image" content="https://counsellore.com/assets/logo.png">
 <meta name="description" content="Browse verified Chartered Accountants, Company Secretaries and Lawyers on Counsellore. See specialisations and availability, then book a ₹590 consultation.">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,6 +147,7 @@ textarea:focus,.input:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--
 <div id="site-footer"></div>
 
 <script src="assets/core.js"></script>
+<script src="api/boot.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/specs.js"></script>
 <script src="assets/site.js"></script>
@@ -189,7 +197,7 @@ textarea:focus,.input:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--
         ${e.bio ? `<p class="bio" title="${CL.esc(e.bio)}">${CL.esc(e.bio)}</p>` : ''}<div class="tags">${e.t.slice(0, 3).map(t => `<span class="chip line">${CL.esc(t)}</span>`).join('')}${extra > 0 ? `<span class="chip ink">+${extra}</span>` : ''}</div>${CL.handlesHtml(e)}
         <div class="avail">${e.next
           ? `<div class="when ok"><span><i class="dot"></i>Next available</span><b>${CL.relDay(e.next.date)}, ${CL.fmtTime(e.next.time)}</b></div><button type="button" class="btn btn-primary btn-sm" data-id="${e.id}">Book a slot</button>`
-          : `<div class="when"><span><i class="dot off"></i>Fully booked</span><b>New slots soon</b></div><button type="button" class="btn btn-ghost btn-sm" data-id="${e.id}">Get notified</button>`}
+          : `<div class="when"><span><i class="dot off"></i>No open slots</span><b>New slots soon</b></div><button type="button" class="btn btn-ghost btn-sm" data-id="${e.id}">Get notified</button>`}
         </div></article>`;
     }).join('') : `<div class="empty"><h3>No experts match that yet</h3><p class="muted">Try a different topic, or clear your filters.</p></div>`;
     fitHelp();

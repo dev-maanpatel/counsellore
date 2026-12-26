@@ -286,8 +286,10 @@ footer.site::after{content:"";position:absolute;z-index:-1;width:560px;height:56
 .mo .rv-img img{clip-path:inset(0 0 100% 0);transform:scale(1.18);transition:clip-path 1.1s var(--ease),transform 1.4s var(--ease)}
 .mo .rv-img.in img{clip-path:inset(0 0 0 0);transform:none}
 .mo .post:hover .rv-img.in img,.mo .feat:hover .rv-img.in img{transform:scale(1.06)}
-.tsplit .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.tsplit .w>span{display:inline-block;transform:translate3d(0,105%,0);transition:transform .75s var(--ease)}
+/* Room on every side: tight letter-spacing pushes the last letter past its box, where it would be cut. */
+.tsplit .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .14em .2em;margin:-.08em -.14em -.2em}
+.lc.lc{text-transform:none;font:inherit;color:inherit;letter-spacing:inherit}
+.tsplit .w>span{display:inline-block;transform:translate3d(0,135%,0);transition:transform .75s var(--ease)}
 .tsplit.in .w>span{transform:none}
 
 /* ---------- WhatsApp + services ---------- */
@@ -371,3 +373,22 @@ body.mnav-open .wa-float{display:none}
 .hero-split .lead{margin:0 0 6px;max-width:none}
 .hero-split .side-box{align-self:end}
 @media (max-width:1000px){.hero-split{grid-template-columns:minmax(0,1fr)}}
+
+/* Small line icons used in place of letters (scales, company building) */
+.mini{width:1.25em;height:1.25em;display:inline-block;vertical-align:-.25em}
+.av .mini{width:58%;height:58%;display:block}
+
+/* Example text in empty fields: light, so it is not mistaken for a filled-in value */
+.input::placeholder{color:#9AA7A4;opacity:1;font-weight:400}
+
+/* Profile photo: upload row and cropper */
+.photo-row{display:flex;gap:18px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.photo-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.photo-note-ready{color:var(--teal);font-weight:600}
+.crop{display:grid;justify-items:center;gap:16px}
+.crop-frame{width:280px;height:280px;max-width:100%;border-radius:50%;overflow:hidden;position:relative;background:var(--paper-2);touch-action:none;cursor:grab;box-shadow:0 0 0 1px var(--line)}
+.crop-frame:active{cursor:grabbing}
+.crop-frame canvas{display:block;width:100%;height:100%}
+.crop-zoom{width:280px;max-width:100%;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.crop-zoom input{flex:1;accent-color:var(--teal)}
+.av--xl{width:96px;height:96px;font-size:32px}

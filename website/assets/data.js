@@ -1,14 +1,6 @@
-/* Counsellore site data. Requires core.js (loaded first).
-
-   Everything here is the shared state the website and the admin portal both read:
-   - settings      (admin: Settings)        consultation fee, contact numbers, invoice details
-   - experts       (admin: Professionals)   listed professionals + approved applications, minus suspended ones
-   - insights      (admin: Insights)        the 18 published guides + posts written in the admin portal
-   - services      (admin: Services)        catalogue with admin edits (hide, timeline, description)
-   On the live site each of these comes from the database; the admin portal writes the same shapes.
-
-   The older global helpers (window.EXPERTS, window.avatar, window.postCard ...) are kept so existing
-   page scripts keep working; they are now computed from live data. */
+/* Counsellore site data. Requires core.js and api/boot.js (loaded first).
+   Settings, experts, schedules, posts and service edits come from the database. The 19 guides and the
+   service catalogue live here, with the admin's changes from the database applied on top. */
 (function (CL) {
   'use strict';
 
@@ -20,9 +12,8 @@
     /* From the GST registration certificate (Form GST REG-06, issued 20/12/2025). */
     company: { name: 'Counsellore LLP', address: 'Vesu, Surat, Gujarat 395007', gstin: '24AAVFC8861G1ZY', hsn: '998311' },
     callMinutes: 30,
-    bookingsOpen: true,
-    announcement: '',
-    admins: [{ email: 'admin@counsellore.com', name: 'Admin' }]
+    bookingsOpen: false, /* only used if the server cannot be reached */
+    announcement: ''
   };
   CL.settings = () => {
     const s = CL.store.get('settings', {});
@@ -34,13 +25,6 @@
   CL.FEE = Number(S.fee) || 590;
   CL.WA_NUMBER = S.waNumber; CL.WA_DISPLAY = S.waDisplay;
   CL.SUPPORT_EMAIL = S.supportEmail; CL.SUPPORT_PHONE = S.supportPhone;
-  /** Record an admin action in the activity log (newest first, last 1000 kept). */
-  CL.adminLog = (action, detail) => {
-    const who = CL.store.get('adminSession', null);
-    const log = CL.store.get('audit', []);
-    log.unshift({ at: new Date().toISOString(), by: who ? who.email : 'unknown', action, detail: detail || '' });
-    CL.store.set('audit', log.slice(0, 1000));
-  };
   CL.wa = msg => 'https://wa.me/' + S.waNumber + '?text=' + encodeURIComponent(msg || 'Hi Counsellore, I would like to know more about your services.');
 
   /* ---------- Professions ---------- */
@@ -50,30 +34,6 @@
     lawyer: { label: 'Lawyer', plural: 'Lawyers', short: 'Lawyer', body: 'Bar Council', page: 'lawyers.html' }
   };
 
-  /* ---------- Experts ----------
-     As listed on counsellore.com/team.php (Nov 2026). firstFree = days from tomorrow to the first open day
-     under the default weekly pattern; null = fully booked. A professional's own saved schedule replaces it. */
-  const BASE_EXPERTS = [
-    { id: 'bhavana-agrawal', n: 'Bhavana Agrawal', r: 'lawyer', t: ['Family law', 'Intellectual property'], firstFree: 1 },
-    { id: 'aadarsh-pandey', n: 'Aadarsh Pandey', r: 'lawyer', t: ['Corporate law', 'Intellectual property', 'Real estate'], firstFree: 0 },
-    { id: 'shivangi-malhotra', n: 'Shivangi Malhotra', r: 'lawyer', t: ['Criminal law', 'Family law'], firstFree: 2 },
-    { id: 'ankit-tanwar', n: 'Ankit Tanwar', r: 'ca', t: ['Audit', 'Taxation', 'Finance'], firstFree: null },
-    { id: 'neeraj-singla', n: 'Neeraj Singla', r: 'ca', t: ['Finance', 'Investment', 'International tax'], firstFree: null },
-    { id: 'ashish-bhatt', n: 'Ashish Ishwardatt Bhatt', r: 'ca', t: ['Taxation', 'Audit', 'Finance'], firstFree: 1 },
-    { id: 'chearshy-agarwal', n: 'Chearshy Agarwal', r: 'ca', t: ['Taxation', 'Audit', 'Finance'], firstFree: null },
-    { id: 'karan-parmar', n: 'Karan Parmar', r: 'ca', t: ['Taxation', 'Audit', 'Finance'], firstFree: 0 },
-    { id: 'sanchika-agarwal', n: 'Sanchika Agarwal', r: 'ca', t: ['Taxation', 'Audit'], firstFree: 3 },
-    { id: 'anuj-mohata', n: 'Anuj Mohata', r: 'ca', t: ['Investment', 'International tax'], firstFree: null },
-    { id: 'amish-ramgarhia', n: 'Amish Ramgarhia', r: 'ca', t: ['Taxation', 'Audit'], firstFree: 0 },
-    { id: 'ishwar-jivani', n: 'Ishwar Jivani', r: 'ca', t: ['Taxation', 'Finance', 'Investment'], firstFree: null },
-    { id: 'yasha-bhansali', n: 'Yasha Bhansali', r: 'ca', t: ['Investment'], firstFree: 2 },
-    { id: 'tamanna-agarwal', n: 'Tamanna Agarwal', r: 'ca', t: ['Taxation', 'Audit', 'Finance'], firstFree: null },
-    { id: 'rahul-goyal', n: 'Rahul Goyal', r: 'ca', t: ['Taxation', 'Audit', 'Finance'], firstFree: 1 },
-    { id: 'shreya-agarwal', n: 'Shreya Mahavir Agarwal', r: 'cs', t: ['Corporate law', 'Compliance', 'Governance'], firstFree: null },
-    { id: 'seema-kapadia', n: 'Seema Kapadia', r: 'cs', t: ['Corporate law', 'Governance', 'Securities'], firstFree: null },
-    { id: 'priyanka-agrawal', n: 'Priyanka Vijay Agrawal', r: 'cs', t: ['Corporate law', 'Compliance', 'Governance'], firstFree: null },
-    { id: 'siddhi-dalal', n: 'Siddhi Dalal', r: 'cs', t: ['Corporate law', 'Governance'], firstFree: 1 }
-  ];
   /* ---------- Specialisations: major heads and the minor heads under each ----------
      Professionals choose major heads, then what they handle under each (as on counsellore.com's
      registration form). Stored as specialisations: [major] and subs: { major: [minor] }. */
@@ -122,25 +82,16 @@
   };
   /** Every minor head an expert handles, in list order. */
   CL.subsList = e => Object.keys(e.subs || {}).reduce((a, m) => a.concat(e.subs[m]), []);
-  /** A display photo uploaded from the professional dashboard: only a JPEG made by the site itself. */
-  CL.isPhoto = v => typeof v === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v) && v.length < 120000;
-  /** The photo to show for an expert, or ''. */
-  CL.photoUrl = e => (e && CL.isPhoto(e.photoData) ? e.photoData : e && e.photo ? CL.url('assets/experts/' + e.id + '.jpg') : '');
-  /** Build the expert list: the base team plus approved applications, with each professional's
-      own profile edits and the admin's suspensions applied. Called again by the admin portal after a change. */
+  /** A display photo: one saved on the server, or one just cropped in the professional dashboard. */
+  CL.isPhoto = v => typeof v === 'string' && (/^api\/media\/[\w-]+$/.test(v) || /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v));
+  CL.photoSrc = v => (CL.isPhoto(v) ? (v.startsWith('api/') ? CL.url(v) : v) : '');
+  CL.photoUrl = e => (e ? CL.photoSrc(e.photo) : '');
+  /** Experts from the database. A professional sees their own newest details; an admin also gets suspended ones. */
   CL.loadExperts = () => {
-    const approved = CL.store.get('applications', []).filter(a => a.status === 'approved').map(a => ({
-      id: a.expertId, n: a.name, r: a.profession, t: (a.specialisations || []).slice(0, 5), subs: a.subs || {}, bio: a.bio || '', firstFree: 0, joined: a.decidedAt
-    }));
-    /* Public listing of approved professionals (no personal details), for visitors who cannot read applications. */
-    const listed = CL.store.get('listed', {});
-    Object.keys(listed).forEach(id => { if (!approved.some(a => a.id === id)) { const l = listed[id]; approved.push({ id, n: l.n, r: l.r, t: l.t || [], subs: l.subs || {}, bio: l.bio || '', firstFree: 0, joined: l.joined }); } });
-    const proStatus = CL.store.get('proStatus', {});
-    CL.EXPERTS_ALL = BASE_EXPERTS.concat(approved).map(e => {
-      const p = CL.store.get('proProfile:' + e.id, null);
-      const x = Object.assign({}, e, p && Array.isArray(p.specs) && p.specs.length ? { t: p.specs, subs: p.subs || {} } : {}, p && p.bio ? { bio: p.bio } : {},
-        p && CL.isPhoto(p.photo) ? { photoData: p.photo } : {},
-        { status: proStatus[e.id] || 'active' });
+    const mine = CL.store.get('myExpert', null);
+    const list = CL.store.get('experts', []).filter(e => !mine || e.id !== mine.id).concat(mine || []);
+    CL.EXPERTS_ALL = list.map(e => {
+      const x = Object.assign({}, e);
       x.t = CL.toMajors(x.r, x.t);
       x.subs = CL.cleanSubs(x.r, x.t, x.subs);
       return x;
@@ -149,23 +100,13 @@
     return CL.EXPERTS_ALL;
   };
   CL.loadExperts();
-  document.addEventListener('cl:sync', () => CL.loadExperts());
   CL.expert = id => CL.EXPERTS_ALL.find(e => e.id === id) || null;
 
-  /* A client blocked or a professional suspended in the admin portal is signed out everywhere. */
-  (function () {
-    const s = CL.session.get();
-    if (!s) return;
-    const blocked = s.role === 'client' && (CL.store.get('userFlags', {})[s.email] || {}).blocked;
-    const suspended = s.role === 'pro' && s.expertId && (CL.store.get('proStatus', {})[s.expertId] === 'suspended');
-    if (blocked || suspended) CL.session.signOut();
-  })();
-  CL.isBase = id => BASE_EXPERTS.some(e => e.id === id);
+  CL.isBase = id => !!(CL.expert(id) || {}).team;
 
   /* ---------- Availability ---------- */
   const TIMES = ['10:00', '11:00', '12:00', '15:00', '16:00', '17:00', '18:00'];
   CL.SLOT_TIMES = TIMES;
-  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   CL.scheduleFor = id => CL.store.get('schedule:' + id, null);
   /** Open times (HH:MM) for an expert on a date, minus anything already booked. */
   CL.slotsFor = (expert, date) => {
@@ -178,14 +119,10 @@
       const taken = CL.bookings.taken(expert.id, CL.ymd(date));
       return ((custom.week || {})[date.getDay()] || []).slice().sort().filter(t => !taken.includes(t));
     }
-    if (expert.firstFree == null) return [];
-    const start = CL.addDays(CL.today(), 1 + expert.firstFree);
-    if (CL.daysBetween(start, date) < 0 || date.getDay() === 0) return [];
-    const taken = CL.bookings.taken(expert.id, CL.ymd(date));
-    return TIMES.filter(t => (hash(expert.id + CL.ymd(date) + t) % 5) > 1 && !taken.includes(t));
+    return []; /* no schedule saved yet: nothing to book */
   };
   CL.nextSlot = expert => {
-    for (let i = 1; i <= 21; i++) {
+    for (let i = 1; i <= 14; i++) {
       const d = CL.addDays(CL.today(), i), s = CL.slotsFor(expert, d);
       if (s.length) return { date: d, time: s[0] };
     }
@@ -198,6 +135,7 @@
 
   /* ---------- Insights ---------- */
   const BASE_INSIGHTS = [
+    ['sclcss', 'Business', '2026-11-30', 'CA Yasha Bhansali', 5, "SCLCSS: The Government's Capital Subsidy for SC/ST-Owned MSEs", 'Buying new machinery or setting up a new production unit? How the 25% subsidy, up to ₹25 lakh, works and how to apply.'],
     ['income-tax-notice', 'Income Tax', '2026-11-11', 'CA Amish Ramgarhia', 7, 'Got an Income Tax Notice? What It Means and Exactly What to Do', "You filed your ITR and thought you were done. Here's how to read the notice and respond with confidence."],
     ['pm-kusum', 'Finance', '2026-10-27', 'CA Yasha Bhansali', 8, 'PM-KUSUM Scheme 2026: Solar Subsidy for Farmers Explained', 'Still paying diesel bills to run an irrigation pump? Here is what the central scheme covers and how to apply.'],
     ['strike-off', 'Company Law', '2026-10-15', 'CS Priyanka Agarwal', 8, 'Voluntary Strike-Off of a Company in India: What You Must Get Right', 'Closing a company is a formal legal process, not just stopping operations. Here is how to do it cleanly.'],
@@ -223,12 +161,12 @@
   CL.allPosts = () => {
     const edits = CL.store.get('postEdits', {});
     const base = BASE_INSIGHTS.map(p => Object.assign({}, p, edits[p.slug] || {}, { id: p.slug, status: (edits[p.slug] || {}).status || 'published' }));
-    const cms = CL.store.get('posts', []).map(p => Object.assign({ base: false }, p));
+    const cms = CL.store.get('posts', []).map(p => Object.assign({}, p, { base: false }));
     return cms.concat(base).sort((a, b) => b.iso.localeCompare(a.iso));
   };
   CL.INSIGHTS = CL.allPosts().filter(p => p.status === 'published').map(p => Object.assign({}, p, { date: fmtIso(p.iso) }));
   CL.articleUrl = p => p.base ? CL.url('articles/' + p.slug + '.html') : CL.url('articles/post.html') + '?id=' + encodeURIComponent(p.id);
-  CL.coverUrl = p => p.cover || (p.base ? CL.url('assets/insights/' + p.slug + '.jpg') : CL.url('assets/insights/default.jpg'));
+  CL.coverUrl = p => CL.photoSrc(p.cover) || (p.base ? CL.url('assets/insights/' + p.slug + '.jpg') : CL.url('assets/insights/default.jpg'));
 
   /* ---------- Services ---------- */
   CL.SERVICE_CATS = [

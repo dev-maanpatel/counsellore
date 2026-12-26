@@ -4,3 +4,6 @@ Thumbs.db
 *.log
 .env
 .vercel
+
+.env.*
+!.env.example

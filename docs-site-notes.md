@@ -14,7 +14,7 @@ Everything works as a static site, including inside sandboxed viewers that block
 | Chartered Accountants, Company Secretaries, Lawyers | `chartered-accountants.html`, `company-secretaries.html`, `lawyers.html` | `ca.php`, `cs.php`, `law.php` |
 | About, Contact | `about.html`, `contact.html` | `about.php`, contact section |
 | Insights | `insights.html` | `insights.php` |
-| The 18 guides, in full | `articles/<slug>.html` | blog detail pages |
+| The 19 guides, in full | `articles/<slug>.html` | blog detail pages |
 | Posts written in the admin portal | `articles/post.html?id=<id>` | blog detail page |
 | Sign in, create account, reset password | `login.html` (`?pro=1` for professionals) | `user/user.php`, `user/register.php`, `professional/proflogin.php` |
 | Client account (consultations, invoices, profile) | `account.html` | `user/appointment_history.php`, `user/invoice.php`, `user/update_profile.php` |
@@ -72,7 +72,7 @@ Sign in at `admin/login.html` with a password and then a 6-digit code sent to th
 | Appointments | Search and filter every booking; open one to call the client, move it, mark it completed, cancel it (with a reason, optionally refunding), refund it, add internal notes; export CSV |
 | Professionals | Review applications (details, membership number, documents) and approve or reject with a reason. Approved professionals are listed at once and can sign in. Suspend or reactivate anyone listed (they disappear from the site and are signed out); see their calls and fees |
 | Clients | Everyone who signed up or booked; block or unblock (blocked clients are signed out and cannot book), delete an account (booking and invoice records are kept); export CSV |
-| Insights | Write, edit, preview, publish, hide and delete posts (Markdown, cover upload). Edit the 18 original guides too: title, summary, author, cover, or replace their text |
+| Insights | Write, edit, preview, publish, hide and delete posts (Markdown, cover upload). Edit the 19 original guides too: title, summary, author, cover, or replace their text |
 | Services | Show or hide each service, edit its name, description and timeline, mark it popular |
 | Inbox | Contact messages (reply by email, mark replied, archive); waitlists for fully booked experts (message them on WhatsApp); newsletter subscribers (export CSV) |
 | Payments | Collected, refunded, net and GST by month; every transaction with its invoice; fees by professional; CSV export for your accountant |
@@ -105,7 +105,7 @@ Changing the fee in Settings updates every price on the site, the booking flow a
 | `proProfile:<expertId>` | `{bio, languages, years, specs[]}` | professional dashboard |
 | `userFlags` | `{email: {blocked, reason, at, by}}` | admin |
 | `posts` | `[{id, slug, t, x, cat, by, role, iso, min, cover, body, status: draft/published/unpublished, createdAt, updatedAt, ...}]` | admin |
-| `postEdits` | `{slug: {t, x, cat, by, role, iso, cover, body, status}}` | admin (edits to the 18 guides) |
+| `postEdits` | `{slug: {t, x, cat, by, role, iso, cover, body, status}}` | admin (edits to the 19 guides) |
 | `serviceEdits` | `{serviceId: {n, x, time, popular, hidden}}` | admin |
 | `messages` | `[{ref, at, status: new/replied/archived, who, name, email, phone, topic, message}]` | contact form |
 | `notify` | `[{expertId, phone, at}]` | "notify me" in booking |

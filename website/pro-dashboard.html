@@ -29,16 +29,7 @@
 .specs input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
 .slot-btn[aria-pressed="true"]{color:var(--teal)}
 .repeat-row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:14px}.repeat-row b{display:block;font-size:15px}.repeat-row span{font-size:13px;color:var(--muted)}.repeat-row.on{border-color:var(--teal);background:var(--teal-50)}
-.av--xl{width:96px;height:96px;font-size:32px}
-.photo-row{display:flex;gap:18px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
-.photo-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
-.photo-note-ready{color:var(--teal);font-weight:600}
-.crop{display:grid;justify-items:center;gap:16px}
-.crop-frame{width:280px;height:280px;max-width:100%;border-radius:50%;overflow:hidden;position:relative;background:var(--paper-2);touch-action:none;cursor:grab;box-shadow:0 0 0 1px var(--line)}
-.crop-frame:active{cursor:grabbing}
-.crop-frame canvas{display:block;width:100%;height:100%}
-.crop-zoom{width:280px;max-width:100%;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
-.crop-zoom input{flex:1;accent-color:var(--teal)}@media (max-width:1000px){.pp{grid-template-columns:1fr}.pcard{position:static}}
+@media (max-width:1000px){.pp{grid-template-columns:1fr}.pcard{position:static}}
 </style>
 </head>
 <body class="app">
@@ -84,7 +75,7 @@
       <div class="page-head"><div><h1 id="h-prof">Public profile</h1><p>This is what clients see when they choose an expert.</p></div></div>
       <div class="pp">
         <form method="post" id="f-pro" class="panel">
-          <h3>Display photo</h3><p class="muted">Shown on your listing and when clients book you. Use a clear, recent headshot.</p>
+          <h3>Display photo</h3><p class="muted">Shown on your listing and when clients book you. Use a clear, recent headshot. It saves as soon as you choose it.</p>
           <div class="photo-row">
             <span class="av av--xl" id="pp-photo-av" aria-hidden="true"></span>
             <div>
@@ -98,9 +89,9 @@
             </div>
           </div>
           <h3 style="margin-top:28px">About you</h3><p class="muted">A clear bio and focused specialisations get more bookings.</p>
-          <div class="f"><label for="pp-bio">Bio</label><textarea class="input" id="pp-bio" name="bio" rows="4" maxlength="400" data-rules="required min" data-min="40" data-msg-required="Write a short bio" data-msg-min="Write at least 40 characters"></textarea><div class="hint"><span id="bio-count">0</span> of 400 characters</div></div>
+          <div class="f"><label for="pp-bio">Bio</label><textarea class="input" id="pp-bio" placeholder="e.g. Practising CA for 8 years, focused on income tax and GST for small businesses." name="bio" rows="4" maxlength="400" data-rules="required min" data-min="40" data-msg-required="Write a short bio" data-msg-min="Write at least 40 characters"></textarea><div class="hint"><span id="bio-count">0</span> of 400 characters</div></div>
           <fieldset class="f" style="border:0;padding:0;margin-inline:0"><legend style="font-weight:600;font-size:13.5px;margin-bottom:4px">Specialisations</legend><p class="hint" style="margin-bottom:12px">Choose your main areas, then tick what you handle under each. Clients find you by these.</p><div id="pp-specs"></div></fieldset>
-          <div class="grid2"><div class="f"><label for="pp-lang">Languages</label><input class="input" id="pp-lang" name="languages" data-rules="required" data-msg-required="Add at least one language" placeholder="English, Hindi, Gujarati"></div>
+          <div class="grid2"><div class="f"><label for="pp-lang">Languages</label><input class="input" id="pp-lang" name="languages" data-rules="required" data-msg-required="Add at least one language" placeholder="e.g. English, Hindi, Gujarati"></div>
             <div class="f"><label for="pp-years">Years in practice</label><select class="input" id="pp-years" name="years"><option>0–2</option><option>3–5</option><option>6–10</option><option>10+</option></select></div></div>
           <button class="btn btn-primary" type="submit">Save profile</button>
         </form>
@@ -110,8 +101,10 @@
   </main>
 </div>
 <script src="assets/core.js"></script>
+<script src="api/boot.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/specs.js"></script>
+<script src="assets/photo.js"></script>
 <script src="assets/pages/pro.js"></script>
 <script src="assets/motion.js"></script>
 </body>

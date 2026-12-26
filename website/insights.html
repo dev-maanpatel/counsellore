@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Counsellore Insights | Tax, GST, company law and legal guides</title>
+<link rel="canonical" href="https://counsellore.com/insights.html">
+<meta property="og:site_name" content="Counsellore">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Counsellore Insights | Tax, GST, company law and legal guides">
+<meta property="og:description" content="Plain-language guides on income tax, GST, company law, legal notices and business finance, written by verified CAs, CSs and Lawyers.">
+<meta property="og:url" content="https://counsellore.com/insights.html">
+<meta property="og:image" content="https://counsellore.com/assets/logo.png">
 <meta name="description" content="Plain-language guides on income tax, GST, company law, legal notices and business finance, written by verified CAs, CSs and Lawyers.">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +80,7 @@
     <div class="news">
       <div><span class="eyebrow" style="color:#bfe5df">Compliance alerts</span><h2 style="margin-top:12px">Get the deadlines before they get you.</h2></div>
       <div>
-        <form method="post" id="f-sub" novalidate><label for="sub-email" class="sr-only">Email address</label><input type="email" id="sub-email" name="email" autocomplete="email" placeholder="Your email address"><button class="btn btn-white" type="submit">Subscribe</button></form>
+        <form method="post" id="f-sub" novalidate><label for="sub-email" class="sr-only">Email address</label><input type="email" id="sub-email" name="email" autocomplete="email" placeholder="e.g. name@example.com"><button class="btn btn-white" type="submit">Subscribe</button></form>
         <small>New guides and upcoming due dates, about twice a month. Unsubscribe any time.</small>
       </div>
     </div>
@@ -82,6 +89,7 @@
 
 <div id="site-footer"></div>
 <script src="assets/core.js"></script>
+<script src="api/boot.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/motion.js"></script>
@@ -109,14 +117,13 @@ document.getElementById('q').oninput=e=>{st.q=e.target.value;draw()};
 draw();
 
 /* Newsletter: subscribers appear in the admin portal (Messages > Subscribers). */
-document.getElementById('f-sub').addEventListener('submit',e=>{
+document.getElementById('f-sub').addEventListener('submit',async e=>{
   e.preventDefault();
   const el=document.getElementById('sub-email'),v=el.value.trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){CL.toast('Enter an email address like name@example.com','error');el.focus();return}
-  const subs=CL.store.get('subscribers',[]);
-  if(!subs.some(x=>x.email===v))subs.push({email:v,at:new Date().toISOString(),source:'Insights'});
-  CL.store.set('subscribers',subs);
-  e.target.innerHTML='<span style="padding:12px 18px;display:block" role="status">You\'re subscribed. The next email goes to '+CL.esc(v)+'.</span>';
+  const form=e.target;
+  try{await CL.api('POST','/subscribe',{email:v})}catch(err){CL.toast(err.message,'error');return}
+  form.innerHTML='<span style="padding:12px 18px;display:block" role="status">You\'re subscribed. The next email goes to '+CL.esc(v)+'.</span>';
 });
 </script>
 </body>

@@ -1,20 +1,481 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "",
+  "installCommand": "npm ci --omit=dev",
   "buildCommand": "npm run build",
   "outputDirectory": "website",
   "trailingSlash": false,
+  "regions": [
+    "bom1"
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 20
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/team.php",
+      "destination": "/experts.html",
+      "permanent": true
+    },
+    {
+      "source": "/book_appointment.php",
+      "destination": "/experts.html",
+      "permanent": true
+    },
+    {
+      "source": "/ca.php",
+      "destination": "/chartered-accountants.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs.php",
+      "destination": "/company-secretaries.html",
+      "permanent": true
+    },
+    {
+      "source": "/law.php",
+      "destination": "/lawyers.html",
+      "permanent": true
+    },
+    {
+      "source": "/about.php",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights.php",
+      "destination": "/insights.html",
+      "permanent": true
+    },
+    {
+      "source": "/user/user.php",
+      "destination": "/login.html",
+      "permanent": true
+    },
+    {
+      "source": "/user/register.php",
+      "destination": "/login.html#signup",
+      "permanent": true
+    },
+    {
+      "source": "/professional/proflogin.php",
+      "destination": "/login.html?pro=1",
+      "permanent": true
+    },
+    {
+      "source": "/professional/profreg.php",
+      "destination": "/for-professionals.html",
+      "permanent": true
+    },
+    {
+      "source": "/professional/professional_dashboard.php",
+      "destination": "/pro-dashboard.html",
+      "permanent": true
+    },
+    {
+      "source": "/user/appointment_history.php",
+      "destination": "/account.html",
+      "permanent": true
+    },
+    {
+      "source": "/user/invoice.php",
+      "destination": "/account.html",
+      "permanent": true
+    },
+    {
+      "source": "/user/update_profile.php",
+      "destination": "/account.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.php",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy.php",
+      "destination": "/refund.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "sclcss-the-complete-guide-on-governments-capital-subsidy-for-scst-owned-mses"
+        }
+      ],
+      "destination": "/articles/sclcss.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "got-an-income-tax-notice-complete-guide-for-what-it-means-and-exactly-what-to-do"
+        }
+      ],
+      "destination": "/articles/income-tax-notice.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "pm-kusum-scheme-2026-complete-guide-on-solar-subsidy-for-farmers-explained"
+        }
+      ],
+      "destination": "/articles/pm-kusum.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "voluntary-strike-off-of-a-company-in-india-complete-guide-on-what-you-must-get-right"
+        }
+      ],
+      "destination": "/articles/strike-off.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "pmegp-scheme-2026-complete-guide-on-subsidies-you-can-get"
+        }
+      ],
+      "destination": "/articles/pmegp.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "does-your-company-need-a-company-secretary-complete-guide-on-role-of-a-pcs-in-corporate-compliance"
+        }
+      ],
+      "destination": "/articles/company-secretary.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "viksit-gujarat-industrial-policy-2026-complete-msme-guide-to-benefits-and-eligibility"
+        }
+      ],
+      "destination": "/articles/viksit-gujarat.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "cheque-bounce-in-india-what-happens-next-the-exact-timelines-and-your-options"
+        }
+      ],
+      "destination": "/articles/cheque-bounce.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "how-to-bid-for-government-contracts-in-india-a-complete-guide-for-msmes"
+        }
+      ],
+      "destination": "/articles/govt-contracts.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "money-matters-they-never-taught-you-part-3"
+        }
+      ],
+      "destination": "/articles/money-matters-3.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "stop-asking-ai-for-legal-and-financial-advice-why-human-experience-still-matters"
+        }
+      ],
+      "destination": "/articles/ai-vs-human.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "money-matters-they-never-taught-you-part-2"
+        }
+      ],
+      "destination": "/articles/money-matters-2.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "money-matters-they-never-taught-you-part-1"
+        }
+      ],
+      "destination": "/articles/money-matters-1.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "choosing-the-right-business-structure-in-india-a-decision-that-affects-everything"
+        }
+      ],
+      "destination": "/articles/business-structure.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "gst-registration-in-india-who-actually-needs-it-and-when"
+        }
+      ],
+      "destination": "/articles/gst-registration.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "got-a-legal-notice-in-india-heres-exactly-what-to-do"
+        }
+      ],
+      "destination": "/articles/legal-notice.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "the-real-world-tax-guide-for-indian-freelancers"
+        }
+      ],
+      "destination": "/articles/freelancer-tax.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "how-to-consult-a-ca-online-in-india-a-complete-guide"
+        }
+      ],
+      "destination": "/articles/consult-ca-online.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "new-tax-regime-vs-old-tax-regime-fy-2025-26-which-one-should-you-choose"
+        }
+      ],
+      "destination": "/articles/tax-regime.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/sclcss-the-complete-guide-on-governments-capital-subsidy-for-scst-owned-mses",
+      "destination": "/articles/sclcss.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/got-an-income-tax-notice-complete-guide-for-what-it-means-and-exactly-what-to-do",
+      "destination": "/articles/income-tax-notice.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/pm-kusum-scheme-2026-complete-guide-on-solar-subsidy-for-farmers-explained",
+      "destination": "/articles/pm-kusum.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/voluntary-strike-off-of-a-company-in-india-complete-guide-on-what-you-must-get-right",
+      "destination": "/articles/strike-off.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/pmegp-scheme-2026-complete-guide-on-subsidies-you-can-get",
+      "destination": "/articles/pmegp.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/does-your-company-need-a-company-secretary-complete-guide-on-role-of-a-pcs-in-corporate-compliance",
+      "destination": "/articles/company-secretary.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/viksit-gujarat-industrial-policy-2026-complete-msme-guide-to-benefits-and-eligibility",
+      "destination": "/articles/viksit-gujarat.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/cheque-bounce-in-india-what-happens-next-the-exact-timelines-and-your-options",
+      "destination": "/articles/cheque-bounce.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/how-to-bid-for-government-contracts-in-india-a-complete-guide-for-msmes",
+      "destination": "/articles/govt-contracts.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/money-matters-they-never-taught-you-part-3",
+      "destination": "/articles/money-matters-3.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/stop-asking-ai-for-legal-and-financial-advice-why-human-experience-still-matters",
+      "destination": "/articles/ai-vs-human.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/money-matters-they-never-taught-you-part-2",
+      "destination": "/articles/money-matters-2.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/money-matters-they-never-taught-you-part-1",
+      "destination": "/articles/money-matters-1.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/choosing-the-right-business-structure-in-india-a-decision-that-affects-everything",
+      "destination": "/articles/business-structure.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/gst-registration-in-india-who-actually-needs-it-and-when",
+      "destination": "/articles/gst-registration.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/got-a-legal-notice-in-india-heres-exactly-what-to-do",
+      "destination": "/articles/legal-notice.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/the-real-world-tax-guide-for-indian-freelancers",
+      "destination": "/articles/freelancer-tax.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/how-to-consult-a-ca-online-in-india-a-complete-guide",
+      "destination": "/articles/consult-ca-online.html",
+      "permanent": true
+    },
+    {
+      "source": "/insights/new-tax-regime-vs-old-tax-regime-fy-2025-26-which-one-should-you-choose",
+      "destination": "/articles/tax-regime.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog.php",
+      "destination": "/insights.html",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        }
       ]
     }
   ]

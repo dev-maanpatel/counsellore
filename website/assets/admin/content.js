@@ -4,7 +4,6 @@
   'use strict';
   const A = CL.Admin;
   const $ = id => document.getElementById(id);
-  const save = (key, value) => { if (!CL.store.set(key, value)) { CL.toast('Could not save: browser storage is full. Use a smaller cover image.', 'error'); return false; } return true; };
 
   /* ================= Insights ================= */
   const inf = { q: '', status: 'all' };
@@ -37,7 +36,7 @@
     draw();
   });
 
-  /** Shrink an uploaded cover to at most 960px wide JPEG (about 60 to 120 KB), so it fits in storage and in one shared-database document. */
+  /** Shrink an uploaded cover to at most 960px wide JPEG (about 60 to 120 KB). */
   const readCover = file => new Promise((resolve, reject) => {
     if (!/^image\//.test(file.type)) { reject(new Error('Choose an image file (JPG, PNG or WebP)')); return; }
     if (file.size > 8 * 1024 * 1024) { reject(new Error('Choose an image under 8 MB')); return; }
@@ -65,8 +64,8 @@
       isNew ? '' : '<a class="btn btn-ghost" href="' + previewUrl(p) + '" target="_blank" rel="noopener">Preview on the site</a>') +
       '<form method="post" id="pe-form" class="editor" novalidate>' +
       '<div class="panel">' +
-      '<div class="f"><label for="pe-t">Title</label><input class="input" id="pe-t" name="t" maxlength="120" value="' + CL.esc(p.t) + '" data-rules="required min" data-min="10" data-msg-required="Give the post a title" data-msg-min="Use a title of at least 10 characters"></div>' +
-      '<div class="f"><label for="pe-x">Summary</label><textarea class="input" id="pe-x" name="x" rows="2" maxlength="220" data-rules="required" data-msg-required="Write a one or two sentence summary">' + CL.esc(p.x) + '</textarea><div class="hint">Shown on the Insights page, in search results and under the title.</div></div>' +
+      '<div class="f"><label for="pe-t">Title</label><input class="input" id="pe-t" placeholder="e.g. How to reply to a GST notice" name="t" maxlength="120" value="' + CL.esc(p.t) + '" data-rules="required min" data-min="10" data-msg-required="Give the post a title" data-msg-min="Use a title of at least 10 characters"></div>' +
+      '<div class="f"><label for="pe-x">Summary</label><textarea class="input" id="pe-x" placeholder="e.g. What the notice means, and what to do in the first 7 days." name="x" rows="2" maxlength="220" data-rules="required" data-msg-required="Write a one or two sentence summary">' + CL.esc(p.x) + '</textarea><div class="hint">Shown on the Insights page, in search results and under the title.</div></div>' +
       '<div class="tabs-row" role="tablist" aria-label="Body"><button type="button" role="tab" aria-selected="true" data-pane="write">Write</button><button type="button" role="tab" aria-selected="false" data-pane="preview">Preview</button></div>' +
       '<div class="f" id="pane-write"><label for="pe-body">Article text</label><textarea class="input body" id="pe-body" name="body"' + (p.base ? '' : ' data-rules="required min" data-min="200" data-msg-required="Write the article" data-msg-min="Write at least 200 characters"') + ' placeholder="' + (p.base ? 'Leave empty to keep the original guide text.' : 'Start with an opening paragraph, then use ## for section headings.') + '">' + CL.esc(p.body || '') + '</textarea>' +
       '<div class="hint" id="pe-words"></div></div>' +
@@ -75,10 +74,10 @@
       '<div>' +
       '<div class="panel"><h3 style="font-size:18px;margin-bottom:14px">Publishing</h3>' +
       '<div class="f"><label for="pe-cat">Category</label><select class="input" id="pe-cat" name="cat">' + CL.INSIGHT_CATS.map(c => '<option' + (c === p.cat ? ' selected' : '') + '>' + c + '</option>').join('') + '</select></div>' +
-      '<div class="f"><label for="pe-by">Author</label><input class="input" id="pe-by" name="by" list="pe-authors" value="' + CL.esc(p.by) + '" data-rules="required" data-msg-required="Add the author, for example CA Karan Parmar"><datalist id="pe-authors">' + authors.map(a => '<option value="' + CL.esc(a) + '">').join('') + '</datalist></div>' +
+      '<div class="f"><label for="pe-by">Author</label><input class="input" id="pe-by" placeholder="e.g. CA Karan Parmar" name="by" list="pe-authors" value="' + CL.esc(p.by) + '" data-rules="required" data-msg-required="Add the author, for example CA Karan Parmar"><datalist id="pe-authors">' + authors.map(a => '<option value="' + CL.esc(a) + '">').join('') + '</datalist></div>' +
       '<div class="f"><label for="pe-role">Readers are sent to book</label><select class="input" id="pe-role" name="role">' + Object.keys(LABEL).map(r => '<option value="' + r + '"' + (r === role ? ' selected' : '') + '>' + LABEL[r] + 's</option>').join('') + '</select></div>' +
       '<div class="f"><label for="pe-date">Publish date</label><input class="input" type="date" id="pe-date" name="iso" value="' + CL.esc(p.iso) + '" data-rules="required" data-msg-required="Choose a date"></div>' +
-      '<div class="f"><span class="label" style="font-weight:600;font-size:13.5px;display:block;margin-bottom:6px">Cover image</span><img class="cover-prev" id="pe-cover-img" alt="" src="' + CL.esc(cover || CL.coverUrl(p)) + '">' +
+      '<div class="f"><span class="label" style="font-weight:600;font-size:13.5px;display:block;margin-bottom:6px">Cover image</span><img class="cover-prev" id="pe-cover-img" alt="" src="' + CL.esc(CL.coverUrl(p)) + '">' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn btn-ghost btn-sm" for="pe-cover">Upload image</label><input type="file" id="pe-cover" accept="image/*" class="sr-only">' + (cover ? '<button type="button" class="btn btn-link btn-sm" id="pe-cover-x">Remove</button>' : '') + '</div><div class="hint">16:9 works best, at least 1200 px wide.</div></div>' +
       '<div style="display:grid;gap:8px;margin-top:6px">' +
       '<button type="submit" class="btn btn-primary btn-block" data-act="publish">' + (p.status === 'published' ? 'Update post' : 'Publish') + '</button>' +
@@ -109,54 +108,30 @@
     const defaultAct = p.status === 'published' || p.base ? 'publish' : 'draft';
     let act = defaultAct;
     f.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => { act = b.dataset.act; setTimeout(() => { act = defaultAct; }, 0); }));
-    CL.form(f, v => {
-      const now = new Date().toISOString();
-      const fields = { t: v.t.trim(), x: v.x.trim(), cat: v.cat, by: v.by.trim(), role: v.role, iso: v.iso, cover, body: v.body.trim(), min: v.body.trim() ? CL.readMinutes(v.body) : p.min, updatedAt: now, updatedBy: A.me.email };
-      if (p.base) {
-        const edits = CL.store.get('postEdits', {});
-        edits[p.slug] = Object.assign({}, edits[p.slug], fields, { status: 'published' });
-        if (!fields.cover) delete edits[p.slug].cover;
-        if (!fields.body) { delete edits[p.slug].body; delete edits[p.slug].min; }
-        if (!save('postEdits', edits)) return;
-        A.log('Edited guide', fields.t); CL.toast('Guide updated'); A.refresh(); return;
-      }
-      const posts = CL.store.get('posts', []);
-      const status = act === 'draft' ? 'draft' : 'published';
-      if (isNew) {
-        let slug = fields.t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'post';
-        const taken = CL.allPosts().map(x => x.slug);
-        if (taken.includes(slug)) slug += '-' + Date.now().toString(36).slice(-4);
-        const post = Object.assign({ id: CL.uid('P'), slug, createdAt: now, createdBy: A.me.email }, fields, { status });
-        posts.push(post);
-        if (!save('posts', posts)) return;
-        A.log(status === 'draft' ? 'Saved draft' : 'Published post', fields.t);
-        CL.toast(status === 'draft' ? 'Draft saved' : 'Published'); location.hash = 'insights/' + post.id; return;
-      }
-      const i = posts.findIndex(x => x.id === p.id);
-      posts[i] = Object.assign({}, posts[i], fields, { status: act === 'draft' ? 'draft' : 'published' });
-      if (!save('posts', posts)) return;
-      A.log(act === 'draft' ? 'Saved draft' : (p.status === 'published' ? 'Updated post' : 'Published post'), fields.t);
-      CL.toast(act === 'draft' ? 'Draft saved' : (p.status === 'published' ? 'Post updated' : 'Published')); A.refresh();
+    CL.form(f, async v => {
+      const body = v.body.trim(), draft = act === 'draft';
+      const fields = { t: v.t, x: v.x, cat: v.cat, by: v.by, role: v.role, iso: v.iso, cover, body, min: CL.readMinutes(body), draft };
+      const said = draft ? 'Draft saved' : p.base ? 'Guide updated' : p.status === 'published' ? 'Post updated' : 'Published';
+      const r = await A.act(isNew ? 'POST' : 'PUT', p.base ? '/guides/' + p.slug : isNew ? '/posts' : '/posts/' + p.id, fields, said);
+      if (!r) return;
+      if (isNew) location.hash = 'insights/' + r.id; else A.refresh();
     });
 
-    const setStatus = status => {
-      if (p.base) { const edits = CL.store.get('postEdits', {}); edits[p.slug] = Object.assign({}, edits[p.slug], { status, updatedAt: new Date().toISOString() }); save('postEdits', edits); }
-      else { const posts = CL.store.get('posts', []); const x = posts.find(y => y.id === p.id); x.status = status; x.updatedAt = new Date().toISOString(); save('posts', posts); }
-    };
+    const path = p.base ? '/guides/' + p.slug : '/posts/' + p.id;
     const hide = $('pe-hide');
     if (hide) hide.addEventListener('click', () => A.confirm({
       title: 'Hide this post?', message: 'It comes off the Insights page and its link shows “not available”. You can publish it again at any time.', yes: 'Hide post',
-      onYes: () => { setStatus('unpublished'); A.log('Hid post', p.t); CL.toast('Post hidden'); A.refresh(); }
+      onYes: async () => { if (await A.act('POST', path + '/hide', {}, 'Post hidden')) A.refresh(); }
     }));
     const del = $('pe-del');
     if (del) del.addEventListener('click', () => A.confirm({
       title: 'Delete this post?', message: '“' + CL.esc(p.t) + '” is deleted for good, and its link stops working. To take it down for now, hide it instead.', yes: 'Delete post', danger: true,
-      onYes: () => { save('posts', CL.store.get('posts', []).filter(x => x.id !== p.id)); A.log('Deleted post', p.t); CL.toast('Post deleted'); location.hash = 'insights'; }
+      onYes: async () => { if (await A.act('DELETE', path, undefined, 'Post deleted')) location.hash = 'insights'; }
     }));
     const reset = $('pe-reset');
     if (reset) reset.addEventListener('click', () => A.confirm({
       title: 'Undo all edits?', message: 'The guide goes back to its original title, summary, cover and text, and is published.', yes: 'Undo edits',
-      onYes: () => { const edits = CL.store.get('postEdits', {}); delete edits[p.slug]; save('postEdits', edits); A.log('Reset guide to original', p.slug); CL.toast('Guide reset'); A.refresh(); }
+      onYes: async () => { if (await A.act('DELETE', path, undefined, 'Guide reset')) A.refresh(); }
     }));
   }
 
@@ -179,11 +154,9 @@
       }).join('') || A.empty('No services match', 'Try a different search.');
     };
     $('sv-q').addEventListener('input', draw);
-    $('sv-list').addEventListener('change', e => {
+    $('sv-list').addEventListener('change', async e => {
       const t = e.target.closest('[data-show]'); if (!t) return;
-      const ed = CL.store.get('serviceEdits', {}), s = CL.allServices().find(x => x.id === t.dataset.show);
-      ed[s.id] = Object.assign({}, ed[s.id], { hidden: !t.checked });
-      save('serviceEdits', ed); A.log(t.checked ? 'Showed service' : 'Hid service', s.n); CL.toast(t.checked ? 'Shown on the website' : 'Hidden from the website'); A.refresh();
+      if (await A.act('PUT', '/services/' + t.dataset.show, { hidden: !t.checked }, t.checked ? 'Shown on the website' : 'Hidden from the website')) A.refresh(); else t.checked = !t.checked;
     });
     $('sv-list').addEventListener('click', e => { const t = e.target.closest('[data-svc]'); if (t) editService(t.dataset.svc); });
     draw();
@@ -193,22 +166,20 @@
     const s = CL.allServices().find(x => x.id === id), ed = CL.store.get('serviceEdits', {});
     A.dialog({
       title: 'Edit service', sub: CL.esc(CL.SERVICE_CATS.find(c => c.id === s.cat).label),
-      body: '<form method="post" id="sv-form"><div class="f"><label for="sv-n">Name</label><input class="input" id="sv-n" name="n" value="' + CL.esc(s.n) + '" maxlength="80" data-rules="required" data-msg-required="Give the service a name"></div>' +
-        '<div class="f"><label for="sv-x">Description</label><textarea class="input" id="sv-x" name="x" rows="3" maxlength="240" data-rules="required" data-msg-required="Describe the service">' + CL.esc(s.x) + '</textarea></div>' +
-        '<div class="f"><label for="sv-time">Timeline</label><input class="input" id="sv-time" name="time" value="' + CL.esc(s.time) + '" maxlength="60" data-rules="required" data-msg-required="Add a timeline, for example 7–10 working days"></div>' +
+      body: '<form method="post" id="sv-form"><div class="f"><label for="sv-n">Name</label><input class="input" id="sv-n" placeholder="e.g. GST registration" name="n" value="' + CL.esc(s.n) + '" maxlength="80" data-rules="required" data-msg-required="Give the service a name"></div>' +
+        '<div class="f"><label for="sv-x">Description</label><textarea class="input" id="sv-x" placeholder="e.g. We prepare and file your application, and handle any queries." name="x" rows="3" maxlength="240" data-rules="required" data-msg-required="Describe the service">' + CL.esc(s.x) + '</textarea></div>' +
+        '<div class="f"><label for="sv-time">Timeline</label><input class="input" id="sv-time" placeholder="e.g. 7–10 working days" name="time" value="' + CL.esc(s.time) + '" maxlength="60" data-rules="required" data-msg-required="Add a timeline, for example 7–10 working days"></div>' +
         '<label class="check" style="margin-bottom:10px"><input type="checkbox" name="popular"' + (s.popular ? ' checked' : '') + '> Mark as popular</label><br>' +
         '<label class="check"><input type="checkbox" name="hidden"' + (s.hidden ? ' checked' : '') + '> Hide from the website</label></form>',
       foot: (ed[id] ? '<button type="button" class="btn btn-link" id="sv-reset">Restore the original</button>' : '<span></span>') + '<div style="display:flex;gap:8px"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="button" class="btn btn-primary" id="sv-save">Save</button></div>',
       onMount: d => {
         const f = d.querySelector('#sv-form');
-        CL.form(f, v => {
-          const all = CL.store.get('serviceEdits', {});
-          all[id] = { n: v.n.trim(), x: v.x.trim(), time: v.time.trim(), popular: !!v.popular, hidden: !!v.hidden };
-          save('serviceEdits', all); A.log('Edited service', v.n.trim()); CL.toast('Service saved'); A.close(); A.refresh();
+        CL.form(f, async v => {
+          if (await A.act('PUT', '/services/' + id, { n: v.n, x: v.x, time: v.time, popular: !!v.popular, hidden: !!v.hidden }, 'Service saved')) { A.close(); A.refresh(); }
         });
         d.querySelector('#sv-save').addEventListener('click', () => f.requestSubmit());
         const r = d.querySelector('#sv-reset');
-        if (r) r.addEventListener('click', () => { const all = CL.store.get('serviceEdits', {}); delete all[id]; save('serviceEdits', all); A.log('Restored service', s.n); CL.toast('Original restored'); A.close(); A.refresh(); });
+        if (r) r.addEventListener('click', async () => { if (await A.act('DELETE', '/services/' + id, undefined, 'Original restored')) { A.close(); A.refresh(); } });
       }
     });
   }
@@ -218,7 +189,7 @@
   A.view('inbox', (el, arg) => {
     if (['messages', 'waitlists', 'subscribers'].includes(arg)) ibf.tab = arg;
     const msgs = CL.store.get('messages', []), notify = CL.store.get('notify', []), subs = CL.store.get('subscribers', []);
-    el.innerHTML = A.head('inbox', 'Inbox', 'Messages from the Contact page, people waiting for a fully booked expert, and newsletter subscribers.') +
+    el.innerHTML = A.head('inbox', 'Inbox', 'Messages from the Contact page, people waiting for open slots, and newsletter subscribers.') +
       '<div class="tabs-row" role="tablist" aria-label="Inbox">' +
       [['messages', 'Messages', msgs.filter(m => m.status === 'new').length + ' new'], ['waitlists', 'Waitlists', notify.length], ['subscribers', 'Subscribers', subs.length]]
         .map(([k, l, n]) => '<button type="button" role="tab" aria-selected="' + (ibf.tab === k) + '" data-tab="' + k + '">' + l + '<span class="n">' + n + '</span></button>').join('') +
@@ -251,7 +222,7 @@
   function openMessage(ref) {
     const m = CL.store.get('messages', []).find(x => x.ref === ref);
     if (!m) return;
-    const setStatus = status => { const all = CL.store.get('messages', []); all.find(x => x.ref === ref).status = status; save('messages', all); A.counts(); };
+    const setStatus = async status => { if (await A.act('POST', '/messages/' + ref + '/status', { status })) { A.close(); A.refresh(); } };
     const subject = 'Re: ' + m.topic + ' [' + m.ref + ']';
     A.dialog({
       title: CL.esc(m.topic), sub: 'From ' + CL.esc(m.name) + ' (' + CL.esc(m.who) + ') · ' + A.dt(m.at) + ' · ' + CL.esc(m.ref),
@@ -261,30 +232,30 @@
         '<a class="btn btn-primary" id="mg-reply" href="mailto:' + CL.esc(m.email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent('Hi ' + m.name.split(' ')[0] + ',\n\n') + '">Reply by email</a>',
       onMount: d => {
         const on = (sel, fn) => { const x = d.querySelector(sel); if (x) x.addEventListener('click', fn); };
-        on('#mg-reply', () => { if (m.status === 'new') { setStatus('replied'); A.log('Replied to message', m.ref); setTimeout(A.refresh, 300); } });
-        on('#mg-done', () => { setStatus('replied'); A.log('Marked message replied', m.ref); A.close(); A.refresh(); });
-        on('#mg-arch', () => { setStatus('archived'); A.log('Archived message', m.ref); A.close(); A.refresh(); });
-        on('#mg-open', () => { setStatus('replied'); A.close(); A.refresh(); });
+        on('#mg-reply', () => { if (m.status === 'new') setStatus('replied'); });
+        on('#mg-done', () => setStatus('replied'));
+        on('#mg-arch', () => setStatus('archived'));
+        on('#mg-open', () => setStatus('replied'));
       }
     });
   }
 
   function drawWaitlists(box) {
     const list = CL.store.get('notify', []);
-    if (!list.length) { box.innerHTML = A.empty('Nobody is waiting', 'When an expert is fully booked, clients can leave their number to hear when slots open. They appear here.'); return; }
+    if (!list.length) { box.innerHTML = A.empty('Nobody is waiting', 'When an expert has no open slots, clients can leave their number to hear when slots open. They appear here.'); return; }
     const by = {};
-    list.forEach((n, i) => { (by[n.expertId] = by[n.expertId] || []).push(Object.assign({ i }, n)); });
+    list.forEach(n => { (by[n.expertId] = by[n.expertId] || []).push(n); });
     box.innerHTML = '<p class="muted" style="margin-bottom:16px">Open more slots for these experts, or message the clients when there is time free.</p>' +
       Object.keys(by).map(id => {
         const e = CL.expert(id), next = e ? CL.nextSlot(e) : null;
-        return '<div class="box"><h2>' + CL.esc(e ? e.n : 'Removed expert') + ' <span class="muted" style="font-family:var(--sans);font-size:13.5px;font-weight:500">' + by[id].length + ' waiting · ' + (next ? 'next free ' + CL.relDay(next.date) + ', ' + CL.fmtTime(next.time) : 'still fully booked') + '</span></h2><ul class="mini">' +
+        return '<div class="box"><h2>' + CL.esc(e ? e.n : 'Removed expert') + ' <span class="muted" style="font-family:var(--sans);font-size:13.5px;font-weight:500">' + by[id].length + ' waiting · ' + (next ? 'next free ' + CL.relDay(next.date) + ', ' + CL.fmtTime(next.time) : 'still without open slots') + '</span></h2><ul class="mini">' +
           by[id].map(n => '<li><div class="grow"><b>' + CL.esc(n.phone) + '</b><span>Asked ' + A.ago(n.at) + '</span></div>' +
             '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + String(n.phone).replace(/\D/g, '').replace(/^(?!91)(\d{10})$/, '91$1') + '?text=' + encodeURIComponent('Hi, this is Counsellore. ' + (e ? e.n : 'The expert') + ' has new slots open. Book here: ' + CL.url('experts.html') + '?q=' + encodeURIComponent(e ? e.n : '')) + '">WhatsApp</a>' +
-            '<button type="button" class="btn btn-link btn-sm" data-rm="' + n.i + '">Remove</button></li>').join('') + '</ul></div>';
+            '<button type="button" class="btn btn-link btn-sm" data-rm="' + CL.esc(n.id) + '">Remove</button></li>').join('') + '</ul></div>';
       }).join('');
-    box.addEventListener('click', e => {
+    box.addEventListener('click', async e => {
       const t = e.target.closest('[data-rm]'); if (!t) return;
-      const all = CL.store.get('notify', []); all.splice(Number(t.dataset.rm), 1); save('notify', all); A.log('Removed waitlist entry'); A.refresh();
+      if (await A.act('POST', '/waitlist/remove', { id: t.dataset.rm }, 'Removed')) A.refresh();
     });
   }
 
@@ -305,7 +276,7 @@
       const t = e.target.closest('[data-unsub]'); if (!t) return;
       const s = subs[Number(t.dataset.unsub)];
       A.confirm({ title: 'Remove ' + CL.esc(s.email) + '?', message: 'They stop getting the newsletter.', yes: 'Remove', danger: true,
-        onYes: () => { const all = CL.store.get('subscribers', []).filter(x => x.email !== s.email); save('subscribers', all); A.log('Removed subscriber', s.email); A.refresh(); } });
+        onYes: async () => { if (await A.act('POST', '/subscribers/remove', { email: s.email }, 'Removed')) A.refresh(); } });
     });
     draw();
   }

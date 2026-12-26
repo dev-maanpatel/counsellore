@@ -14,7 +14,7 @@
     $('me-av').textContent = CL.initials(s.name || s.email);
   }
   paintMe();
-  CL.$$('[data-signout]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); CL.session.signOut(); location.href = CL.url('index.html'); }));
+  CL.$$('[data-signout]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); CL.session.signOut().then(() => { location.href = CL.url('index.html'); }, err => CL.toast(err.message, 'error')); }));
 
   /* Routing */
   const VIEWS = ['consults', 'invoices', 'profile'];
@@ -37,7 +37,7 @@
   }
 
   /* Consultations */
-  const mine = () => CL.bookings.forEmail(me.email).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const mine = () => CL.bookings.all().slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   const when = b => CL.fmtDate(CL.parseYmd(b.date), { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + CL.fmtTime(b.time);
   const isDone = b => b.status === 'completed' || CL.bookings.isPast(b);
 
@@ -88,7 +88,10 @@
       confirmBox({ title: 'Cancel your call with ' + ex.n + '?',
         message: 'Under our refund policy, the fee is not refunded when you cancel a scheduled call. If the time no longer works, you can reschedule instead at no cost.',
         yes: 'Cancel the call', no: 'Keep my booking',
-        onYes: () => { CL.bookings.update(b.id, { status: 'cancelled', cancelledAt: new Date().toISOString(), cancelledBy: 'client' }); drawConsults(); CL.toast('Call cancelled'); } });
+        onYes: async () => {
+          try { CL.bookings.put((await CL.api('POST', '/bookings/' + b.id + '/cancel')).booking); drawConsults(); drawInvoices(); CL.toast('Call cancelled'); }
+          catch (err) { CL.toast(err.message, 'error'); }
+        } });
     }
   });
 
@@ -109,12 +112,11 @@
   /* Profile */
   const pf = $('f-profile');
   function fillProfile() {
-    const s = CL.session.get(), extra = CL.store.get('profile:' + s.email, {});
+    const s = CL.session.get();
     pf.elements.name.value = s.name || ''; pf.elements.phone.value = s.phone || ''; pf.elements.email.value = s.email;
-    
   }
   /* A new phone number must be verified on WhatsApp before it is saved. */
-  function verifyPhone(phone, onVerified) {
+  function verifyPhone(phone) {
     const d = document.createElement('dialog');
     d.className = 'dialog'; d.setAttribute('aria-labelledby', 'vp-h');
     d.innerHTML = '<div class="dialog__head"><div><h2 id="vp-h">Verify your new number</h2><p>Your number is only changed once you enter the code.</p></div><button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dialog__body" id="vp-host"></div>';
@@ -122,37 +124,34 @@
     d.querySelector('[data-close]').addEventListener('click', () => d.close());
     d.addEventListener('close', () => d.remove());
     d.showModal();
-    CL.otpForm(d.querySelector('#vp-host'), { phone, id: 'vp-otp', submitLabel: 'Verify number', onVerified: () => { d.close(); onVerified(); } });
+    CL.otpForm(d.querySelector('#vp-host'), { id: 'vp-otp', submitLabel: 'Verify number',
+      send: () => CL.api('POST', '/account/phone', { phone }), verify: (ref, code) => CL.api('POST', '/account/phone/verify', { ref, code }),
+      onVerified: r => { CL.session.update({ phone: r.phone }); d.close(); fillProfile(); CL.toast('Number changed'); } });
   }
-  CL.form(pf, v => {
-    const newPhone = CL.normalisePhone(v.phone);
-    if (newPhone !== CL.normalisePhone(CL.session.get().phone || '')) { verifyPhone(newPhone, () => saveProfile(v)); return; }
-    saveProfile(v);
+  CL.form(pf, async v => {
+    const s = CL.session.get(), newPhone = CL.normalisePhone(v.phone);
+    if (v.name !== s.name) { CL.session.update(await CL.api('PATCH', '/account', { name: v.name })); paintMe(); }
+    if (newPhone !== s.phone) { verifyPhone(newPhone); return; }
+    CL.toast('Changes saved');
   });
-  function saveProfile(v) {
-    CL.session.update({ name: v.name, phone: CL.normalisePhone(v.phone) });
-    CL.store.remove('profile:' + me.email); /* business name and GSTIN are no longer collected: invoices are issued to individuals */
-    const accounts = CL.store.get('accounts', {});
-    accounts[me.email] = Object.assign({ createdAt: new Date().toISOString() }, accounts[me.email], { name: v.name, phone: CL.normalisePhone(v.phone), verified: true });
-    CL.store.set('accounts', accounts);
-    paintMe(); fillProfile(); CL.toast('Changes saved');
-  }
-  const prefsKey = 'prefs:' + me.email;
-  const prefs = Object.assign({ remind: true, deadlines: true, guides: false }, CL.store.get(prefsKey, {}));
+  const prefs = Object.assign({ remind: true, deadlines: true, guides: false }, CL.store.get('prefs', {}));
   CL.$$('[data-pref]').forEach(i => {
     i.checked = !!prefs[i.dataset.pref];
-    i.addEventListener('change', () => { prefs[i.dataset.pref] = i.checked; CL.store.set(prefsKey, prefs); CL.toast(i.checked ? 'Turned on' : 'Turned off'); });
+    i.addEventListener('change', async () => {
+      const next = Object.assign({}, prefs, { [i.dataset.pref]: i.checked });
+      try { await CL.api('PUT', '/account/prefs', next); Object.assign(prefs, next); CL.toast(i.checked ? 'Turned on' : 'Turned off'); }
+      catch (err) { i.checked = !i.checked; CL.toast(err.message, 'error'); }
+    });
   });
   $('data-download').addEventListener('click', () => {
-    CL.download('counsellore-my-data.json', JSON.stringify({ exportedAt: new Date().toISOString(), profile: Object.assign({}, CL.session.get(), CL.store.get('profile:' + me.email, {})), notifications: prefs, consultations: mine() }, null, 2), 'application/json');
+    CL.download('counsellore-my-data.json', JSON.stringify({ exportedAt: new Date().toISOString(), profile: CL.session.get(), notifications: prefs, consultations: mine() }, null, 2), 'application/json');
   });
   $('data-delete').addEventListener('click', () => confirmBox({
     title: 'Delete your account?', message: 'This deletes your sign-in, profile and preferences. Records of paid consultations and their invoices are kept, because tax law requires us to keep them. It cannot be undone. Download your data first if you want a copy.',
     yes: 'Delete my account', no: 'Keep my account',
-    onYes: () => {
-      ['profile:' + me.email, prefsKey].forEach(k => CL.store.remove(k));
-      const accounts = CL.store.get('accounts', {}); delete accounts[me.email]; CL.store.set('accounts', accounts);
-      CL.session.signOut(); location.href = CL.url('index.html');
+    onYes: async () => {
+      try { await CL.api('DELETE', '/account'); location.href = CL.url('index.html'); }
+      catch (err) { CL.toast(err.message, 'error'); }
     }
   }));
 

@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Counsellore | Support for clients and professionals</title>
+<link rel="canonical" href="https://counsellore.com/contact.html">
+<meta property="og:site_name" content="Counsellore">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact Counsellore | Support for clients and professionals">
+<meta property="og:description" content="Questions about a booking, a payment or joining as a professional? Call +91 90164 77418 or email support@counsellore.com.">
+<meta property="og:url" content="https://counsellore.com/contact.html">
+<meta property="og:image" content="https://counsellore.com/assets/logo.png">
 
 <meta name="description" content="Questions about a booking, a payment or joining as a professional? Call +91 90164 77418 or email support@counsellore.com.">
 <link rel="icon" href="assets/icon.png">
@@ -91,13 +98,13 @@ a.way:hover::after{color:var(--teal);transform:translateX(4px)}
           </div>
         </div>
         <div class="two">
-          <div class="f"><label for="n">Full name</label><input class="input" id="n" name="name" autocomplete="name" data-rules="required" data-msg-required="Enter your name" placeholder="Your name"></div>
-          <div class="f"><label for="p">Phone</label><input class="input" id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-rules="phone" placeholder="+91"></div>
+          <div class="f"><label for="n">Full name</label><input class="input" id="n" name="name" autocomplete="name" data-rules="required" data-msg-required="Enter your name" placeholder="e.g. Rahul Sharma"></div>
+          <div class="f"><label for="p">Phone</label><input class="input" id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-rules="phone" placeholder="e.g. 98765 43210"></div>
         </div>
-        <div class="f"><label for="e">Email</label><input class="input" id="e" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email so we can reply" placeholder="you@example.com"></div>
+        <div class="f"><label for="e">Email</label><input class="input" id="e" name="email" type="email" autocomplete="email" data-rules="required email" data-msg-required="Enter your email so we can reply" placeholder="e.g. name@example.com"></div>
         <div class="f"><label for="t">What's it about?</label>
           <select class="input" id="t" name="topic"><option>A booking or consultation</option><option>A quote for a service (registration, filing)</option><option>Payment or refund</option><option>My account</option><option>Joining as a professional</option><option>Partnerships or media</option><option>Something else</option></select></div>
-        <div class="f"><label for="m">Message</label><textarea class="input" id="m" name="message" data-rules="required min" data-min="10" data-msg-required="Write your message" data-msg-min="Add a little more detail so we can help" placeholder="How can we help?"></textarea></div>
+        <div class="f"><label for="m">Message</label><textarea class="input" id="m" name="message" data-rules="required min" data-min="10" data-msg-required="Write your message" data-msg-min="Add a little more detail so we can help" placeholder="e.g. I need help registering a private limited company."></textarea></div>
         <label class="check" style="margin-bottom:22px"><input type="checkbox" id="c-consent" name="consent" data-rules="checked" data-msg-checked="Agree so we can use these details to reply"> I agree to Counsellore using these details to reply to me, as described in the <a href="privacy.html" style="text-decoration:underline">privacy policy</a>.</label>
         <button class="btn btn-primary btn-lg btn-block" type="submit">Send message</button>
       </form>
@@ -120,20 +127,18 @@ a.way:hover::after{color:var(--teal);transform:translateX(4px)}
 
 <div id="site-footer"></div>
 <script src="assets/core.js"></script>
+<script src="api/boot.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/motion.js"></script>
 <script>
-/* Contact form: messages go to the admin portal inbox (Messages). On the live site, post to contact_code.php. */
+/* Contact form: messages go to the admin portal inbox (Messages). */
 (function () {
   const form = document.getElementById('f-contact');
   const s = CL.session.get();
   if (s) { form.elements.name.value = s.name || ''; form.elements.email.value = s.email || ''; form.elements.phone.value = s.phone || ''; }
-  CL.form(form, v => {
-    const ref = CL.uid('MSG');
-    const list = CL.store.get('messages', []);
-    list.push({ ref, at: new Date().toISOString(), status: 'new', who: v.who, name: v.name, email: v.email.toLowerCase(), phone: v.phone ? CL.normalisePhone(v.phone) : '', topic: v.topic, message: v.message });
-    CL.store.set('messages', list);
+  CL.form(form, async v => {
+    const { ref } = await CL.api('POST', '/contact', { who: v.who, name: v.name, email: v.email, phone: v.phone, topic: v.topic, message: v.message });
     document.getElementById('sent-msg').textContent = 'Thanks, ' + v.name.split(' ')[0] + '. Your reference is ' + ref + '. We will reply to ' + v.email + ', usually within 24 hours.';
     document.getElementById('form').classList.add('done');
   });
